@@ -1,0 +1,511 @@
+\chapter{飞机的动稳定性与动操纵性}
+
+在前面两章关于静稳定性的讨论中，我们其实一直在玩一场“只看结果、不问过程”的游戏：飞机受到一阵突风干扰后，有没有产生一个试图把它拉回平衡位置的力矩？如果有，我们就给它盖上“静稳定”的合格章。然而现实飞行远没有这么轻松——一个具备恢复趋势的系统，在回归平衡的路上完全可能因为惯性冲过头，再被反向拉回，甚至越荡越剧烈（就像没装减震器的弹簧车，弹簧确实总想把车身拉回原位，但乘客早就颠吐了）。
+
+于是，本章要迈出飞行力学中最精彩、也最具“动力学味道”的一步：把目光从静态的瞬间趋势，延展到\textbf{受扰或操纵之后随时间演化的全过程}。前者（无操纵输入，仅看扰动能否随时间衰减）称为\textbf{动稳定性}；后者（施加舵面或油门输入，考察飞机响应的快慢、超调与稳态）称为\textbf{动操纵性}。
+
+\section{状态空间描述与模态分析基础}
+
+在第二章中，我们已经辛辛苦苦把强非线性、强耦合的六自由度刚体方程在基准平衡态附近进行了小扰动线性化，并依据飞机的左右对称性将其优雅地解耦为\textbf{纵向}和\textbf{横航向}两组独立的四阶线性常系数微分方程组。用现代控制理论的标准语言写出来，二者都服从同一个简洁而充满力量的状态空间方程：
+\begin{equation}
+   \dot{\vec{x}} = \bm{A}\vec{x} + \bm{B}\vec{u}
+   \label{eq:state_space}
+\end{equation}
+其中矩阵$\bm{A}$称为系统矩阵（内部塞满了我们前几章结识的各路气动导数与惯性参数），矩阵$\bm{B}$称为操纵矩阵。立刻就能看出动稳定性与动操纵性在数学上的本质分水岭：
+\begin{itemize}[leftmargin=2em]
+   \item \textbf{开环动稳定性}：驾驶员稳杆不动（握杆状态，舵面与油门保持在基准值），令操纵增量$\vec{u}=\vec{0}$，求解齐次方程$\dot{\vec{x}}=\bm{A}\vec{x}$。系统能否自动回到原平衡态，\textbf{完全由矩阵$\bm{A}$的特征值（特征根）与特征矢量决定}；
+   \item \textbf{开环动操纵性}：驾驶员给出升降舵、油门、副翼或方向舵输入$\vec{u}(t)\neq\vec{0}$，求解非齐次方程$\dot{\vec{x}}=\bm{A}\vec{x}+\bm{B}\vec{u}$。在工程上，脉冲输入对应考察动稳定性，而阶跃输入与谐波输入则分别对应动操纵性的时域与频域响应。
+\end{itemize}
+
+\subsection{纵向小扰动状态方程}
+对于对称平面内的纵向扰动运动，我们选取四个核心状态变量构成状态矢量$\vec{x}=[\Delta V,\;\Delta\alpha,\;\Delta q,\;\Delta\theta]^{\mathrm{T}}$（有时也按速度、俯仰角速率、迎角、俯仰角排序，仅改变矩阵行列次序而不改变特征根），操纵矢量为$\vec{u}=[\Delta\delta_e,\;\Delta\delta_p]^{\mathrm{T}}$。将第二章线性化后的推力、气动力与俯仰力矩代入质心与绕质心转动方程，可得纵向小扰动原始方程组：
+\begin{equation}
+   \begin{aligned}
+      m\frac{\mathrm{d}\Delta V}{\mathrm{d}t} &= (T_{\delta_p}\Delta\delta_p)\cos(\alpha_*+\varphi) - T_*\sin(\alpha_*+\varphi)\Delta\alpha \\
+         &\quad {}- (D_V\Delta V + D_\alpha\Delta\alpha + D_{\delta_e}\Delta\delta_e) - mg\cos\gamma_*\Delta\gamma \\
+      mV_*\!\left(\frac{\mathrm{d}\Delta\theta}{\mathrm{d}t}-\frac{\mathrm{d}\Delta\alpha}{\mathrm{d}t}\right) &= (T_{\delta_p}\Delta\delta_p)\sin(\alpha_*+\varphi) + T_*\cos(\alpha_*+\varphi)\Delta\alpha \\
+         &\quad {}+ (L_V\Delta V + L_\alpha\Delta\alpha + L_{\dot{\alpha}}\Delta\dot{\alpha} + L_q\Delta q + L_{\delta_e}\Delta\delta_e) + mg\sin\gamma_*\Delta\gamma \\
+      I_y\frac{\mathrm{d}\Delta q}{\mathrm{d}t} &= M_V\Delta V + M_H\Delta H + M_\alpha\Delta\alpha + M_{\dot{\alpha}}\Delta\dot{\alpha} + M_q\Delta q + M_{\delta_e}\Delta\delta_e \\
+      \frac{\mathrm{d}\Delta\theta}{\mathrm{d}t} &= \Delta q
+   \end{aligned}
+   \label{eq:long_raw}
+\end{equation}
+注意航迹倾角扰动满足几何关系$\Delta\gamma=\Delta\theta-\Delta\alpha$。在忽略高度变化项$M_H\Delta H$及微小安装角效应并将左端质量/惯量矩阵求逆移至右端后，齐次自由扰动部分即可整理成标准矩阵形式：
+\begin{equation}
+   \begin{pmatrix}
+      \Delta\dot{V}\\ \Delta\dot{q}\\ \Delta\dot{\alpha}\\ \Delta\dot{\theta}
+   \end{pmatrix}
+   =
+   \begin{pmatrix}
+      m & 0 & 0 & 0 \\
+      0 & I_y & -M_{\dot{\alpha}} & 0 \\
+      0 & 0 & -mV_* - L_{\dot{\alpha}} & mV_* \\
+      0 & 0 & 0 & 1
+   \end{pmatrix}^{-1}
+   \begin{pmatrix}
+      -D_V & 0 & -T_*\sin(\alpha_*+\varphi) - D_\alpha + mg\cos\gamma_* & -mg\cos\gamma_* \\
+      M_V & M_q & M_\alpha & 0 \\
+      L_V & L_q & L_\alpha + T_*\cos(\alpha_*+\varphi) - mg\sin\gamma_* & mg\sin\gamma_* \\
+      0 & 1 & 0 & 0
+   \end{pmatrix}
+   \begin{pmatrix}
+      \Delta V\\ \Delta q\\ \Delta\alpha\\ \Delta\theta
+   \end{pmatrix}
+   \label{eq:long_matrix}
+\end{equation}
+把方程写成这副模样，计算机瞬间就能算出矩阵$\bm{A}$的全部特征根；但作为工程师，我们绝不满足于把数字扔进 MATLAB 跑个结果就完事——我们还必须看懂每个特征根背后的物理图像。
+
+\subsection{特征方程、二阶模态参数与复平面几何}
+无论是纵向还是横航向，四阶线性系统的特征方程$\det(\lambda\bm{I}-\bm{A})=0$都是一个一元四次代数方程：
+\begin{equation}
+   \lambda^4 + b_1\lambda^3 + b_2\lambda^2 + b_3\lambda + b_4 = 0
+\end{equation}
+在代数学上，实系数四次多项式总可以因式分解为两个实系数二次因子之积（或实根与二次因子之积）：
+\begin{equation}
+   (\lambda^2 + D_1\lambda + F_1)(\lambda^2 + D_2\lambda + F_2) = 0
+\end{equation}
+换言之，无论一架飞机的四阶扰动运动看起来多么眼花缭乱，它本质上都是\textbf{若干个经典一阶惯性环节或二阶质量—弹簧—阻尼系统的线性叠加}！飞机自由响应的一般解可写作特征模态之和：
+\begin{equation}
+   \vec{x}(t) = \sum_{r=1}^{4} C_r \vec{u}_r \mathrm{e}^{\lambda_r t}
+   \label{eq:modal_superposition}
+\end{equation}
+其中$\lambda_r$为第$r$个特征根，$\vec{u}_r$为对应的特征矢量（满足$(\lambda_r\bm{I}-\bm{A})\vec{u}_r=\vec{0}$），$C_r$由初始扰动条件决定。
+
+\begin{definition}{特征根形态与模态定量指标}
+设某一振荡模态对应一对共轭复根$\lambda_{1,2} = \eta \pm \mathrm{i}\omega = -\zeta\omega_n \pm \mathrm{i}\omega_n\sqrt{1-\zeta^2}$（其中$\omega_n$为无阻尼自然频率，$\zeta$为阻尼比），或某一非周期模态对应单实根$\lambda = \eta$：
+\begin{enumerate}[leftmargin=2em]
+   \item \textbf{定性判据}：特征根为实根对应\textbf{非周期指数运动}，共轭复根对应\textbf{周期性振荡运动}；只要实部$\eta < 0$模态便随时间衰减（动稳定），一旦$\eta > 0$模态便指数发散（动不稳定）。
+   \item \textbf{半衰期$t_{1/2}$与倍幅时间$t_2$}：描述振幅（振荡模态按包络线计）衰减至初值一半或发散至初值两倍所需的时间：
+   \begin{equation}
+      t_{1/2} = \frac{\ln 2}{|\eta|} \approx \frac{0.693}{\zeta\omega_n}\quad(\eta<0), \qquad
+      t_2 = \frac{\ln 2}{\eta}\quad(\eta>0)
+   \end{equation}
+   \item \textbf{有阻尼振荡频率$\omega$与周期$T$}：
+   \begin{equation}
+      \omega = \omega_n\sqrt{1-\zeta^2}, \qquad T = \frac{2\pi}{\omega}
+   \end{equation}
+   \item \textbf{半衰期内振荡次数$N_{1/2}$}：衡量“停下来之前得来回晃几下”，纯由阻尼比$\zeta$决定：
+   \begin{equation}
+      N_{1/2} = \frac{t_{1/2}}{T} = \frac{\ln 2}{2\pi}\frac{\sqrt{1-\zeta^2}}{\zeta} \approx 0.11\,\frac{\sqrt{1-\zeta^2}}{\zeta}
+   \end{equation}
+\end{enumerate}
+\end{definition}
+
+把特征根画在复平面（$s$平面）上，上述所有公式立刻变成了一目了然的几何直觉，如图\ref{fig:s_plane_modes}所示。
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.92\textwidth]{figures/ch06/fig06_01_s_plane_modes.png}
+   \caption{复平面特征根的几何意义与飞机典型纵、横航向模态极点分布示意}
+   \label{fig:s_plane_modes}
+\end{figure}
+
+观察图\ref{fig:s_plane_modes}(a)，我们立刻能抓到两条极其实用的判读法则：
+\begin{itemize}[leftmargin=2em]
+   \item \textbf{离虚轴越远（$|\mathrm{Re}(\lambda)|$越大）}，衰减越快，半衰期$t_{1/2}$越短；若跨过虚轴进入右半平面，则意味着失稳发散；
+   \item \textbf{离实轴越远（$|\mathrm{Im}(\lambda)|$越大）}，振荡越快，周期$T$越短；而特征根与负实轴的夹角$\arccos\zeta$则直接决定了阻尼比——射线越贴近负实轴，阻尼比$\zeta$越大，振荡越柔和、半衰期内晃动的次数$N_{1/2}$越少！
+\end{itemize}
+比如比较两架飞机的短周期共轭极点：即便它们到原点的距离$\omega_n$相近，只要A机极点比B机更靠左（实部绝对值更大），A机就衰减得更快；若A机极点离实轴更高（虚部更大），则A机俯仰晃动得更急促。
+
+\subsection{特征矢量与安岗图（Argand Diagram）}
+光知道特征根还不够——它只告诉我们这一模态“晃得多快、停得多快”，却没告诉我们\textbf{究竟是哪些状态量在跟着剧烈运动、彼此相位差多少}。这就要请出特征矢量$\vec{u}_r$的图形化表示：\textbf{安岗图（Argand Diagram）}。
+
+在复平面极坐标下，特征矢量$\vec{u}_r$的每一个复数分量都对应一条从原点出发的有向矢量：矢量的\textbf{长度}代表该状态变量在该模态中的相对幅值强弱，矢量之间的\textbf{夹角}则代表它们随时间振荡时的相位超前或滞后关系。
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.38\textwidth]{figures/ch06/fig06_02_argand_short_period.png}
+   \caption{稳定飞机纵向短周期模态的经典安岗图（引自课程讲义）}
+   \label{fig:argand_sp}
+\end{figure}
+
+看图\ref{fig:argand_sp}就豁然开朗了：在短周期模态的安岗图中，$\Delta\alpha$和$\Delta\theta$两条矢量格外修长且几乎反相/存在固定相位差，而速度分量$\Delta V$短到几乎缩成了原点上的一个小黑点——这从数学和几何上铁板钉钉地证明了：\textbf{短周期运动由迎角和俯仰角主导，速度几乎纹丝不动！}正是安岗图给我们的这份底气，让后文的大胆方程简化显得合情合理。
+
+\section{纵向典型运动模态与简化分析}
+
+对于常规布局的稳定飞机，纵向四阶特征方程通常会给出\textbf{两对共轭复根}，且它们在时间尺度上拉开了整整两个数量级的差距（见图\ref{fig:s_plane_modes}(b)）。以波音747巡航状态的典型数据为例：
+\begin{itemize}[leftmargin=2em]
+   \item \textbf{模态1（短周期模态）}：$\lambda_{1,2} = -0.7315 \pm 2.8944\mathrm{i}$，对应半衰期$t_{1/2}=0.95\,\mathrm{s}$，振荡周期$T=2.17\,\mathrm{s}$，半衰期内仅振荡$N_{1/2}=0.44$次——眨眼之间就完成了一次俯仰点头并迅速安静下来；
+   \item \textbf{模态2（长周期模态）}：$\lambda_{3,4} = -0.0066 \pm 0.0390\mathrm{i}$，对应半衰期$t_{1/2}=105\,\mathrm{s}$（约两分钟），振荡周期$T=161\,\mathrm{s}$，半衰期内振荡$N_{1/2}=0.65$次——慢悠悠地如同海面上的长波涌浪。
+\end{itemize}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.90\textwidth]{figures/ch06/fig06_03_longitudinal_multiscale.png}
+   \caption{纵向短周期与长周期模态的多尺度时域响应对比及沉浮能量转化示意}
+   \label{fig:long_multiscale}
+\end{figure}
+
+\subsection{纵向短周期模态与简化推导}
+\paragraph*{物理景象} 短周期模态本质上是\textbf{气动力矩主导的快速姿态振荡}。想象飞机平飞时突然遭遇一阵垂直突风，迎角瞬间增大$\Delta\alpha>0$；由于飞机具备纵向静稳定性（$M_\alpha<0$），立刻产生强大的低头恢复力矩把机头猛往下压，产生负俯仰角速度$q$；等迎角回零时，机身凭转动惯量冲过头变成负迎角，又激发出抬头力矩，如此往复；与此同时，俯仰阻尼力矩$M_q q$与洗流时滞阻尼$M_{\dot{\alpha}}\dot{\alpha}$不断抽走转动能量，使振荡在几秒内迅速衰减。整个过程太快了，笨重的机身根本来不及加减速，因此\textbf{主要变化量是迎角$\Delta\alpha$、俯仰角速度$\Delta q$和俯仰角$\Delta\theta$，而速度$\Delta V\approx 0$}。
+
+正因为短周期振动频率高、周期短（零点几秒到几秒），人类的神经反应延迟（约$0.2\sim 0.3\,\mathrm{s}$）根本跟不上它的节奏，飞行员一旦试图手动去“救”一个阻尼极差的短周期振荡，极易因为相位滞后越救越晃！因此飞行品质规范对短周期模态的要求最为严苛：\textbf{不仅必须稳定，还必须具备足够的阻尼比与合适的自然频率}。
+
+\paragraph*{方程简化与稳定判据} 既然短周期内$\Delta V \approx 0$，我们大刀阔斧地略去切向速度方程，并引入除以质量/转动惯量后的缩写导数（如$Z_\alpha = L_\alpha/(mV_*)$，$M_\alpha \leftarrow M_\alpha/I_y$，$M_q \leftarrow M_q/I_y$，$M_{\dot{\alpha}} \leftarrow M_{\dot{\alpha}}/I_y$），且注意到$\Delta\dot{\alpha} = \Delta q - \Delta\dot{\gamma} \approx \Delta q - Z_\alpha\Delta\alpha$，纵向四阶方程便瞬间坍缩成一个干净的二阶系统：
+\begin{equation}
+   \begin{pmatrix}
+      \Delta\dot{\alpha} \\ \Delta\dot{q}
+   \end{pmatrix}
+   =
+   \begin{pmatrix}
+      -Z_\alpha & 1 \\
+      M_\alpha - M_{\dot{\alpha}} Z_\alpha & M_q + M_{\dot{\alpha}}
+   \end{pmatrix}
+   \begin{pmatrix}
+      \Delta\alpha \\ \Delta q
+   \end{pmatrix}
+   \label{eq:sp_approx}
+\end{equation}
+展开其特征方程$\det(\lambda\bm{I}-\bm{A}_{\mathrm{sp}})=0$：
+\begin{equation}
+   \lambda^2 - (M_q + M_{\dot{\alpha}} - Z_\alpha)\lambda - (M_\alpha + M_q Z_\alpha) = 0
+   \label{eq:sp_char}
+\end{equation}
+对照标准二阶系统$\lambda^2 + 2\zeta_{\mathrm{sp}}\omega_{n,\mathrm{sp}}\lambda + \omega_{n,\mathrm{sp}}^2 = 0$，立刻得到短周期模态的\textbf{自然频率、阻尼比}与\textbf{稳定判据}：
+\begin{equation}
+   \begin{aligned}
+      \omega_{n,\mathrm{sp}} &= \sqrt{-(M_\alpha + M_q Z_\alpha)}, \qquad
+      \zeta_{\mathrm{sp}} = -\frac{M_q + M_{\dot{\alpha}} - Z_\alpha}{2\omega_{n,\mathrm{sp}}} \\[4pt]
+      &\text{稳定条件：}\quad
+      -(M_q + M_{\dot{\alpha}} - Z_\alpha) > 0 \quad\text{且}\quad -(M_\alpha + M_q Z_\alpha) > 0
+   \end{aligned}
+   \label{eq:sp_params}
+\end{equation}
+这套近似公式在典型算例中的精度高得惊人——与完整四阶精确数值解相比，误差不到$1\%$！从式\eqref{eq:sp_params}中还能一眼挖出三条极富工程洞察力的结论：
+\begin{enumerate}[leftmargin=2em]
+   \item \textbf{核心气动导数}：主宰短周期快变化模态的“三巨头”正是$C_{m\alpha}$（决定回复刚度与频率）、$C_{mq}$与$C_{m\dot{\alpha}}$（共同提供俯仰阻尼）。
+   \item \textbf{速度与高度的影响}：当飞行速度$V$增大时，动压$\frac{1}{2}\rho V^2$按$V^2$暴涨，静稳定回复力矩$|M_\alpha| \propto \rho V^2$剧增，使$\omega_{n,\mathrm{sp}} \approx \sqrt{-M_\alpha} \propto V$显著提高；若无量纲导数与空气密度固定，阻尼项$-(M_q + M_{\dot{\alpha}} - Z_\alpha)$按$\rho V$线性增长，阻尼比$\zeta_{\mathrm{sp}}$随$V$变化不大；但在实际高速（尤其高空跨/超声速）飞行中，一方面空气密度$\rho$降低会直接按$\sqrt{\rho}$削弱阻尼比，另一方面跨超声速焦点后移令$|C_{m\alpha}|$猛增而俯仰阻尼导数相对减弱，结果便出现\textbf{高空高速时短周期振荡加快、阻尼比$\zeta_{\mathrm{sp}}$减小、衰减相对变慢}的现象！这也是高速战机普遍配备俯仰阻尼器的根本原因。
+   \item \textbf{静稳定与短周期动稳定的微妙分野——握杆机动点}：对一般飞机而言，$M_q<0, M_{\dot{\alpha}}<0, Z_\alpha>0$，第一个阻尼条件几乎天然满足；真正卡脖子的是第二个刚度条件$-(M_\alpha + M_q Z_\alpha) > 0$。将其无量纲化，代入$C_{m\alpha}=(\bar{x}_{\mathrm{cg}}-\bar{x}_{\mathrm{ac}})C_{L\alpha}$并引入相对质量比$\mu=\frac{2m}{\rho S \bar{c}}$，该判据等价于：
+   \begin{equation}
+      \bar{x}_{\mathrm{cg}} < \bar{x}_{\mathrm{ac}} - \frac{C_{mq}}{2\mu} \triangleq \bar{x}_{\mathrm{mp}}
+      \label{eq:maneuver_point}
+   \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.90\textwidth]{figures/ch06/fig06_04_np_vs_mp_diagram.png}
+   \caption{重心$\bar{x}_{\mathrm{cg}}$、气动焦点$\bar{x}_{\mathrm{ac}}$与握杆机动点$\bar{x}_{\mathrm{mp}}$的相对位置及静/动稳定性分区}
+   \label{fig:np_vs_mp}
+\end{figure}
+
+请停下来欣赏一下式\eqref{eq:maneuver_point}与图\ref{fig:np_vs_mp}揭示的美妙物理！这里新登场的特征点$\bar{x}_{\mathrm{mp}}$称为\textbf{握杆机动点}（它也正是第七章定常拉升中每$g$升降舵偏角为零的临界重心位置）。由于俯仰阻尼导数$C_{mq}<0$，握杆机动点永远位于全机焦点（中性点）$\bar{x}_{\mathrm{ac}}$的\textbf{后方}。这就彻底打破了一个初学者常犯的误区：
+\begin{proposition}{焦点管静稳定，握杆机动点管短周期动稳定}
+定速静稳定要求重心位于焦点之前（$\bar{x}_{\mathrm{cg}} < \bar{x}_{\mathrm{ac}}$），而在阻尼条件$-(M_q + M_{\dot{\alpha}} - Z_\alpha)>0$满足的前提下，短周期动稳定要求重心位于握杆机动点之前（$\bar{x}_{\mathrm{cg}} < \bar{x}_{\mathrm{mp}}$）。因此，若一架飞机纵向定速静稳定，其短周期模态固然稳定（但仍需留意长周期是否发散，故静稳定并不无条件等价于全系统动稳定）；反过来，即使重心稍微后移越过焦点进入放宽静稳定区间（$\bar{x}_{\mathrm{ac}} < \bar{x}_{\mathrm{cg}} < \bar{x}_{\mathrm{mp}}$），只要尚未越过机动点，凭借俯仰阻尼与升力曲线耦合的帮衬，短周期模态仍可能保持收敛！
+\end{proposition}
+
+\begin{remark}\textbf{放宽静稳定（RSS）的“甜头”与“代价”}\quad
+第四章曾提到现代战斗机（如 F-16、歼-10）乃至民机 C919 都热衷于把重心往后挪、搞“放宽静稳定”。观察图\ref{fig:np_vs_mp}右下角的小插图就能瞬间明白其中的甜头：传统静稳定飞机重心在焦点前，平飞时主翼升力产生低头力矩，平尾必须产生\textbf{向下的负升力}来配平，这不仅平白抵消了一部分主翼升力（迫使主翼增大迎角），还带来了额外的配平阻力；而放宽静稳定后重心移到焦点附近甚至焦点之后，平尾反而产生\textbf{向上的正升力}来配平，既分担了升力又大幅降低配平阻力，机动抬头还更敏捷！当然天下没有免费的午餐——一旦$C_{m\alpha}>0$，飞机自身失去静稳定性，极易抬头失控，必须依赖\textbf{纵向增稳系统}（详见图\ref{fig:aileron_sas}右下方框图）：通过传感器采集\textbf{迎角$\alpha$或法向过载$n_z$反馈}来人为补回负的等效$C_{m\alpha}$（增加静刚度），同时采集\textbf{俯仰角速度$q$反馈}来人为增大等效阻尼$C_{mq}$，把原本跑到右半平面的危险极点硬生生“拽”回左半平面最舒服的区域！
+\end{remark}
+
+\subsection{纵向长周期模态（沉浮运动）与能量守恒法}
+\paragraph*{物理景象} 短周期的“点头晃动”在两三秒内平息后，飞机的力矩虽然重新平衡了，但质心所受的外力往往仍未平衡——航迹倾角$\Delta\gamma\neq 0$、空速$\Delta V\neq 0$。接下来的好戏便交给了\textbf{长周期模态（Phugoid Mode，又称沉浮运动）}。
+
+试着想象图\ref{fig:long_multiscale}(c)的画面：平飞中的飞机受到扰动突然加速（$\Delta V > 0$），此时迎角来不及变（$\Delta\alpha \approx 0$），升力按速度平方增大而大于重力，于是飞机自动昂起航迹向上爬升；在爬升过程中，动能不断转化为重力势能，速度渐渐跌落至平衡速度以下，升力随之小于重力，航迹越过波峰后开始低头俯冲；俯冲中势能又换回动能，速度回升、升力再起，越过波谷后再次爬升……飞机就像一艘在无形波浪上缓缓起伏的航船，\textbf{迎角几乎不变，主要变化量是速度$\Delta V$、航迹倾角$\Delta\gamma$与高度$\Delta H$}。
+
+\paragraph*{方程简化与优雅的能量推导} 既然长周期中迎角几乎恒定（$\Delta\alpha \approx 0$），我们可以大胆略去俯仰力矩方程（认为力矩瞬时平衡），仅保留切向速度方程与法向升力—航迹方程，写成一个以$\Delta V$和$\Delta\gamma$为变量的二阶系统：
+\begin{equation}
+   \begin{pmatrix}
+      \Delta\dot{V} \\ \Delta\dot{\gamma}
+   \end{pmatrix}
+   =
+   \begin{pmatrix}
+      -X_V & -g \\
+      Z_V/V_* & 0
+   \end{pmatrix}
+   \begin{pmatrix}
+      \Delta V \\ \Delta\gamma
+   \end{pmatrix}
+   \label{eq:phugoid_approx}
+\end{equation}
+在低亚声速平飞且忽略推力随速度变化时，由$D=\frac{1}{2}\rho V^2 S C_D$和$L=\frac{1}{2}\rho V^2 S C_L = mg$容易算得导数：$X_V = \frac{2D_*}{mV_*} = \frac{2g}{K V_*}$，$Z_V = \frac{2L_*}{mV_*} = \frac{2g}{V_*}$。将其代入式\eqref{eq:phugoid_approx}的特征方程$\lambda^2 + X_V\lambda + \frac{g Z_V}{V_*} = 0$，瞬间蹦出一组美得令人屏息的经典解析公式（兰彻斯特沉浮近似）：
+\begin{equation}
+   \begin{aligned}
+      \omega_{n,p} &\approx \frac{\sqrt{2}\,g}{V_*}, \qquad
+      T_p = \frac{2\pi}{\omega_{n,p}\sqrt{1-\zeta_p^2}} \approx \frac{2\pi}{\omega_{n,p}} \approx \frac{\sqrt{2}\pi V_*}{g} \approx 0.453\, V_* \quad (\text{国际单位制}) \\
+      \zeta_p &= \frac{X_V}{2\omega_{n,p}} \approx \frac{1}{\sqrt{2}\,K}
+   \end{aligned}
+   \label{eq:phugoid_params}
+\end{equation}
+
+如果不用矩阵，只凭高中物理的\textbf{机械能守恒}也能秒推$\omega_{n,p}$！假设推力恒等于阻力，飞机总机械能守恒：
+\begin{equation*}
+   \frac{1}{2}mV^2 + mg\Delta H = \frac{1}{2}mV_*^2 \implies V^2 - V_*^2 = -2g\Delta H
+\end{equation*}
+由此立刻看出在长周期运动中，升力增量与高度变化呈简洁的\textbf{负斜率线性关系}（高度越高，速度越小，升力越小）：
+\begin{equation}
+   \Delta L = \frac{1}{2}\rho S C_L (V^2 - V_*^2) = \frac{mg}{V_*^2}(-2g\Delta H) = -\frac{2mg^2}{V_*^2}\Delta H
+\end{equation}
+再代入铅垂方向的牛顿第二定律$m\Delta\ddot{H} = \Delta L$，便得到标准简谐振动方程$\Delta\ddot{H} + \frac{2g^2}{V_*^2}\Delta H = 0$，自然频率$\omega_{n,p}=\frac{\sqrt{2}g}{V_*}$呼之欲出！
+
+\begin{note}\textbf{长周期模态的两条反直觉规律}\quad
+细读式\eqref{eq:phugoid_params}，有两个非常耐人寻味的结论：第一，\textbf{长周期的振荡周期$T_p$几乎只和飞行速度$V_*$成正比}（与机翼面积、展弦比、重心位置都关系不大），飞得越快、起伏周期越长——例如巡航速度$250\,\mathrm{m/s}$的客机，一次完整沉浮周期长达$110\sim 160\,\mathrm{s}$；第二，\textbf{长周期阻尼比$\zeta_p$与飞机的升阻比$K$成反比}！这意味着气动效率越惊艳的高升阻比客机或高级滑翔机，能量耗散越慢，长周期阻尼反而越微弱！好在长周期变化慢如蜗牛，飞行员有大把时间从容压杆修正，因此飞行品质规范甚至允许长周期出现极其缓慢的发散。需要说明的是，由于上述近似忽略了$\Delta\alpha$与压缩性耦合，长周期简化公式的计算精度不如短周期（典型算例误差约$20\%$），但它揭示的物理本质却无比透彻。
+\end{note}
+
+\begin{remark}\textbf{航空史上的惨痛沉浮：日航123号航班与苏城空难}\quad
+正常飞行中，长周期模态因为周期动辄上百秒，飞行员平时几乎感觉不到它的威胁。然而一旦飞机的全部液压操纵面失灵，长周期沉浮就会立刻显露出恐怖的一面。1985年8月12日，日本航空123号波音747客机起飞后不久后压力隔框破裂，垂直尾翼大半被炸飞，四套液压系统全数漏光，机长彻底失去了升降舵、副翼与方向舵的操纵能力。在随后长达32分钟的生死搏斗中，这架巨型客机陷入了剧烈的\textbf{长周期沉浮振荡}叠加\textbf{荷兰滚}的恐怖循环：机身不断在低头加速俯冲与抬头减速爬升之间剧烈起伏（周期约60～90秒），高滨雅己机长只能凭借对飞行力学的深刻直觉，通过\textbf{仅存的发动机油门推拉}（推油门抬头/阻滞俯冲，收油门压制爬升，利用左右引擎差动推力勉强纠偏）硬撑了半个多小时。无独有偶，四年后1989年美联航232号 DC-10 客机同样遭遇全液压失效，机长海恩斯正是在吸取了利用差动油门压制长周期沉浮的经验后，奇迹般地将客机引导至苏城机场迫降，挽救了185条生命。这两起航空史上的里程碑事件，让全球民航界深刻意识到：当舵面失去作用时，理解长周期能量振荡规律与推力耦合效应，真的能救命。
+\end{remark}
+
+\section{纵向动操纵性（开环操纵响应）}
+
+明白了飞机“撒手不管时会怎么晃”，下面我们正式把手放回驾驶杆与油门杆上，研究\textbf{纵向动操纵性}——给定操纵输入后，飞机各状态量（核心关注迎角$\alpha$、俯仰角$\theta$、俯仰角速度$q$、空速$V$与高度$H$）随时间演变的完整动态过程。
+
+先明确一个容易混淆的概念：飞行员在座舱里虽然直接扳动的是\textbf{升降舵}和\textbf{油门}，但他们脑子里真正想控制的目标（被控制量）并不是迎角或俯仰角速度，而是\textbf{飞行速度$V$、飞行轨迹$\gamma$和飞行高度$H$}；迎角和俯仰角速率只是实现轨迹控制的中间桥梁。
+
+\subsection{时域响应性能指标与典型单轴建模算例}
+在自动控制原理与飞行动力学中，评价系统对阶跃操纵指令的动态响应快慢与平稳程度，通用五个经典时域指标：
+\begin{itemize}[leftmargin=2em]
+   \item \textbf{延迟时间$t_d$}：响应曲线首次达到稳态值$50\%$所需的时间；
+   \item \textbf{上升时间$t_r$}：响应曲线从稳态值的$10\%$上升到$90\%$（对欠阻尼系统也常取首次到达稳态值$100\%$）所需的时间；
+   \item \textbf{峰值时间$t_p$}：响应曲线冲到第一个超调峰值所需的时间；
+   \item \textbf{最大超调量$M_p$}：峰值超出稳态值的百分比，$M_p = \frac{|y(t_p)-y(\infty)|}{|y(\infty)|}\times 100\%$；
+   \item \textbf{调节时间$t_s$}：响应曲线进入并此后始终保持在稳态值$\pm 2\%$（或$\pm 5\%$）误差带内所需的时间。
+\end{itemize}
+
+为了把前面抽象的状态空间、特征值、特征矢量与阶跃响应彻底串成一条活生生的计算链路，我们来看一个非常经典的风洞俯仰实验算例：
+
+\begin{example}[（风洞固定重心模型的单轴俯仰响应分析）]
+将一架飞机模型在重心处铰接固定于风洞中（只允许俯仰转动），测得其俯仰角扰动满足二阶微分方程：
+\begin{equation*}
+   \Delta\ddot{\theta} + 2\Delta\dot{\theta} + 5\Delta\theta = -5\delta_e \qquad (\text{角度单位为}\,\mathrm{rad})
+\end{equation*}
+\textbf{分析与求解：}
+\begin{enumerate}[leftmargin=2em]
+   \item \textbf{化为标准状态空间形式}：令俯仰角速度$q=\Delta\dot{\theta}$，则$\dot{q} = -5\Delta\theta - 2q - 5\delta_e$，写成矩阵形式：
+   \begin{equation*}
+      \begin{pmatrix} \Delta\dot{\theta} \\ \dot{q} \end{pmatrix}
+      = \begin{pmatrix} 0 & 1 \\ -5 & -2 \end{pmatrix}
+      \begin{pmatrix} \Delta\theta \\ q \end{pmatrix}
+      + \begin{pmatrix} 0 \\ -5 \end{pmatrix}\delta_e
+   \end{equation*}
+   \item \textbf{特征值与模态参数}：由$\det(\lambda\bm{I}-\bm{A}) = \lambda^2 + 2\lambda + 5 = 0$，解得共轭复根$\lambda_{1,2} = -1 \pm 2\mathrm{i}$。对照标准二阶形式立即得：无阻尼自然频率$\omega_n = \sqrt{5} \approx 2.24\,\mathrm{rad/s}$，阻尼比$\zeta = \frac{1}{\sqrt{5}} \approx 0.447$，半衰期$t_{1/2} = \frac{\ln 2}{1} \approx 0.69\,\mathrm{s}$。对应的归一化特征矢量为$\vec{v}_{1,2} = [-0.1826 \mp 0.3651\mathrm{i},\; 0.9129]^{\mathrm{T}}$。
+   \item \textbf{单位阶跃响应（$\delta_e = 1$，零初值）}：稳态时令导数为零得$\Delta\theta_{\mathrm{ss}} = -1\,\mathrm{rad}$、$q_{\mathrm{ss}} = 0$（升降舵正偏下摆产生低头力矩，机身最终低头配平）。解常系数非齐次方程可得精确解析解：
+   \begin{equation*}
+      \Delta\theta(t) = -1 + \mathrm{e}^{-t}\!\left(\cos 2t + \tfrac{1}{2}\sin 2t\right), \qquad
+      q(t) = \Delta\dot{\theta}(t) = -\frac{5}{2}\mathrm{e}^{-t}\sin 2t
+   \end{equation*}
+   其时间历程及各项时域指标如图\ref{fig:windtunnel_ex}所示：峰值时间$t_p = \pi/2 \approx 1.57\,\mathrm{s}$，超调量$M_p = \mathrm{e}^{-\pi/2} \approx 20.8\%$，约$4\,\mathrm{s}$后进入$\pm 2\%$稳态带。
+\end{enumerate}
+\end{example}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.86\textwidth]{figures/ch06/fig06_06_windtunnel_example.png}
+   \caption{单轴俯仰模型单位阶跃响应时间历程及典型时域指标标注}
+   \label{fig:windtunnel_ex}
+\end{figure}
+
+\subsection{升降舵阶跃输入的动态响应}
+回到真实的四阶纵向小扰动运动中，给升降舵一个正阶跃输入（推杆，舵面后缘下偏$\Delta\delta_e > 0$），飞机会经历怎样一场环环相扣的物理连锁反应？
+
+我们可以按“初态短周期”与“稳态长周期”两个时间舞台来拆解这一过程（参见图\ref{fig:elevator_step}）：
+\begin{enumerate}[leftmargin=2em]
+   \item \textbf{瞬间启动（短周期阶段，$0\sim 5\,\mathrm{s}$）}：升降舵下偏在平尾上产生一个很小的向上气动力，却借着长长的尾臂放大成显著的\textbf{低头俯仰力矩}（$M_{\delta_e}\Delta\delta_e < 0$），于是俯仰角速度$\Delta q$立刻冲向负值，迎角$\Delta\alpha$迅速减小并经短暂振荡趋向新的较小平衡迎角；由于迎角减小、全机升力跌破重力，航迹开始向下弯曲（$\Delta\gamma < 0$）；此时速度$\Delta V$还来不及明显增加。
+   \item \textbf{能量重分配（长周期阶段，$10\sim 200\,\mathrm{s}$）}：航迹向下俯冲后，重力沿航迹切向的分量$-mg\sin\gamma$变成向前的加速推手，速度$\Delta V$开始在长周期振荡中逐步攀升；随着速度升高、升力回涨，最终在新的更高平飞/下滑速度与更小平衡迎角下重新建立平衡（如果油门保持不动，低速迎角变小后阻力也随之改变，飞机将伴随新的稳态下滑角或略高速度稳定下来）。
+\end{enumerate}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.90\textwidth]{figures/ch06/fig06_05_elevator_causal_and_step.png}
+   \caption{升降舵正阶跃输入（推杆$\Delta\delta_e>0$）的物理因果链与四状态时域响应仿真}
+   \label{fig:elevator_step}
+\end{figure}
+
+从频域视角来看升降舵对迎角的响应也很有意思：如果飞行员以极低频率（接近阶跃）慢慢推拉杆，迎角与舵偏角恰好\textbf{相差$180^\circ$}（正舵偏对应负迎角稳态值）；当操纵频率接近飞机的\textbf{短周期自然频率$\omega_{n,\mathrm{sp}}$}时，幅值曲线出现明显的谐振峰值，此时飞机响应最为敏锐；而如果操纵频率远远高于$\omega_{n,\mathrm{sp}}$，飞机的惯性根本“跟不上杆”，幅值迅速衰减——这也是高频抖动干扰不会让大飞机剧烈点头的原因。
+
+\subsection{油门阶跃输入的动态响应}
+接下来看另一种纵向输入：\textbf{保持升降舵不动，突然推大一点油门（$\Delta\delta_p > 0$，假设推力线近似通过重心，不直接产生俯仰力矩）}。直觉往往会骗我们说：“推油门嘛，飞机当然是越飞越快！”——真的如此吗？
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.80\textwidth]{figures/ch06/fig06_07_throttle_response_slide.png}
+   \caption{推力过重心时增加油门阶跃输入的四状态时域响应（引自课程讲义）}
+   \label{fig:throttle_slide}
+\end{figure}
+
+看看图\ref{fig:throttle_slide}的真实响应曲线，你会大呼妙哉：
+\begin{itemize}[leftmargin=2em]
+   \item \textbf{初态}：推力瞬间大于阻力，飞机确实先向前加速（$\Delta V > 0$）；
+   \item \textbf{过渡}：速度一增大，动压上升使得升力大于重力，飞机自动抬头爬升（$\Delta\gamma > 0$），在爬升中多余的动能又转化为重力势能，把速度拉回；同时由于没有动升降舵、力矩平衡条件不变，迎角$\Delta\alpha$在轻微波动后\textbf{稳稳回到$0$}！
+   \item \textbf{稳态（常大气密度线化模型下）}：因为稳态迎角不变、俯仰力矩平衡要求$C_L$与原来一致，最终飞机令人意外地\textbf{以几乎原来的空速（$\Delta V_{\mathrm{ss}} \approx 0$）保持一个正的稳态上升角$\Delta\gamma_s > 0$定常爬升}！
+\end{itemize}
+
+\begin{note}\textbf{追问一步：推大一定油门，飞机能借着$\Delta\gamma_s > 0$一路爬升到太空吗？}\quad
+当然不能！上面的线化方程“冻结”了大气密度$\rho$，把推力当成了常数。在真实大气中，只要飞机开始上升，高度$H$不断增加，空气密度$\rho$就会越来越稀薄，发动机的可用推力$T_a(H)$随之不断衰减；等爬到某一更高高度、剩余推力重新归零时，上升角便自然回落到零，飞机最终会在\textbf{一个更高的平飞高度上重新稳定平飞}！把升降舵与油门这两种响应并排放在一起看，你就能彻底悟透老飞行员常念叨的口诀——在正常巡航速度区，\textbf{升降舵主要管姿态与空速，油门主要管总能量（高度与爬升率）}！
+\end{note}
+
+最后，我们把纵向开环操纵中四个核心状态变量的“初态看什么、稳态看什么”总结成一张实战速查表（表\ref{tab:long_step_flow}），只要理顺了这张表的因果逻辑，面对任何纵向阶跃输入，你都能闭着眼睛把四条响应曲线的起势、相位、振荡与终值画得八九不离十：
+
+\begin{table}[htbp]
+   \centering
+   \caption{纵向操纵阶跃输入下各状态变量的初态与稳态响应分析流程}
+   \label{tab:long_step_flow}
+   \begin{tabularx}{\textwidth}{l*{2}{>{\raggedright\arraybackslash}X}}
+      \toprule
+      \textbf{状态变量} & \textbf{初态响应（短周期主导）} & \textbf{稳态响应（长周期主导）} \\
+      \midrule
+      $\Delta V$ & 由初始输入的推力变化决定（纯动升降舵时初态近似为$0$；推油门则初态立即增大） & 由稳态迎角及阻力平衡决定；稳态迎角增大则阻力上升、平衡速度下降，油门增量则主要转为爬升角，空速趋近原值 \\
+      \midrule
+      $\Delta\alpha$ & 推油门时随$\Delta V$瞬变微调；动升降舵时直接受初始俯仰力矩驱动迅速朝新配平迎角移动 & 由纵向力矩平衡方程$C_{m\alpha}\Delta\alpha + C_{m\delta_e}\Delta\delta_e = 0$唯一决定（前提是飞机静稳定） \\
+      \midrule
+      $\Delta\gamma$ & 随初态升力与重力差值变化：速度增或迎角增（升力增）则航迹上弯，反之则下弯 & 由剩余推力决定（推大油门得正稳态爬升角$\Delta\gamma_s>0$，推杆低头减小迎角则常伴随稳态下滑） \\
+      \midrule
+      $\Delta q$ & 先由初始操纵力矩（$M_{\delta_e}\Delta\delta_e$）决定，紧接着受迎角恢复力矩与俯仰阻尼共同制约 & 若飞机纵向动稳定，最终必然衰减趋于$0$ \\
+      \bottomrule
+   \end{tabularx}
+\end{table}
+
+\section{横航向典型运动模态与简化分析}
+
+纵向运动干净利落，因为对称平面里只有俯仰一个转动轴；但一旦迈入横航向世界，滚转（绕$Ox_b$）与偏航（绕$Oz_b$）天生互相纠缠——滚转会引起侧滑，侧滑同时激发偏航力矩和滚转力矩，偏航又会因为内外翼线速度差引出滚转力矩……这种剪不断理还乱的交叉耦合，让横航向的自由运动分化出了性格迥异的\textbf{三大典型模态}。
+
+\subsection{横航向小扰动方程与三大典型模态}
+取状态矢量$\vec{x}=[\Delta\beta,\;\Delta p,\;\Delta r,\;\Delta\phi]^{\mathrm{T}}$、操纵矢量$\vec{u}=[\Delta\delta_a,\;\Delta\delta_r]^{\mathrm{T}}$，横航向四阶特征方程通常分解为：
+\begin{equation}
+   (\lambda - \lambda_R)(\lambda - \lambda_s)(\lambda^2 + 2\zeta_{\mathrm{DR}}\omega_{n,\mathrm{DR}}\lambda + \omega_{n,\mathrm{DR}}^2) = 0
+\end{equation}
+也就是\textbf{一个绝对值很大的负实根}（滚转模态）、\textbf{一对共轭复根}（荷兰滚模态）以及\textbf{一个很小的实根}（螺旋模态，可正可负），见图\ref{fig:s_plane_modes}(b)与图\ref{fig:lateral_timeline}。
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.94\textwidth]{figures/ch06/fig06_08_lateral_modes_timeline.png}
+   \caption{横航向三大典型模态（滚转、荷兰滚、螺旋）的时间尺度与响应演化对比}
+   \label{fig:lateral_timeline}
+\end{figure}
+
+先解答一个极其经典且直击物理本质的问题：\textbf{为什么飞机受到横航向突风扰动后，总是先表现出滚转运动，紧接着上演荷兰滚，最后才慢吞吞地显露出螺旋运动？}
+答案其实就浓缩在十二个字里：\textbf{出现先后看惯性，消失先后看阻尼！}
+常规布局的飞机，机身质量集中在纵轴附近，因此绕纵轴的滚转转动惯量$I_x$远远小于绕立轴的偏航转动惯量$I_z$（$I_x \ll I_z$），扰动一来，机身最容易“一碰就歪”，所以滚转运动第一个跳出来；但同时，宽大的机翼在滚转时扫过空气，产生了极其强劲的滚转阻尼导数$L_p$，瞬间就把纯滚转的能量吸干，故滚转模态最快谢幕。随后，由侧滑、偏航和滚转拉锯主导的荷兰滚模态唱起主角，随着航向与横向阻尼消耗能量，振荡在十几秒内逐步平息；等到所有快变量都尘埃落定、只剩下极其微弱的残余侧滑和坡度时，惯性最大、阻尼最小的螺旋模态才在几十上百秒的漫长时间里慢慢浮出水面。
+
+\subsection{滚转模态（Roll Subsidence Mode）}
+\paragraph*{物理特征与简化} 滚转模态几乎是纯粹绕$Ox_b$轴的单自由度衰减运动，主要变化量只有滚转角速度$p$与滚转角$\phi$，侧滑和偏航基本还没反应过来。沿用横航向惯量归一化缩写导数（本节中$L_i, N_i, Y_i$均指已除以相应转动惯量或质量的修正导数，为书写简洁省去顶横线），直接令$\beta = r = 0$，横航向四阶方程瞬间化为一阶惯性方程：
+\begin{equation}
+   \dot{p} = L_p p \implies \lambda_R = L_p \approx \frac{\bar{q}_* S b^2}{2 I_x V_*} C_{lp} < 0
+   \label{eq:roll_mode}
+\end{equation}
+对应的时间常数$\tau_R = -\frac{1}{L_p}$通常只有零点几秒到一两秒，且这是一个\textbf{强模态}，单自由度近似误差往往小于$2\%$！
+
+从式\eqref{eq:roll_mode}不难看出：低速大展弦比飞机（机翼长、$I_x$相对适中而$|C_{lp}|$大）比高速小展弦比三角翼战机具有更强的滚转阻尼，滚转衰减更快；随着飞行高度升高，空气密度$\rho$降低导致滚转阻尼减弱，$|\lambda_R|$变小、时间常数$\tau_R$变长（高空改平滚转会显得更“肉”一点）。
+
+\subsection{螺旋模态（Spiral Mode）}
+\paragraph*{物理特征与简化} 螺旋模态对应特征方程中那个离原点最近的微弱小实根$\lambda_s$，表现为扰动后期滚转角$\phi$与偏航角$\psi$单调而极其缓慢的变化（半衰期或倍幅时间常达几十至上百秒）。因为$|\lambda_s|$比滚转和荷兰滚的根小了一两个数量级，直接把四次特征方程$A\lambda^4 + B\lambda^3 + C\lambda^2 + D\lambda + E = 0$的高次项扔掉，只保留最后两项$D\lambda_s + E \approx 0$，便可得螺旋根近似解：
+\begin{equation}
+   \lambda_s \approx -\frac{E}{D} = -\frac{g(L_\beta N_r - L_r N_\beta)}{V_*(L_\beta N_p - L_p N_\beta) - g L_\beta}
+   \label{eq:spiral_root}
+\end{equation}
+注意到正常飞机$L_p < 0, N_\beta > 0$，分母为负，于是螺旋模态动稳定的充要条件（$\lambda_s < 0$）优雅地落在了分子上：
+\begin{equation}
+   L_\beta N_r - L_r N_\beta > 0 \quad \Longleftrightarrow \quad \frac{|L_\beta|}{|N_\beta|} > \frac{L_r}{|N_r|}
+   \label{eq:spiral_cond}
+\end{equation}
+（其中正常构型下$L_\beta < 0, N_r < 0, L_r > 0, N_\beta > 0$。）
+
+\paragraph*{直观的物理解释} 为什么航向静稳定性$N_\beta$太强、横向静稳定性$|L_\beta|$太弱，反而会引发恐怖的螺旋发散？跟着物理链条走一遍就懂了：假设飞机受到微扰向右轻轻滚转（$\Delta\phi > 0$），升力右倾拖着飞机产生右侧滑（$\Delta\beta > 0$）。此时两个恢复力矩同时开工：横向稳定力矩$L_\beta\Delta\beta < 0$试图把机翼拉平回左；而航向稳定力矩$N_\beta\Delta\beta > 0$试图把机头掰向右来消除侧滑，产生向右的偏航角速度$\Delta r > 0$。关键的耦合来了——机头向右偏航时，左侧外翼线速度比右侧内翼快，升力更大，顺势产生一个\textbf{向右滚转的交叉力矩$L_r\Delta r > 0$}！如果$|N_\beta|$大得过分、$|L_\beta|$又太弱，这个由偏航诱发的右滚力矩$|L_r\Delta r|$就会压倒横向回正力矩$|L_\beta\Delta\beta|$，导致右滚坡度越滚越大、侧滑继续、机头越转越急，飞机最终陷入越转越陡、速度狂飙的\textbf{向下螺旋俯冲}！
+
+\begin{remark}\textbf{“墓地螺旋”（Graveyard Spiral）与飞行安全}\quad
+由于螺旋发散极其缓慢（倍幅时间动辄几十秒），飞行员只要看一眼地平仪就能轻松反压副翼改出，因此飞行品质规范允许飞机存在缓慢的螺旋不稳定。但在没有外部视觉参考的夜航或穿云飞行中，如果飞行员轻信人体内耳前庭的错觉而不盯仪表，进入缓慢螺旋俯冲后甚至感觉自己在平稳直飞，一旦惊觉掉高度而本能猛拉杆，反而会收紧螺旋半径、加大过载直至空中解体——这就是航空史上臭名昭著的“墓地螺旋”（1999年小肯尼迪夜间驾机坠海事故即为此类典型悲剧）。此外，高亚声速高速飞行时往往$|L_\beta|/|N_\beta|$偏小，螺旋模态容易恶化；而高度升高时$|L_\beta|/|N_\beta|$增大，反而对螺旋稳定性有利。
+\end{remark}
+
+\subsection{荷兰滚模态（Dutch Roll Mode）}
+\paragraph*{物理特征} 如果说螺旋发散是“横向稳定弱、航向稳定强”惹的祸，那么\textbf{荷兰滚（Dutch Roll）}恰恰是它的硬币另一面——\textbf{横向静稳定性过强（$|C_{l\beta}|$大）、而航向静稳定性或偏航阻尼相对不足}时爆发的横航向耦合振荡！
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.72\textwidth]{figures/ch06/fig06_09_dutch_roll_motion.png}
+   \caption{荷兰滚模态的滚转—偏航—侧滑耦合运动示意（引自课程讲义）}
+   \label{fig:dutch_roll}
+\end{figure}
+
+如图\ref{fig:dutch_roll}所示，飞机受扰产生右滚转并引发正侧滑$\beta>0$后，航向静稳定力矩$N_\beta\beta$把机头向右拉、横向静稳定力矩$L_\beta\beta$把机身往左扳；由于惯性与交叉耦合导数的作用，等侧滑回零时偏航与滚转角速度并不为零，机身继续冲向另一侧形成左滚与左侧滑，如此周而复始。飞机一面左右摇晃机翼，一面摇头摆尾，偏航相位通常略超前于滚转，机翼翼尖在空中画出一条歪歪扭扭的“8”字，活像荷兰人在冰面上左右蹬腿滑行的优美（却让乘客胃里翻江倒海的）舞姿，因而得名“荷兰滚”。
+
+\paragraph*{简化分析与影响规律} 作为一级近似，若暂时忽略滚转运动（设$p=\phi=0$），把荷兰滚看作水平面内的偏航—侧滑二自由度振荡，可得简化特征方程：
+\begin{equation}
+   \lambda^2 - (N_r + Y_\beta)\lambda + (N_\beta - N_\beta Y_r + N_r Y_\beta) = 0
+   \label{eq:dutch_roll_approx}
+\end{equation}
+由于通常$|Y_r|\ll 1$、$|N_r Y_\beta|\ll N_\beta$，其无阻尼自然频率与阻尼比可简明地近似为：
+\begin{equation}
+   \omega_{n,\mathrm{DR}} \approx \sqrt{N_\beta}, \qquad
+   \zeta_{\mathrm{DR}} \approx -\frac{N_r + Y_\beta}{2\sqrt{N_\beta}}
+   \label{eq:dr_params}
+\end{equation}
+这组简明公式直接指出了高空高速后掠翼喷气机的“阿喀琉斯之踵”：
+\begin{itemize}[leftmargin=2em]
+   \item 大后掠翼本身会带来极大的横向静稳定导数$|C_{l\beta}|$，极易诱发剧烈荷兰滚；
+   \item 随着\textbf{飞行高度升高}，空气密度减小，垂尾提供的静稳定力矩与偏航阻尼同时缩水，荷兰滚频率和阻尼比双双下降；
+   \item 随着\textbf{速度增大}，静稳定力矩增大推高频率，而相对偏航阻尼减弱，阻尼比进一步下滑！
+\end{itemize}
+更要命的是，想增大$|L_\beta|/|N_\beta|$来治螺旋不稳定，偏偏会恶化荷兰滚；想减小$|L_\beta|/|N_\beta|$来压荷兰滚，又会招来螺旋发散！靠纯气动布局去同时伺候这两个冤家，设计师常常左右为难。怎么破局？答案一是靠精巧的多尾面气动配平，二是靠现代喷气机几乎标配的救星——\textbf{偏航阻尼器（Yaw Damper）}！
+
+\begin{remark}\textbf{背着“大蘑菇”怎么飞得稳？预警机的横航向静、动稳定性设计}\quad
+把第五章的横航向静稳定性与本章的荷兰滚、螺旋动稳定性结合起来看，\textbf{大型预警机}（如我国空警-500/空警-500A）堪称最直观的工程教材。预警机为了实现$360^\circ$无死角探测，必须在机背中央高高架起一座巨大的圆盘形相控阵雷达罩；这个“大蘑菇”在气动上可一点都不省心——一方面它本身在质心附近增加了可观的侧向投影面积与附加气动干扰，另一方面它在飞行中会向后拖出宽阔的低能尾流，\textbf{严重遮挡主垂直尾翼的气流效率}，直接削弱航向静稳定导数$C_{n\beta}$与偏航阻尼$N_r$，导致荷兰滚频率下滑、阻尼变差！再加上运-9这类上单翼运输机平台本身横向静稳定性$|C_{l\beta}|$偏强，若不补足航向稳定性，横航向的静、动稳定配比（$|L_\beta|/|N_\beta|$）极易失衡。
+
+仔细观察图\ref{fig:kj500a_tail}中空警-500A的尾部构型，就能一眼看穿设计师的妙手：在平尾左右翼尖外侧额外竖起了一对标志性的\textbf{端板式副垂尾}，恰好巧妙绕开了雷达罩后方的尾流死区，在干净来流中高效补回了航向静稳定导数$C_{n\beta}$与偏航阻尼$N_r$；同时在机尾腹下增设\textbf{腹鳍}，进一步增强航向静稳定性并适度平衡过强的上单翼横向静稳定性，从而一举把横航向静稳定性、荷兰滚阻尼与螺旋稳定性统统调校到舒适区间！
+\end{remark}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.76\textwidth]{figures/ch06/fig06_12_kj500a_aew_tail.png}
+   \caption{空警-500A预警机实拍：机背巨型相控阵雷达罩后方，清晰可见主垂尾、平尾翼尖双端板副垂尾及机尾腹鳍共同构成的多尾面横航向增稳布局（摄影：知乎@雪乃视界/猫头鹰视界，已获授权）}
+   \label{fig:kj500a_tail}
+\end{figure}
+
+\subsection{非常规模态：滚转—螺旋耦合模态}
+在正常布局飞机上，滚转模态和螺旋模态各自守着一个实根，井水不犯河水。但在某些特殊构型（例如小展弦比高翼载、滚转阻尼$L_p$骤降、横向静稳定性$|L_\beta|$偏弱而偏航阻尼$|N_r|$较强）或极端飞行状态下，滚转实根与螺旋实根会沿着实轴相向而行、撞在一起并分裂成一对\textbf{共轭复根}（即简化二次判别式$D^2 - 4CE < 0$），诞生一种称为\textbf{滚转—螺旋耦合模态（又称横侧长周期模态）}的非常规振荡，主要表现为$\beta$与$\phi$的缓慢耦合摇摆，对飞行员的滚转精确瞄准和着陆进近极为不利，设计中通常力求避免。
+
+\begin{remark}\textbf{偏航阻尼器的诞生与2011年图-154“跳舞客机”奇迹}\quad
+上世纪40年代末，当 B-47、F-86 和波音 707 等第一代大后掠翼喷气机飞上万米高空时，试飞员们震惊地发现飞机动不动就陷入停不下来的荷兰滚，而飞行员手动蹬舵去救往往因为半拍延迟反而与荷兰滚同频共振！工程师于是发明了自动控制救星——\textbf{偏航阻尼器}（见图\ref{fig:aileron_sas}右上方框图）：用陀螺仪实时测出偏航角速度$r$，经\textbf{冲洗滤波器（Washout Filter）}滤除稳态转弯信号后，自动反相驱动方向舵给出正比于$r$的阻尼偏转，瞬间把人为偏航阻尼$N_r$成倍拉高，把荷兰滚摁死在摇篮里，同时还不会和飞行员的正常协调转弯打架！
+
+至于失去了飞控/阻尼保护的荷兰滚有多惊险，2011年4月29日莫斯科郊外契卡洛夫斯基机场的一幕堪称教科书级教材：一架沉睡十年的图-154 客机在转场维修起飞后，由于检修人员误将自动控制系统线路接反，飞机起飞瞬间陷入幅值高达数十度的剧烈荷兰滚，在低空宛如醉汉般疯狂左右大坡度甩尾翻滚！危急关头，经验丰富的试飞员硬是冷静放弃了反向乱拧的常规副翼操作，配合发动机推力微调与精准的时机切入，险之又险地把这架“跳舞的图-154”平安拉回跑道，创造了航空史上的奇迹。
+\end{remark}
+
+\section{横航向动操纵性}
+
+横航向操纵的核心难点，恰恰在于副翼与方向舵\textbf{“动一发而牵全身”的强耦合性}：副翼本意只管滚转，却顺带惹出偏航与侧滑；方向舵本意只管偏航和侧滑，却又顺带掰动滚转。因此要完成一个干净利落的机动（比如无侧滑协调转弯），必须双舵默契协同。
+
+\subsection{副翼的操纵响应与角速度控制特性}
+定义右副翼后缘下偏、左副翼上偏为正副翼偏角（$\Delta\delta_a > 0$，产生向左滚转力矩$C_{l\delta_a}<0$）。给飞机施加一个正向副翼阶跃输入后，四个横航向状态变量的典型演化曲线如图\ref{fig:aileron_sas}左侧所示：
+\begin{enumerate}[leftmargin=2em]
+   \item \textbf{滚转角速度$p(t)$}：迅速向负方向建立，受副翼反偏航和侧滑带来的恢复力矩影响，曲线会出现轻微的荷兰滚波动（图中的“回凹”），随后趋向一个\textbf{非零的负稳态滚转角速度}：
+   \begin{equation}
+      \hat{p}_{\mathrm{ss}} = \frac{p_{\mathrm{ss}} b}{2V_*} \approx -\frac{C_{l\delta_a}}{C_{lp}}\,\delta_a
+      \implies
+      p_{\mathrm{ss}} \approx -\frac{2V_*}{b}\frac{C_{l\delta_a}}{C_{lp}}\,\delta_a
+      \label{eq:steady_roll_rate}
+   \end{equation}
+   物理上非常清晰：驱动滚转的操纵力矩$L_{\delta_a}\delta_a$与滚转阻尼力矩$L_p p$打成平手时，角加速度归零，飞机便以恒定角速度持续滚转！工程上也正是用式\eqref{eq:steady_roll_rate}按指标所需的稳态滚转速率来反推设计副翼尺寸。
+   \item \textbf{滚转角$\phi(t)$}：既然$p(t)$保持负常值，对其积分得到的滚转角$\phi(t)$就会沿负方向持续发展（左坡度绝对值不断增大）而不会停在某个固定角度！
+   \item \textbf{侧滑角$\beta(t)$与偏航角速度$r(t)$}：两股力量联手把侧滑推向负值（左侧滑$\beta<0$）——一是飞机左倾后升力水平分量拖着机身向左下方滑移；二是右副翼下偏阻力大引发的\textbf{副翼反偏航}（$C_{n\delta_a}>0$）先让机头瞬间右偏（$r$初态先出现一小段正向鼓包），紧接着航向静稳定性发力消除左侧滑，把机头拉向左转（$r$转为负值并伴随荷兰滚波动）。
+\end{enumerate}
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.95\textwidth]{figures/ch06/fig06_10_aileron_step_and_sas_loop.png}
+   \caption{左：正向副翼阶跃输入（$\Delta\delta_a>0$）四状态响应仿真；右：偏航阻尼器与纵向增稳控制回路框图}
+   \label{fig:aileron_sas}
+\end{figure}
+
+\begin{proposition}{副翼是“角速度操纵面”：如何让飞机稳定保持在一个固定坡度角？}
+正因为给住一个副翼偏角得到的是恒定滚转角速度而非固定滚转角，想要让飞机从平飞切入并稳稳停在某个期望滚转坡度$\phi_0$（例如盘旋转弯所需的$30^\circ$左坡度），飞行员绝不能一直死死压着驾驶杆不动，而必须打出一套四步连招：
+\begin{enumerate}[leftmargin=2em]
+   \item \textbf{压副翼起滚}：先向左压杆给定副翼偏角，使飞机获得滚转角速度开始压坡度；
+   \item \textbf{回中/微反压止滚}：即将到达目标坡度角时将副翼回中（必要时略反向轻压），利用滚转阻尼迅速将滚转角速度$p$减为零；
+   \item \textbf{蹬方向舵消侧滑}：同步蹬同侧方向舵抵消副翼反偏航与倾斜引起的侧滑，使侧滑角$\beta=0$（把仪表盘上的侧滑球稳稳“踩”在中央）；
+   \item \textbf{轻拉升降舵补升力}：由于机身倾斜后升力的铅垂分量变为$L\cos\phi < W$，必须略微上偏升降舵增大迎角补足升力，防止转弯中掉高度！
+\end{enumerate}
+\end{proposition}
+
+\subsection{方向舵的操纵响应与“蹬舵反倾斜”品质要求}
+与副翼截然不同，\textbf{方向舵是一个“角度操纵面”}：规定方向舵后缘左偏（蹬左舵）为正偏角（$\Delta\delta_r > 0$）。给定一个恒定的正向方向舵阶跃偏角后，飞机机头左偏（偏航角速度$r<0$），右侧翼面迎向来流形成\textbf{正侧滑角$\beta > 0$}；当航向静稳定回复力矩$C_{n\beta}\beta$与方向舵操纵力矩$C_{n\delta_r}\delta_r$相互抵消时，侧滑角便在几次荷兰滚衰减振荡后，稳定停留在一个与方向舵偏角同相的\textbf{恒定稳态侧滑角}上（如图\ref{fig:rudder_slide}所示）。
+
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.80\textwidth]{figures/ch06/fig06_11_rudder_response_slide.png}
+   \caption{蹬左舵（方向舵后缘左偏$\delta_r>0$）满足正常品质要求时的四状态时域响应（引自课程讲义）}
+   \label{fig:rudder_slide}
+\end{figure}
+
+细看图\ref{fig:rudder_slide}右上角的滚转角速度$p(t)$与右下角的滚转角$\phi(t)$，里面藏着第五章早已埋下伏笔的一条重要飞行品质红线：
+蹬左舵使方向舵后缘左偏（$\delta_r>0$）、机头向左偏航时，气流作用在垂直尾翼上产生\textbf{向右}的附加侧力（$\Delta C = C_{\delta_r}\delta_r > 0$），因为垂尾气动中心高于飞机质心，这个向右的侧力本身会顺手产生一个\textbf{向右滚转}的副产品（$C_{l\delta_r}\delta_r > 0$）；与此同时，左偏航建立起的正侧滑$\beta > 0$，又通过飞机的横向静稳定性产生一个\textbf{向左滚转}的力矩（$C_{l\beta}\beta < 0$）。对飞行员的操纵直觉而言，蹬左舵向左转时，机身理应顺势向左压坡度（$p<0,\;\phi<0$）；如果飞机的横向静稳定性太弱，以至于$|C_{l\beta}\beta| < |C_{l\delta_r}\delta_r|$，就会出现令人毛骨悚然的\textbf{“蹬舵反倾斜”}（左蹬舵机头左偏，机身反而向右歪，升力右倾又反过来拖慢左转！）。因此飞行品质规范明确要求方向舵偏转所产生的稳态滚转角速度必须与侧滑角符号相反（即蹬左舵必须左滚），这本质上是对飞机横向静稳定性下限提出的一道硬性约束。
+
+最后值得一提的是，本章全部的漂亮解析解与响应曲线，归根结底都是建立在\textbf{小扰动线性化}的温室里的；它们极其精准地刻画了飞机受扰或操纵后“起步阶段”的动态本质，而当战斗机做大迎角眼镜蛇机动、连续快滚或进入尾旋等极端大扰动运动时，气动非线性与惯性交叉耦合全面接管舞台，就必须回到完整的六自由度非线性方程与数值仿真中去一探究竟了。

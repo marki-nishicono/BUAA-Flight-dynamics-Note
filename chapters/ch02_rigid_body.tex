@@ -1,0 +1,205 @@
+\chapter{刚性飞行器的动力学方程}
+\begingroup
+\setlength{\abovedisplayskip}{2pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{2pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{0pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\setlength{\jot}{2pt}
+在上一章的末尾，我们导出了飞行器在机体坐标系下的动力学方程，如果我们想将方程应用到任意选取的一个坐标系，则我们应该考虑坐标系本身的运动对于方程的影响：
+\begin{equation}\begin{cases}
+   m(\frac{dV_x}{dt}+V_z\omega_y-V_y\omega_z)=F_x\\
+   m(\frac{dV_y}{dt}+V_x\omega_z-V_z\omega_x)=F_y\\
+   m(\frac{dV_z}{dt}+V_y\omega_x-V_x\omega_y)=F_z&
+\end{cases}\end{equation}
+\begin{note}
+   注意，此时三个方向上的力一定要是在本坐标系下的投影，别忘了惯性力！
+\end{note}
+
+在本章，我们的最重要工作是将飞机视作刚体，考虑作用在飞机上的各个力产生的力矩对于飞机本身的影响，这是一个非常重要的工作，我们不妨举一个例子来理解接下来的工作有什么意义
+\begin{example}
+   以最普通的对称定常平直飞行为例，如果我们需要计算出在某一高度下定常平飞状态需要的控制量$T,\delta_e$和状态量$V,\alpha$，我们分析质心运动可以写出以下方程：
+   \begin{equation*}
+      \begin{aligned}
+         T_R \cos\alpha&=D(\alpha,V)\\
+         G&=L(\alpha,V)+T_R \sin\alpha
+      \end{aligned}
+   \end{equation*}
+   此时仅有两个方程，如果我们需要得到推力和速度的关系$T_R(V)$，我们就需要先指定舵偏量，然后才能得到函数$T_R(V)$。但是如果我们再观察现有方程就会发现：任意舵角下飞机都可以保持原有迎角定常平直飞行，这显然是不合理的，这就是因为我们方程是针对质点建立的，遗漏了纵向力矩平衡关系。只需要补上方程：
+   \begin{equation*}
+      \sum M_y=0
+   \end{equation*}
+   我们就可以得到一系列的配平控制条件：$T_R(V),\alpha(V),\delta(V)$，刚体方程起到了减少解维数的重要作用，方便了我们后续的研究。
+\end{example}
+接下来我们的主要工作是1.建立任意动坐标系下的动量矩定理 2.带入飞机常用的动坐标系中分析 3.将原方程线性化
+
+\section{动量矩定理}
+鉴于本课程的前置课程中有《理论力学》，其中的刚体运动中已经详细讲解了任意坐标系下的动量矩定理，我们在此处仅作一个简略复习。
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.40\textwidth]{figures/ch02/fig02_01_moving_reference_frame.png}
+   \caption{惯性系指标均带上标'，动系则不带}
+\end{figure}
+我们将在如上图的坐标系架进行讨论，其中黑色框架是惯性系，蓝色框架是动系。在惯性系下，动量矩定理和牛顿第二定律有形式上的相似性：
+\begin{equation}
+   \begin{aligned}\frac{d\vec{{h}'}}{dt}&=\vec{{M}'}\end{aligned}
+\end{equation}
+此式中的动量矩、力矩均是在惯性系中观察得到的，我们现在将其迁入动系坐标框架，按照定义可以写出：
+\begin{equation}
+   \begin{aligned}
+      \vec{h}'&=\int(\vec{r}_0+\vec{r})\times\vec{V}\mathrm{d}m=\int\vec{r}_0\times\vec{V}\mathrm{d}m+\int\vec{r}\times\vec{V}\mathrm{d}m\\
+      \frac{\mathrm{d}\vec{h}'}{\mathrm{d}t}&=\boxed{\int\dot{\vec{r}}_0\times\vec{V}\mathrm{d}m}+\vec{r}_0\times\int\dot{\vec{V}}\mathrm{d}m+\frac{\mathrm{d}}{\mathrm{d}t}\left(\int\vec{r}\times\vec{V}\mathrm{d}m\right)\\
+      &=\vec{r}_0\times m\dot{\vec{V}}_c +\frac{\mathrm{d}}{\mathrm{d}t}\left(\int\vec{r}\times\vec{V}\mathrm{d}m\right)
+   \end{aligned}
+\end{equation}
+方框项由刚体的性质可以导出恒等于0。$(\int\vec{r}\times\vec{V}dm)$项正是动系坐标系下观察得到的动量矩，下对此项作一分解展开。
+\subsection{动系中的动量矩}
+\begin{equation}
+   \begin{aligned}
+      \vec{h} =\int\vec{r}\times\vec{V}dm &=\int\vec{r}dm\times\vec{V}_0+\int\vec{r}\times(\vec{\omega}\times\vec{r})dm\\
+      \int\vec{r}\mathrm{d}m\times\vec{V}_0 &=m\vec{r}_c \times \vec{V}_0
+   \end{aligned}
+\end{equation}
+如果动系的原点和刚体质心重合，则$\int\vec{r}dm\times\vec{V}_0=0$恒成立，恰好我们在前一章介绍的三种动坐标系均满足此条件！
+\begin{equation*}
+   \begin{aligned}
+      \vec{h}&=\int\vec{r}\times(\vec{\omega}\times\vec{r})dm\\
+      \frac{\mathrm{d}\vec{h}'}{\mathrm{d}t} &=\vec{r}_0\times m\dot{\vec{V}}_c+\frac{\mathrm{d}}{\mathrm{d}t}\int\vec{r}\times(\vec{\omega}\times\vec{r})\mathrm{d}m\\
+      \vec{M}' &=\int(\vec{r}_0+\vec{r})\times \mathrm{d}\vec{f}=\vec{r}_0\times\vec{F}+\int\vec{r}\times \mathrm{d}\vec{f}=\vec{r}_0\times m\dot{\vec{V}}_c+\vec{M}\\
+      \frac{d}{dt}\int\vec{r}\times(\vec{\omega}\times\vec{r})dm &= ?
+   \end{aligned}
+\end{equation*}
+
+再将我们推导的静动系动量矩、力矩转换关系式带入原惯性系方程就得到了我们本章最重要的公式：
+\begin{equation}
+   \frac{d\vec{h}}{dt}=\frac{\delta\vec{h}}{\delta t}+\vec{\omega}\times\vec{h}=\vec{M}
+\end{equation}
+其中前者用$\frac{\delta\vec{h}}{\delta t}$表示假设该动系为惯性系时的动量矩变化（由刚体在动系中的角速度变化引起$\bm{I}\frac{\mathrm{d}\vec{\omega}_b}{\mathrm{d}t}$），而$\vec{\omega}\times\vec{h}$项则表示动系带来的影响！
+
+\subsection{合并的分量式}
+接下来的工作是平凡的，只是将所有的矢量投影到动系的坐标分量上即可
+\begin{equation}\begin{cases}
+   h_x=\omega_xI_x-\omega_yI_{xy}-\omega_zI_{zx}\\
+   h_y=\omega_yI_y-\omega_xI_{xy}-\omega_zI_{yz}\\
+   h_z=\omega_zI_z-\omega_xI_{zx}-\omega_yI_{yz}&
+\end{cases}\end{equation}
+\begin{equation}\begin{cases}
+   \dfrac{dh_x}{dt}+(\omega_yh_z-\omega_zh_y)=M_x\\
+   \dfrac{dh_y}{dt}+(\omega_zh_x-\omega_xh_z)=M_y\\
+   \dfrac{dh_z}{dt}+(\omega_xh_y-\omega_yh_x)=M_z
+\end{cases}\end{equation}
+直接带入明显会产生大麻烦（项目太多不想打了），所以我们直接针对具体的坐标系进行研究。
+
+我们在机体、气流、航迹坐标系三个动系中，我们选择了机体坐标系：因为机体坐标系是固连在飞机上的，这就意味着惯性张量$\bm{I}$是一个定常的系数，大大简化了后续方程对时间的导数；同时固连还可以保持对称性，对称性意味着巨大的简化！综上结论，机体坐标系是最适合进行刚体力矩分析的动坐标系。
+
+\subsection{机体坐标系下的飞机转动方程}
+鉴于机体坐标系固连在机身上，且机身大多具备左右对称的性质，这就意味着$I_{xy}=I_{yz}=0$，方程可以得到以下分量式
+\begin{equation}\begin{cases}
+\begin{aligned}
+   I_x\dfrac{dp}{dt}+(I_z-I_y)qr-I_{zx}(pq+\dfrac{dr}{dt}) &=L\\
+   I_y\dfrac{dq}{dt}+(I_x-I_z)rp+I_{zx}(p^2-r^2) \ &=M\\
+   I_z\dfrac{dr}{dt}+(I_y-I_x)pq+I_{zx}(qr-\dfrac{dp}{dt}) &=N
+\end{aligned}
+\end{cases}\end{equation}
+
+\section{刚体运动学关系方程}
+但是接踵而来的就是一个更大的麻烦：如何表示出机体系中的角速度？我们来捋一下关于坐标转换和角度的关系，就会发现机体系中的飞机角速度是一个非常弱智且混乱的物理量：
+
+   1.一方面角速度确实是一个矢量，在地面坐标系和机体坐标系下有各自的分量；
+   
+   2.但是这个矢量不能够按照我们之前使用的地面-机体坐标转换矩阵进行变换，因为我们在定义转换矩阵的过程中对于使用的角度是有先后顺序的（zyx顺序）！而角速度也是在这个过程中定义的，也就是说不同方向的角速度在转换过程中经历的变换是不同的，如果直接套上相同的变换过程得到的结果是必然错误的！ 
+
+所以在此我们先对机体坐标系系中的角速度分量做一个分析
+
+\subsection{机体坐标系中的角速度}
+我们在前一章已经对于飞机的姿态进行了定义，是由偏航角、俯仰角和滚转角三者进行描述，同时从地面系变换到机体系也是按照这个顺序。同时我们应该注意到，滚转角的变化量。和最终机体坐标系的x轴重合，所以滚转角速度可以直接写入机体系角速度的x分量。
+
+同理按照这个逻辑，俯仰角速度就需要经过的俯仰角和滚转角的变换，偏航角就需要经过三道变换，所以最终在动系下的角速度应该写成如下形式：
+\begin{equation}
+   {\begin{bmatrix}p\\q\\r\end{bmatrix}}=L(\phi)   \left( {\begin{bmatrix}\dot{\phi}\\0\\0\end{bmatrix}}+L(\theta)({\begin{bmatrix}0\\\dot{\theta}\\0\end{bmatrix}}+{L(\psi)\begin{bmatrix}0\\0\\ \dot{\psi}\end{bmatrix}}) \right)\label{omega-dir}
+\end{equation}
+经过此变换我们就成功将原先在不同坐标系下描述出的滚转、俯仰、偏航角速度在机体坐标系下统一表示出来了，将上式的矩阵带入具体形式就可以得到：
+\begin{equation}\begin{aligned}
+   \begin{cases}
+      p=\dot{\phi}-\dot{\psi}\sin\theta  \\
+      q=\dot{\theta}\cos\phi+\dot{\psi}\sin\phi \cos\theta \\
+      r=-\dot{\theta}\sin\phi+\dot{\psi}\cos\phi \cos\theta
+   \end{cases}
+      \&
+   \begin{cases}
+      {\frac{d\phi}{dt}=p+\tan\theta(q\sin\phi+r\cos\phi)}\\
+      {\frac{d\theta}{dt}=q\cos\phi-r\sin\phi}\\
+      {\frac{d\psi}{dt}=\frac1{\cos\theta}(q\sin\phi+r\cos\phi)}
+   \end{cases}
+\end{aligned}\end{equation}
+
+\section{方程的线性化}
+由于动系的动量矩方程具有非线性、系数时变性和高度耦合性，我们需要利用飞机自身的各种性质和飞行状态来简化方程。在接下来的分析中我们将使用以下假设：
+\begin{assumption}\textbf{线性化基础}\quad
+
+   1.飞机的运动是由操纵决定的基准运动加上外界干扰导致的小扰动运动构成的。
+
+   2.飞机具有对称平面（机体坐标系xoz平面），并且忽略操纵转动部件产生的反向力矩和陀螺效应。
+
+   3.基准运动中，飞机的对称面始终和铅垂面重合（滚转角为0），质心做平面运动，且此平面和飞机对称面重合（侧滑角为0）。
+
+   4.在这种运动状态下，状态量和控制量之外的物理参数均视作不变，即“系数冻结”。
+\end{assumption}
+
+\subsection{线性化方法}
+\begin{theorem}{线性化方法}
+   针对飞机满足的任意运动方程：
+   \begin{equation*}
+      \begin{cases}
+         f_1(x_1,x_2 \dots x_n)=0\\
+         f_2(x_1,x_2 \dots x_n)=0\\
+         \dots\\
+         f_m(x_1,x_2 \dots x_n)=0
+      \end{cases}
+      (x_i=x_{i*}+\Delta x_i)
+   \end{equation*}
+   注意，此处括号内的变量$x_i$指的是状态变量（包含各个坐标变量和其一阶导数），可以表示为基准运动+扰动运动，由于小扰动假设我们可以使用偏微分的定义展开方程：
+   \begin{equation*}
+      \begin{cases}
+         f_1(x_{1*},x_{2*} \dots x_{n*})+\sum_{i=1}^{n} \frac{\partial f_1}{\partial x_i}|_{(x_{1*},x_{2*} \dots x_{n*})} \Delta x_i=0\\
+         f_2(x_{1*},x_{2*} \dots x_{n*})+\sum_{i=1}^{n} \frac{\partial f_2}{\partial x_i}|_{(x_{1*},x_{2*} \dots x_{n*})} \Delta x_i=0\\
+         \dots\\
+         f_m(x_{1*},x_{2*} \dots x_{n*})+\sum_{i=1}^{n} \frac{\partial f_m}{\partial x_i}|_{(x_{1*},x_{2*} \dots x_{n*})} \Delta x_i=0
+      \end{cases}
+   \end{equation*}
+   鉴于飞机在基准运动中也要满足运动方程，故$f_j(x_{1*},x_{2*} \dots x_{n*})=0$于是我们有最终的方程：
+   \begin{equation}
+      \begin{cases}
+         \sum_{i=1}^{n} \frac{\partial f_1}{\partial x_i}|_{(x_{1*},x_{2*} \dots x_{n*})} \Delta x_i=0\\
+         \sum_{i=1}^{n} \frac{\partial f_2}{\partial x_i}|_{(x_{1*},x_{2*} \dots x_{n*})} \Delta x_i=0\\
+         \dots\\
+         \sum_{i=1}^{n} \frac{\partial f_m}{\partial x_i}|_{(x_{1*},x_{2*} \dots x_{n*})} \Delta x_i=0
+      \end{cases}
+   \end{equation}
+   事实上，上式中的各个线性扰动导数$\frac{\partial f_j}{\partial x_i}|_{(x_{1*},x_{2*} \dots x_{n*})}$大多不是通过理论计算得到，而是进行多工况风洞或实机实验得到！
+\end{theorem}
+注意，在后续的书写中，线性化方程中状态变量的意义一定要明确：是基于基准运动上的小干扰运动的状态偏差量，故加上$\Delta$标识；当然了，如果原基准运动中该状态变量就是0，那么也可以不加$\Delta$。
+
+\subsection{力和力矩的线性化}
+在上述过程中，我们只是写出了对于一般方程的普遍性线性化，但是带入到具体的力和力矩时，未必所有的状态变量都会参与影响，我们从实验得到以下线性化结果：
+
+气动力矩线性化结果：
+\begin{equation}
+   \begin{aligned}
+   \Delta L&=L_{\beta}\Delta\beta+L_{p}\Delta p+L_{r}\Delta r+L_{\delta a}\Delta\delta a+L_{\delta r}\Delta\delta r \\
+   \Delta M&=M_{V}\Delta V+M_{H}\Delta H+M_{\alpha}\Delta\alpha+M_{\dot{\alpha}}\Delta\dot{\alpha}+M_{q}\Delta q+M_{\delta_e}\Delta\delta_e \\
+   \Delta N&=N_\beta\Delta\beta+N_p\Delta p+N_r\Delta r+N_{\delta a}\Delta\delta a+N_{\delta r}\Delta\delta r
+   \end{aligned}
+\end{equation}
+
+推力与气动力线性化结果：
+\begin{equation}
+   \begin{aligned}
+      &\Delta T=T_V\Delta V+T_H\Delta H+T_{\delta p}\Delta\delta p&   \\
+      &\Delta D=D_V\Delta V+D_H\Delta H+D_\alpha\Delta\alpha+D_{\delta e}\Delta\delta e \\
+      &\Delta L=L_{V}\Delta V+L_{H}\Delta H+L_{\alpha}\Delta\alpha+L_{\dot{\alpha}}\Delta\dot{\alpha}+L_{q}\Delta q+L_{\delta e}\Delta\delta e \\
+      &\Delta C=C_\beta\Delta\beta+C_p\Delta p+C_r\Delta r+C_{\delta a}\Delta\delta a+C_{\delta r}\Delta\delta r
+      \end{aligned}
+\end{equation}
+
+同时也应该注意，现在这些力的方向和分量大小仍然是基于第一章的作用力分析，如果我们需要将他们统一到同一个坐标系下，我们可能需要进行合适的矩阵变换才能使用。
+\par\endgroup

@@ -1,0 +1,178 @@
+\chapter{飞机的操纵稳定性（选修·非必修拓展）}
+
+\begin{note}\textbf{选修范围说明（非必修）}\quad
+本章内容脱胎于《飞行器操纵稳定性》高阶讲义，属于本课程的\textbf{非必修拓展模块}，面向对“飞行员手感、驾驶杆力设计、机动载荷边界以及现代电传飞控”充满好奇的读者。为了不让繁琐的代数消元消磨掉大家的阅读热情，本章有意省略冗长的中间推导，不再过度掉书袋，而是把笔墨集中在\textbf{核心公式的物理由来、几何直觉与工程取舍}上——帮你打通从古典气动操稳迈向现代飞行控制系统的“最后一公里”。
+\end{note}
+
+在前面第四至第六章里，我们其实一直默认了一个相当“理想化”的前提：飞行员想把升降舵扳到几度就能纹丝不动地锁死在几度（这叫做\textbf{握杆状态，Stick-Fixed}）。可如果你真正坐进过早期无助力飞机的驾驶舱，就会立刻发现事情没那么简单——几百公里时速的气流呼啸着拍打在升降舵面上，舵面会顺着气流自己往上或往下“飘”，飞行员不仅要关心\textbf{舵偏了几度}，更切身关心\textbf{手上得使多大劲（杆力）}！太轻了轻轻一碰就拉断机翼，太重了飞一趟长途胳膊酸到发抖。操纵稳定性这门学问，正是把“飞机本体气动特性”和“飞行员的操控手感”真正拴在了一起。
+
+\section{握杆与松杆：从“舵面锁死”到“驾驶杆手感”}
+
+\subsection{铰链力矩：飞行员手上的力从哪来？}
+在纯机械拉杆/钢索操纵的飞机上，飞行员推拉驾驶杆所感受到的力，归根到底来自气动力作用在升降舵面上、绕着舵面转轴（铰链轴）产生的力矩，称为\textbf{铰链力矩$H_e$}（规定使舵面后缘向下偏转为正）。
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch07/fig07_01_elevator_tab_geometry.png}
+   \caption{升降舵铰链轴与配平调整片几何结构示意（引自《操作稳定性讲义》）}
+   \label{fig:elevator_tab}
+\end{figure}
+
+参照图\ref{fig:elevator_tab}，仿照升力、力矩系数的无量纲化套路，用动压$\frac{1}{2}\rho V^2$、升降舵面积$S_e$与平均弦长$c_e$一除，便得到全章第一个核心公式——\textbf{铰链力矩系数}：
+\begin{equation}
+   C_{he} = \frac{H_e}{\frac{1}{2}\rho V^2 S_e c_e} = b_0 + b_1\alpha_t + b_2\delta_e + b_3\delta_\tau
+   \label{eq:hinge_moment}
+\end{equation}
+不必死背推导，只要看懂这四个系数$b_0, b_1, b_2, b_3$各自扮演的物理角色就全通了：
+\begin{itemize}[leftmargin=2em]
+   \item $b_0$：零迎角、零舵偏及零调整片偏角时的固有铰链力矩系数，对称翼型升降舵通常取$b_0 = 0$；
+   \item $b_1 = \partial C_{he}/\partial \alpha_t < 0$：平尾迎角变化带来的“风标吹拂效应”。飞机抬头$\alpha_t > 0$时，气流从下方兜住升降舵后缘，把它往上吹（负铰链力矩）；
+   \item $b_2 = \partial C_{he}/\partial \delta_e < 0$：舵面偏转自身的“气动回复效应”。你把舵面往下压（$\delta_e > 0$），气流便拼命把它往回吹平，产生阻碍你偏舵的负力矩——正是$|b_2|$给了飞行员“越推越沉”的手感；
+   \item $b_3 = \partial C_{he}/\partial \delta_\tau < 0$：舵面后缘那块小小的\textbf{调整片（Trim Tab）}产生的“四两拨千斤”杠杆效应。调整片面积很小，几乎不影响全机升力和俯仰力矩，但因为它挂在离铰链轴最远的舵面尾端，轻轻下偏一点$\delta_\tau > 0$，就能靠长力臂撬动巨大的反方向铰链力矩，把整个升降舵轻松“顶”起来！
+\end{itemize}
+
+\begin{remark}\textbf{气动补偿的巧思与“过补偿”陷阱}\quad
+低空高速大飞机动压极大，铰链力矩动辄大到人类双臂根本扳不动。在液压助力普及前，工程师发明了\textbf{移轴补偿}（把铰链轴往后移，靠近舵面压心以缩短力臂）和\textbf{角补偿}（在铰链轴前方伸出一小块翼尖面帮忙分担气动力）。但千万不能补偿过头——一旦出现“过补偿”导致$b_2 > 0$，舵面稍偏就会被气流猛地掀向极限位置，驾驶杆反而把飞行员的手往反方向扯，极其危险！
+\end{remark}
+
+\subsection{松杆静稳定性与松杆中性点}
+现在试着做个思想实验：飞机原本配平好好的，飞行员突然撒开双手（\textbf{松杆状态，Stick-Free}），这时一阵突风让迎角增加了$\Delta\alpha > 0$。如果飞行员死握着杆不放，平尾会产生完整的低头恢复升力；但现在撒手了，升降舵处于自由“漂浮”状态，在气流吹拂下只能停在铰链力矩归零的位置（$b_1\Delta\alpha_t + b_2\Delta\delta_{\mathrm{free}} = 0$），于是舵面自己向上漂起一个\textbf{松浮角}：
+\begin{equation}
+   \Delta\delta_{\mathrm{free}} = -\frac{b_1}{b_2}\Delta\alpha_t < 0
+\end{equation}
+舵面往上一翘，平尾的有效弯度减小，原本该产生的向下回正力矩立刻打了折扣！把这份折扣打包成一个简洁的无量纲数，叫做\textbf{松浮因子$F$}：
+\begin{equation}
+   F = 1 - \frac{a_e b_1}{a_t b_2} < 1
+   \label{eq:float_factor}
+\end{equation}
+其中$a_t = \partial C_{L,t}/\partial\alpha_t$、$a_e = \partial C_{L,t}/\partial\delta_e$分别为平尾对迎角和舵偏的升力线斜率。平尾升力效率乘上$F$缩水之后，全机气动焦点的位置自然往前挪了一截——这个撒手状态下的临界重心位置，就是\textbf{松杆中性点$h'_n$}：
+\begin{equation}
+   h'_n = h_{n,wb} + F\, \bar{V}_H \frac{a_t}{a'}\!\left(1 - \frac{\partial\varepsilon}{\partial\alpha}\right)
+   \label{eq:stick_free_np}
+\end{equation}
+（其中$\bar{V}_H = \frac{\bar{l}_t S_t}{S\bar{c}}$为以翼身中性点为参考的平尾容积，$a'$为松杆状态下的全机升力线斜率。）物理结论极其朴素：因为通常$F < 1$，\textbf{松杆中性点$h'_n$位于握杆中性点$h_n$之前}（典型值$h_n - h'_n \approx 0.08$倍平均气动弦长）。也就是说，撒开手后飞机的静稳定裕度会变小；如果某架飞机的重心恰好落在了$h'_n$与$h_n$之间，它握着杆时老老实实，一撒手就发散！
+
+\subsection{配平调整片与杆力平衡曲线}
+巡航一飞就是好几个小时，总不能让飞行员全程攥着几公斤的力死扛着驾驶杆。于是飞行员会转动座舱里的配平手轮偏转调整片$\delta_\tau$，让当前巡航速度下升降舵正好在需要的配平角$\delta_{e,\mathrm{trim}}$处自然漂浮（$C_{he}=0$），此时手上的杆力归零，称为\textbf{杆力配平}。
+
+如果配平好了之后飞机偏离了配平速度$V_{\mathrm{trim}}$，杆力$P_e$会怎么变化？按讲义约定\textbf{拉杆力为正（$P_e>0$）、向后拉杆位移$\Delta s>0$}，则操纵传动比$G = -\Delta\delta_e/\Delta s > 0$，杆力与铰链力矩直接挂钩：$P_e = G\, H_e = \frac{1}{2}\rho V^2 S_e c_e G\, C_{he}$。略去繁复代入，最终可整理成一条极其简洁的关于速度平方的抛物线：
+\begin{equation}
+   P_e = A + B \cdot \frac{1}{2}\rho V^2, \qquad
+   \left.\frac{\partial P_e}{\partial V}\right|_{V_{\mathrm{trim}}} = -\frac{2A}{V_{\mathrm{trim}}} \propto (h - h'_n), \qquad
+   \left|\frac{\partial P_e}{\partial V}\right|_{V_{\mathrm{trim}}} \propto (h'_n - h)\quad(h < h'_n)
+   \label{eq:stick_force_grad}
+\end{equation}
+式\eqref{eq:stick_force_grad}的右半边绝对值得划重点！在配平速度点$V_{\mathrm{trim}}$附近，\textbf{杆力梯度的大小直接正比于松杆静稳定裕度$(h'_n - h)$}（在拉杆为正的约定下，松杆静稳定对应负的杆力梯度$\partial P_e/\partial V < 0$；若以推杆力为正绘图，则表现为正斜率，如图\ref{fig:stick_force_cg}(a)所示）：
+\begin{itemize}[leftmargin=2em]
+   \item 只要飞机松杆静稳定（$h < h'_n$），想加速就得往前推杆、想减速就得往后拉杆，完全符合人类直觉，且调节配平调整片$\delta_\tau$可以自由移动零杆力配平速度$V_{\mathrm{trim}}$；
+   \item 一旦重心退到松杆中性点之后，杆力梯度反号，加速反而要往回拉杆，手感彻底“拧巴”。
+\end{itemize}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.92\textwidth]{figures/ch07/fig07_02_stick_force_and_cg_envelope.png}
+   \caption{左：不同调整片偏角下的杆力—速度平衡曲线；右：受操纵性与稳定性双向夹击的飞机允许重心包线}
+   \label{fig:stick_force_cg}
+\end{figure}
+
+\section{机动飞行中的操稳：定常拉升与每\texorpdfstring{$g$}{g}杆力}
+
+平飞只是日常通勤，真正考验操稳设计的硬菜是\textbf{机动飞行}——最经典的模型就是飞机在纵向铅垂面内做\textbf{定常拉升}（在拉起圆弧轨迹的最低点附近，速度$V$、迎角增量$\Delta\alpha$与俯仰角速度$q$保持常值，法向过载$n = L/W > 1$）。
+
+\begingroup
+\setlength{\intextsep}{3pt}
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.46\textwidth]{figures/ch07/fig07_03_pullup_geometry.png}
+   \caption{飞机定常拉升圆周运动受力与角速度示意（引自《操作稳定性讲义》）}
+   \label{fig:pullup_geom}
+\end{figure}
+\endgroup
+
+\subsection{握杆机动点与每\texorpdfstring{$g$}{g}舵偏角的由来}
+为什么同样是增大$\Delta C_L = (n-1)C_W$的升力，在定常拉升时所需的拉杆舵偏量，会比单纯在低速平飞时大得多？看一眼图\ref{fig:pullup_geom}就瞬间秒懂：
+飞机在圆弧底部做向上弯曲的航迹运动，需要向心加速度$a_n = (n-1)g = Vq$，因此机身必然带着一个不为零的\textbf{抬头俯仰角速度}：
+\begin{equation}
+   q = \frac{(n-1)g}{V}
+\end{equation}
+机头往上转，长长的机尾就带着平尾猛地往下扫！平尾相对气流多出了一股从下往上吹的附加迎角$\Delta\alpha_{t,q} = q l_t / V$，瞬间激发出一个强劲的\textbf{低头俯仰阻尼力矩$C_{mq}\hat{q} < 0$}（其中无量纲俯仰角速率$\hat{q}=\frac{q\bar{c}}{2V}$）——仿佛有一只无形的大手死死按住机头，不让你轻易拉起来！
+
+飞行员为了对抗这股额外的俯仰阻尼，必须在原本平衡迎角的舵偏之外，\textbf{再多往后拉一截升降舵}。把升力方程和俯仰力矩方程联立并略去微小的$C_{Lq}$，立即解出每增加$1g$法向过载所需的升降舵偏角（\textbf{每$g$舵偏角}）：
+\begin{equation}
+   \frac{\Delta\delta_e}{n - 1} = -\frac{C_W C_{L\alpha}}{\Delta}(h - h_m), \qquad
+   h_m = h_n - \frac{C_{mq}}{2\mu}
+   \label{eq:elevator_per_g}
+\end{equation}
+其中$\mu = \frac{2m}{\rho S \bar{c}}$为飞机相对质量比，$h_m$就是我们在第六章短周期模态里已经打过照面的\textbf{握杆机动点（Stick-Fixed Maneuver Point）}，$(h_m - h)$称为\textbf{握杆机动裕度}！由于$C_{mq} < 0$，握杆机动点永远躲在握杆中性点$h_n$后面；而高空空气稀薄时质量比$\mu$变大，阻尼相对变弱，机动点$h_m$就会向中性点$h_n$靠拢，高空拉杆会显得比低空“更贼、更灵敏”。
+
+同理，如果计及舵面松浮效应，把握杆换算到驾驶杆拉手上，就对应得到\textbf{松杆机动点$h'_m$}以及飞行品质规范里最核心的操纵手感指标之一——\textbf{每$g$杆力}：
+\begin{equation}
+   \frac{P_e}{n - 1} \propto (h'_m - h)
+   \label{eq:stick_force_per_g}
+\end{equation}
+妙的是，在低速不可压缩条件下，\textbf{每$g$杆力几乎与飞行速度无关，只取决于重心到松杆机动点的距离}！这在工程上有极高的安全价值：如果每$g$杆力太小（重心太靠后逼近$h'_m$），飞行员紧急避险时一激动轻轻一拉杆就可能瞬间拉出$8g$、$9g$把民航客机拉解体；反之如果每$g$杆力太大（重心太靠前），战斗机在空战格斗中拉个$6g$过载就得用双手吃奶的劲，飞行员根本吃不消！军机与民机规范因此都对每$g$杆力的上下限作出了严格规定。
+
+\subsection{重心允许范围（CG Envelope）的工程由来}
+把前面所有的知识点收束到一起，就诞生了每一架飞机出厂手册里都必须严格遵守的“生命线”——\textbf{允许重心包线}（图\ref{fig:stick_force_cg}(b)）。一架飞机的重心既随燃油消耗变化，又随乘客座位、货物与武器挂载移动，为什么航空公司值机和机务配载必须死守重心前限和后限？
+\begin{itemize}[leftmargin=2em]
+   \item \textbf{重心后限（由稳定性与防过灵敏卡死）}：重心太靠后，逼近甚至越过松杆/握杆中性点与机动点，会导致静稳定裕度不足、杆力/舵偏反操纵以及每$g$杆力过小（一碰杆就过载失控）；
+   \item \textbf{重心前限（由操纵性与起降舵效卡死）}：重心太靠前，飞机稳得像块铁板，机动性极差，每$g$杆力和配平杆力双双超标；最要命的是在起飞抬前轮与着陆拉平这两个低速大迎角关口，即使飞行员把升降舵拉到底（达到最大舵偏角），也掰不动沉重的机头！
+\end{itemize}
+（顺便提一句，当年在603所实习的航空学子，光是吃透一架运输机的重量与重心平衡手册就得啃上整整一个月，可见这小小的一段重心区间背后凝聚了多少操稳心血。）
+
+\begin{note}\textbf{横向机动一瞥：定常协调盘旋}\quad
+纵向有定常拉升，横侧向对应的经典机动则是\textbf{定常水平协调盘旋}（保持高度不变、侧滑角$\beta=0$、以恒定坡度角$\phi$与转弯角速度绕铅垂轴画圆）。此时升力的铅垂分量平衡重力、水平分量提供向心力，因此过载自然满足$n = 1/\cos\phi$（例如$60^\circ$大坡度盘旋正好对应$2g$过载！）。由于机身倾斜且同时存在偏航角速度$r$和俯仰角速度$q$，外侧机翼速度比内侧快而产生向内滚转的力矩，为了稳住坡度不越滚越陡，飞行员在盘旋中往往还需要略微“反压一点副翼”（顶坡度），同时轻拉升降舵维持$n=1/\cos\phi$的过载——这也再次印证了飞机各通道操纵之间奇妙的力学联动。
+\end{note}
+
+\section{频域视角：传递函数、开环频率特性与模态谐振}
+
+前面我们在时域里看曲线随时间一条条走完，直观固然直观，但真要设计自动控制律或分析飞机对连续扰动（如大气湍流、飞行员连续微调）的脾气，工程师们更偏爱把微分方程做一次拉普拉斯变换，切入\textbf{频域视角}。
+
+对纵向线性化状态方程$\dot{\vec{x}}=\bm{A}\vec{x}+\bm{B}\vec{u}$在零初始条件下取拉氏变换$(s\bm{I}-\bm{A})\vec{X}(s)=\bm{B}\vec{U}(s)$，利用克莱姆法则就能写出任意状态变量对升降舵（或油门）输入的\textbf{开环传递函数}，例如：
+\begin{equation}
+   G_{\alpha\delta_e}(s) = \frac{\Delta\alpha(s)}{\Delta\delta_e(s)} = \frac{N_{\alpha\delta_e}(s)}{\Delta_{\mathrm{long}}(s)}, \qquad
+   G_{V\delta_e}(s) = \frac{\Delta V(s)}{\Delta\delta_e(s)} = \frac{N_{V\delta_e}(s)}{\Delta_{\mathrm{long}}(s)}
+   \label{eq:tf_long}
+\end{equation}
+不必去背那些动辄三次方的分子系数，你只需要记住一个顶有用的全局结构：\textbf{同一架飞机所有纵向传递函数都共享同一个四阶特征分母$\Delta_{\mathrm{long}}(s) \approx \Delta_{\mathrm{sp}}(s)\,\Delta_{\mathrm{ph}}(s)$}！分母的根（极点）决定了飞机固有模态的频率与阻尼，而分子的根（零点）则决定了不同状态变量对哪一频段的激励更敏感。
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.94\textwidth]{figures/ch07/fig07_04_bode_and_fbw_loop.png}
+   \caption{左：纵向开环幅频与相频特性（Bode图，标注沉浮与短周期谐振峰）；右：现代电传飞控与人—机闭环系统结构框图}
+   \label{fig:bode_fbw}
+\end{figure}
+
+把$s = \mathrm{j}\omega$代入传递函数画成波特图（图\ref{fig:bode_fbw}左），飞机的全部脾气便一览无余：
+\begin{itemize}[leftmargin=2em]
+   \item \textbf{低频区（$\omega \ll \omega_{\mathrm{ph}}$）}：低频正弦操纵对应准静态响应（$G(\mathrm{j}\omega)\to G(0)$），曲线平坦趋近静态增益，迎角与升降舵相位相差$180^\circ$；
+   \item \textbf{长周期谐振峰（$\omega \approx \omega_{\mathrm{ph}}$）}：在速度响应$|G_{V\delta_e}|$上拔地而起一个尖锐的峰（因为长周期阻尼比$\zeta_p$很弱！），而在常见巡航构型中迎角曲线上的低频波动则平缓得多；
+   \item \textbf{短周期谐振峰（$\omega \approx \omega_{\mathrm{sp}}$）}：在迎角与俯仰角速率响应上出现明显的共振隆起，同时伴随相位急剧下滑；横侧向副翼/方向舵频响同理会在\textbf{荷兰滚频率$\omega_{\mathrm{DR}}$}处冒出显眼的谐振峰；
+   \item \textbf{高频区（$\omega \gg \omega_{\mathrm{sp}}$）}：幅值按$-20(\deg D - \deg N)\,\mathrm{dB/dec}$快速滚降（如俯仰角通道渐近为$-40\,\mathrm{dB/dec}$，迎角与速度通道渐近为$-20\,\mathrm{dB/dec}$）——飞机质量与惯量太大，高频抖杆根本带动不了机身。
+\end{itemize}
+
+\section{从“自然操稳”走向“电传飞控”与飞行品质评定}
+
+读到这里，你大概已经强烈感受到纯机械、纯气动操纵的无奈：飞机从低空低速起降一路加速到高空两倍声速，动压变化几十倍、焦点大幅后移、松杆与握杆差异巨大、螺旋与荷兰滚互相掣肘，单靠几根拉杆、几片气动补偿面和人的一双手，早已力不从心。
+
+于是航空史顺理成章地走过了一条波澜壮阔的演进之路：
+\begin{enumerate}[leftmargin=2em]
+   \item \textbf{液压助力 + 人工感觉机构}：先用液压作动筒替飞行员扛下几十吨重的铰链力矩，再人为加装弹簧和动压感受器“伪造”出恰到好处的每$g$杆力与杆力梯度，既省力又不丢手感；
+   \item \textbf{增稳系统（SAS）}：在机械连杆基础上并联偏航阻尼器与俯仰/滚转阻尼器，哪里阻尼不够补哪里；
+   \item \textbf{数字电传飞控（Fly-By-Wire, FBW）}：彻底砍掉笨重的机械传动拉杆，把飞行员的推拉杆变成纯电信号送进高余度飞控计算机（图\ref{fig:bode_fbw}右）。飞控计算机实时采集迎角$\alpha$、过载$n_z$、三轴角速率$p, q, r$等状态，通过现代控制理论中的\textbf{状态反馈与极点配置}，强行把原本静不稳定、阻尼奇差的飞机本体，“整容”成在全飞行包线内都听话顺手的理想飞行器——甚至还能实现迎角保护、过载保护与包线边界守护（如空客系列、C919以及 F-16、歼-10、歼-20；如图\ref{fig:j20_fbw}所示，歼-20正是凭借数字电传飞控对鸭翼、边条、襟副翼与全动双垂尾的毫秒级协同控制，将放宽静稳定气动布局的敏捷机动潜力发挥到了极致）。
+\end{enumerate}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.40\textwidth]{figures/ch07/fig07_05_j20_fbw_pullup.png}
+   \caption{歼-20战斗机大迎角拉升实拍：全动鸭翼、主翼边条涡与全动双垂尾在数字电传飞控系统协同下实现放宽静稳定高敏捷机动（摄影：知乎@雪乃视界/猫头鹰视界，已获授权）}
+   \label{fig:j20_fbw}
+\end{figure}
+
+\begin{samepage}
+\begin{remark}\textbf{飞行品质评定与人—机闭环“魔咒”：PIO}\quad
+一架飞机到底“好不好飞”，最终拍板权在试飞员手里。工程界最权威的量化工具是\textbf{库珀—哈珀（Cooper-Harper）飞行品质评定量表}，按1到10分划分为三个等级：Level 1（1～3分，优良，无需额外精力即可精确完成任务）、Level 2（4～6分，可接受但飞行员操纵负担明显加重）、Level 3（7～9分，勉强可控但难以完成任务，必须改进），10分则直接判死刑（不可控）。
+
+在电传飞控普及的早期，工程师们曾踩过一个惊心动魄的大坑——\textbf{驾驶员诱发振荡（PIO，Pilot-Induced Oscillation）}。当飞控数字计算延迟叠加液压作动器的\textbf{速率饱和（Rate Limiting）}，会让整个闭环系统的相位滞后在短周期频段逼近$180^\circ$；此时飞行员只要一紧张、加大操纵增益试图把机头拉平，原本用来纠偏的负反馈瞬间反相变成\textbf{正反馈}，飞行员推拉杆越卖力，飞机抬头低头振荡得越疯狂！1992年美国 YF-22 原型机在爱德华兹空军基地复飞着陆时因飞控相位延迟触发剧烈纵向 PIO 拍在跑道上起火报废，以及1989年与1993年瑞典 JAS-39“鹰狮”战斗机先后两次因作动器速率饱和引发 PIO 坠毁，都是电传时代用真金白银换来的宝贵教训——它们至今提醒着每一位飞行动力学与飞控工程师：\textbf{再强大的计算机，也必须敬畏物理延迟、作动器极限与人的生理带宽！}
+\end{remark}
+\end{samepage}

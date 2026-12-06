@@ -1,0 +1,39 @@
+# Compiled PDFs (distributed via GitHub Releases)
+*.pdf
+
+# LaTeX build intermediates
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local personal/coursework & editor files
+*.docx
+*.pptx
+~$*
+.vscode/
+调整.txt
+实验/
+《飞行力学》2023课程实验/
+archive/
+figures/archive_unused/
+image/

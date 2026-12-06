@@ -1,0 +1,21 @@
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{float,wrapfig,caption,subcaption}
+\usepackage{cprotect,enumitem,tikz,graphicx}
+
+% Some original math expressions contain Chinese characters directly.
+\xeCJKsetup{CJKmath=true}
+
+\graphicspath{{./figures/}{./figures/common/}{./image/}}
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+\newcommand{\ccr}[1]{\makecell{{\color{#1}\rule{1cm}{1cm}}}}
+\addbibresource[location=local]{reference.bib}
+
+\setcounter{tocdepth}{3}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.2}

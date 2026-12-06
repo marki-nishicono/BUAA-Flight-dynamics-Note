@@ -1,0 +1,472 @@
+\chapter{飞机的质心运动方程}
+\section{作用在飞机上的外力}
+研究飞行总是由简入难的，所以我们在这里先将飞行器看作质点来研究作用在它们身上的力。
+
+但是看作质点有一个先决条件：\textbf{作用在飞行器上的力矩平衡}————即在飞行器上的力不会出现方向上的改变
+\begin{proposition}
+   \noindent\begin{minipage}[c]{0.54\linewidth}
+      \Large
+      \begin{align*}
+         \text{重力}&\qquad \vec{W}= m\times \vec{g}\\
+         \text{推力}&\qquad \vec{T}\left ( V,H,n \right )\\
+         \text{气动力}&\qquad \vec{A}= \vec{L}+\vec{D}+\vec{C}\\
+      \end{align*}
+   \end{minipage}\hfill%
+   \begin{minipage}[c]{0.43\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth]{figures/ch01/fig01_01_external_forces.png}                %在公式边插入图片
+   \end{minipage}
+\end{proposition}
+
+此外，就气动力而言，我们可以用形式上相似的公式去描述:$X  = \frac{1}{2}\rho V^{2}SC_{X}$,其中,X可以是升力L,阻力D和侧力C.相对应的产生三个系数$C_{L},C_{D},C_{C}$且这些值主要受
+马赫数$M_{a}$,雷诺数$R_{e}$,迎角$\alpha $,侧滑角$\beta $和飞机外形决定。
+
+\subsection{升力特性}
+
+升力由机翼,机身,平尾和舵面一同提供，于是有:$C_{L,wb}$翼身组合体升力系数,$C_{L,ht}$平尾升力系数和$C_{L,\delta }$舵面偏转升力系数。
+小迎角下可线化为:$C_{L}=C_{L\alpha }\left ( \alpha -\alpha _{0} \right ) $,其中$C_{L\alpha }=\frac{\partial C_{L}}{\partial \alpha }$
+
+定性地来讲，升力线斜率随马赫数，展弦比增大和后掠角减小而增大（定量解释由刘沛清《空气动力学》第九章给出），零升迎角随弯度和马赫数增大而增大。由此，我们衍生出本节最重要的两个图：
+\begin{figure}[htbp]
+   \centering
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth]{figures/ch01/fig01_02_cl_limits.png}
+      \caption{$C_{L}限制$}
+      \label{ref3-1}%文中引用该图片代号
+   \end{minipage}\hfill%
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth]{figures/ch01/fig01_03_maximum_allowable_cl.png}
+      \caption{最大允许升力系数}
+      \label{ref3-2}%文中引用该图片代号
+   \end{minipage}
+\end{figure}
+
+左图是各个$C_{L}$的相对位置，这是极其重要的，首先是我们在空气动力学课堂上学习过的最大升力系数$C_{L\max}$,作为升力体能达到的理论最大值，在最大迎角$\alpha _{c}$处取得。
+而在实际飞行中，我们在最大升力之前就会失速，所以在最大升力系数下，我们取得了失速升力系数$C_{L.s}$且于失速迎角$\alpha _{s}$处取得。
+为了让飞行有一定的裕度，所以人为规定了一个在许用迎角$\alpha _{a}$下取得的允许升力系数$C_{L.a}$，在升力增加的过程中，由于激波位置不稳定，会引起机翼抖振，
+故在抖振迎角$\alpha _{sh}$下有抖振升力系数$C_{L.sh}$。
+
+抖振是机翼，喘振是发动机由于来流速度未达到设计区间导致燃烧不充分的振动状态，注意区分。
+
+然后是右图的解读：随马赫数增大，空气更容易出现流动分离，故呈线性的三条线段都呈现斜率小于零的状态。理论上一个飞行器在飞行中不会突破最大升力系数，故在不在乎抖的时候，理论最大包线是
+$C_{L\max}$线以下的区域，而实际飞行中应当考虑失速的影响，我们有实线$C_{L.s}$限制下的包线，同理有为保证安全产生的人为设定的$C_{L.a}$限制的包线。在超声速区间由于气动焦点从
+$\frac{1}{4}$后移至$\frac{1}{2}$弦线处，舵面气动效率急剧下降，故而在超音速后，舵面（水平尾翼或鸭翼）偏转至极限偏角$\delta _{e.\max}$产生的配平力矩急剧减小，
+接替了$C_{L\max}$，$C_{L.s}$和$C_{L.a}$，迅速成为了最大限制因素。此外如果考虑飞行品质（飞行舒适性），即避免抖振，则需要在抖振升力系数$C_{L.sh}$包络下飞行。
+
+\subsection{阻力特性}
+飞行器的阻力由摩阻,压差阻力,粘性阻力,波阻,诱导阻力几个部分构成，在不同速度区间、不同迎角和侧滑角下，各种阻力的占比各不相同，例如在跨音速区间，飞机的波阻由于激波的增多会呈现随速度上升而徒增，到了超音速段则又逐渐下降最终稳定下来。
+
+和升力系数一样，阻力系数也由零升阻力系数$C_{D0}$和升致阻力系数$C_{Di}$构成,而为了研究升力和阻力的关系，升致阻力系数可以进一步拆解成$C_{Di}=AC_{L}^{2}$的形式，在低速区间，可以认为阻力只有零升阻力和升致阻力：
+\begin{equation}
+   C_{D}=C_{D0}+C_{Di}=C_{D0}+AC_{L}^{2}
+\end{equation}
+我们将A称为升致阻力因子。我们将继续研究它们的特性：
+
+\begin{figure}[htbp]
+   \centering
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=4.2cm,keepaspectratio]{figures/ch01/fig01_04_drag_vs_mach.png}
+      \caption{零升阻力系数随马赫数变化}
+      \label{ref11}%文中引用该图片代号
+   \end{minipage}\hfill%
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=4.2cm,keepaspectratio]{figures/ch01/fig01_05_induced_drag_factor.png}
+      \caption{升致阻力因子随马赫数变化}
+      \label{ref12}%文中引用该图片代号
+   \end{minipage}
+\end{figure}
+
+可以看到左图在亚音速段基本无变化，这是因为此时$C_{D0}$主要为摩擦阻力，基本不会发生变化；到达临界马赫数$Ma_{c}$后机体出现激波，形成激波阻力，$C_{D0}$迅速增大，但随着马赫数继续增加，强度大的脱体激波逐渐发展成强度较小的附体激波，$C_{D0}$逐渐随马赫数增大而减小，此时$C_{D0}$的值仍大于亚音速阶段。
+
+升致阻力因子则是另一种变化规律：由于三维翼型有展向流动翼梢绕流,会脱出两个后缘尾涡而产生升致阻力;在亚音速段,因翼面流动会消耗翼展方向的流动能量，尾涡强度翼展长度成反比（小后掠可用$\lambda _{e}=\frac{\lambda }{1+\frac{S_{b}}{S}}$确定有效展弦比）；而超过音速时，则是和升力系数对迎角的导数直接挂钩：
+\begin{equation}
+   A
+   \begin{cases}
+      =\frac{1}{\pi \lambda _{e}}(Ma<1)\\
+      =\frac{1}{C_{L\alpha }}\approx \frac{\sqrt{Ma^{2}-1} }{4}(Ma>1)
+   \end{cases}
+\end{equation}
+
+在实际飞行中，我们需要知道何时能获得最经济的飞行状态，所以我们需要对升力和阻力的相对变化做研究，于是诞生了极曲线（由升力系数和阻力系数消去变量$\alpha$导出的曲线方程$C_{L}=\sqrt{\frac{C_{D}-C_{D0}}{A} } $决定）：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch01/fig01_06_drag_polar.png}
+   \caption{极曲线}
+\end{figure}
+
+我们在导出极曲线方程后会发现，速度区间同样影响极曲线位置和形状（主要通过影响$C_{D0}$和$A$实现）。所以在空气压缩性不明显的$Ma\leq 0.6 $时极曲线几乎不随Ma增加而改变，而随着Ma的继续增大：波阻开始出现（见$C_{D0}$曲线），$C_{D0}$增大使得极曲线开始向右移动；同时升致阻力因子A开始增加，极曲线弯度增加。
+
+\begin{note}\textbf{升力系数和阻力系数的典型数值：}\quad
+   最大升力系数：1.2—1.5，最大阻力系数<0.1。\\
+   起降阶段: 2.0—2.5；阻力系数：0.02—0.1。零升阻力系数：0.02—0.04 \\         
+\end{note}                                                   %这块可以插一个tips整个颜色框框住
+
+我们得到与飞行器气动性能有关的极曲线后，自然可以引入一个新概念：升阻比$K=\frac{C_{L}}{C_{D}}$
+
+\begin{figure}[htbp]
+   \centering
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=3.55cm,keepaspectratio]{figures/ch01/fig01_07_maximum_lift_drag_ratio.png}
+      \caption{最大升阻比}
+   \end{minipage}\hfill%
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=3.55cm,keepaspectratio]{figures/ch01/fig01_08_configuration_lift_drag_ratio.png}
+      \caption{布局对升阻比影响示意}
+   \end{minipage}
+\end{figure}
+
+我们总希望一个飞行器可以在最小的阻力达到最大的升力，于是我们需要找到一个飞行器极曲线上K最大的点，如上左图（即$\xi $最大值处）：此时切点处的升阻比K被称为最大升阻比$K_{\max}$,此时对应的迎角$\alpha _{opt}$称为有利迎角，升力系数$C_{L.opt}$称为有利升力系数。
+\begin{note}
+   任意一条的极曲线都是在确定的来流空速下绘制的；参量确定顺序是根据极曲线图确定最大升阻比，根据切点升力（阻力）系数，再根据当前空速和升力系数确定迎角；最大升阻比（有利迎角/升力系数）均是飞机空速的函数。
+\end{note}
+
+\begin{equation}
+   \begin{aligned}
+      &\frac{1}{K}=\frac{C_{D}}{C_{L}}=\frac{C_{D0}}{C_{L}}+AC_{L}\\
+      &K_{\max} \rightarrow \left(\frac{C_{D}}{C_{L}} \right)_{\min} \\
+      &K_{\max} = \frac{1}{2\sqrt{AC_{D0}}} \\
+   \end{aligned}
+\end{equation}
+\begin{equation}
+   \begin{aligned}   
+      AC_{L.opt} &=\frac{C_{D0}}{C_{L.opt}}\\
+      C_{L.opt} &= \sqrt{\frac{C_{D0}}{A}}
+   \end{aligned}
+\end{equation}
+根据基本不等式可以得出：最大升阻比状态下,零升阻力系数等于升致阻力系数，这是非常自然而优美的结论。
+
+\begin{note}\textbf{升阻比应用}\quad
+
+   升阻比越大,意味着相同速度下可以用更小推力维持飞机平衡，飞机的巡航经济性（航时）和机动性都会得到提升。一般来说亚声速飞机最大升阻比为17-18；跨声速时约达12；超声速时可达6；飞翼布局升阻比可达20以上；现代高级滑翔机的升阻比更是可以达到50以上！
+
+   民机采用通常M数与升阻比的乘积表示巡航效率（表示最长航程）。
+\end{note}
+
+\subsection{推力特性}
+飞机的推力是在飞行过程中的重要控制量，其力学特性和相关状态指标既取决于自身的一些固定性能，还和飞行员施加的控制量以及飞机的状态位置相关，属于多对多问题分析，比较复杂。
+\subsubsection{发动机特性}
+飞行器的发动机从助燃剂是否为自带可以划分为两类：自带氧化剂的火箭发动机，此类发动机可以在大气层外工作。而另一种不自带氧化剂而依靠吸入空气中的氧气进行燃烧的是本书中重点研究的空气喷气发动机
+根据组成可以分为涡轮喷气发动机，涡轮风扇发动机，涡轮螺桨发动机等，其中后两者相较前者多出了由涡轮带动的压气机前的风扇/螺旋桨工作而提高工作效率。鉴于产生推力的工作原理基本相同，我们主要
+分析涡喷发动机的工作。
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch01/fig01_09_thrust_generation.png}
+   \caption{推力产生原理}
+\end{figure}
+
+发动机推力$T$等于空气质量流量$m'$与喷出、吸入速度之差$V_{j}-V_{i}$的乘积
+
+接下来我们进入本节的要点：
+
+下面两个表格介绍了发动机的主要技术状态指标和状态范围：
+\begin{table}[htbp]
+   \centering
+   \begin{tabular}{cc}
+      \toprule
+      \textbf{$T_{i}$台架推力}&发动机在试车台上测得的推力\\
+      \textbf{$T_{a}$可用推力}&发动机安装到飞机上后，真正的作用推力\\
+      \midrule
+      \textbf{推重比}&地面最大推力与结构重量之比\\
+      \textbf{$C_{f}$耗油率}&单位时间产生单位推力所消耗的油量\\
+      \bottomrule
+   \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+   \centering
+   \begin{tabular}{ccccc}
+      \toprule 
+      \textbf{ } & \textbf{转速$n$} &\textbf{推力$T$}&\textbf{耗油率$C_{f}$}&\textbf{使用时间t}\\
+      \midrule
+      \textbf{加力状态}&最大转速&130\%$\sim $150\%$T_{\text{最大}}$&>200\%$C_{f\text{额}}$&$5\sim 10\,\mathrm{min}$\\
+      \textbf{最大状态}&最大许用转速$n_{\max}$&$T_{\text{最大}}$&暂无数据&$5\sim 10\,\mathrm{min}$\\
+      \textbf{额定状态}&97\%最大转速&$85\%\sim 90\%T_{\text{最大}}$&暂无数据&$0.5\sim 1\,\mathrm{h}$\\
+      \textbf{巡航状态}&$90\% n_{\text{额}}$&$80\%T_{a,\text{额}}$&最小&不限时\\
+      \textbf{慢车状态}&$30\% n_{\text{额}}$&$3\%\sim 5\%T_{\max}$&暂无数据&$\le 10\sim 15\,\mathrm{min}$\\
+      \bottomrule
+   \end{tabular}
+\end{table}
+
+\subsubsection{操纵特性}
+\paragraph*{油门（转速）特性：}$H,V$一定时$T_a\sim n$和$C_{f}\sim n$关系。
+
+转速n上升$\implies $推动气体质量流量$m'$和喷出速度$V_{j}$增加$\implies T_a$增加，由于$T_a=m'\times \left(V_{j}-V_{i}\right)$,故$T_a\propto n^{3}$
+
+转速n上升$\implies $推动气体质量流量$m'$和耗油量增加，但是随着推力增加，发动机逐渐达到设计工况，耗油率$C_{f}$逐渐减少，总变化是两者相对变化值的结果，于是有图1.9
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.65\textwidth]{figures/ch01/fig01_10_throttle_characteristics.png}
+   \caption{油门特性曲线}
+\end{figure}
+
+\subsubsection{状态特性}
+\paragraph*{速度特性：}H, n一定；$T\sim Ma$和$C_{f}\sim Ma$关系。
+
+随速度增加，推动气体质量$m^{'}$在低马赫数气体不可压段不变后不断随速度增加而升高，发动机的喷出速度在到最大推力后不变，所以$T\sim Ma$形状如下图（图1.10）
+
+$C_{f}\sim m'$,且$C_{f}\sim \frac{1}{T} $所以速度增加时耗油率也增加
+
+\paragraph*{高度特性：}V, n一定，$T\sim H$及$C_{f}\sim H$关系。
+
+高度H增加$\rho $下降 $\implies $推动气体质量流量$m'$下降
+
+当H$\leq $11km时，H上升,温度下降，故推力下降速度慢，$m'$下降快，耗油率下降
+
+当H$>$11km时，H上升而温度不变,故$\rho $下降且推力与$m'$均下降较快，耗油率基本不变
+\begin{figure}[htbp]
+   \centering
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=4.2cm,keepaspectratio]{figures/ch01/fig01_11_speed_characteristics.png}
+      \caption{速度特性曲线}
+      \label{c_f}
+   \end{minipage}\hfill%
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=4.2cm,keepaspectratio]{figures/ch01/fig01_12_altitude_characteristics.png}
+      \caption{高度特性曲线}
+   \end{minipage}
+\end{figure}
+
+什么？你是从后面跳转到这一页的？快速回到刚刚正在阅读的续航性能：\ref{c_ft}
+
+\section{坐标系}
+在本节中我们介绍一些飞行力学中常用轴系以及这些坐标系之间的变换关系和数学表达（转换矩阵）。
+\subsection{坐标系定义}
+\begin{table}[htbp]
+   \centering
+   \begin{tabularx}{\linewidth}{lXXXX}
+      \toprule 
+      \textbf{ } & \textbf{地面轴系(ground)} &\textbf{机体坐标系(body)}&\textbf{气流坐标系(airflow)}&\textbf{航迹坐标系(track)}\\
+      \midrule
+      \textbf{O}&地面人为指定点&飞机质心&飞机质心&飞机质心\\
+      \textbf{X}&地平面某一任意方向&沿飞机结构纵轴指向机头为正&沿气流速度矢量$\vec{V_{a}} $指向机头&指向地速矢量$\vec{V_{k}} $指向机头\\
+      \textbf{Y}&按右手法则确定&指向右翼为正&向右为正&向右为正\\
+      \textbf{Z}&铅垂平面&对称平面&对称平面&铅垂平面\\
+      \textbf{性质}&惯性系&动系&动系&动系\\
+      \bottomrule
+   \end{tabularx}
+\end{table}
+以上y轴均垂直于本坐标系OX-OZ平面，z轴均垂直于本坐标系OX纵轴，且指向下方为正
+
+\subsection{四种坐标系之间的关系}
+此表格是上述四种坐标系之间关系的一个缩略说明，供读者记忆使用；表格中的各量是有顺序的，如果按照其他顺序进行变换分析则会出现错误！
+\begin{table}[htbp]
+   \centering
+   \begin{tabular}{cll}
+      \toprule 
+      \textbf{ } & \textbf{地面轴系(g)} &\textbf{气流坐标系(a)}\\
+      \midrule
+      \textbf{机体坐标系(b)}&$g \to b$ 偏航角$\psi$,俯仰角$\theta $,滚转角$\phi $& $b \to a$飞行负迎角$-\alpha $，侧滑角$\beta $\\
+      \textbf{航迹坐标系(k)}&$g \to k$  航迹偏角$\chi $，航迹倾角$\gamma $&$k \to a$速度滚转角$\mu $\\
+      \bottomrule
+   \end{tabular}
+\end{table}
+
+下面我们对表格中出现的各种角作具体定义说明：
+\begin{definition}{转换角度定义}
+   \small
+   以下出现的$O_{ec}$表示的是在c坐标系下，坐标轴Oe的方向矢量。
+
+   偏航角$\psi $是$O_{Xb}$在$O_{Xg}-O_{Yg}$平面上的投影与$O_{Xg}$的夹角、且向右（顺时针）为正；俯仰角$\theta $是$O_{Xb}$与$O_{Xg}-O_{Yg}$平面的夹角；滚转角$\phi $是$O_{Xb}-O_{Zb}$与含有矢量$O_{Xb}$的铅锤面之间的夹角。
+
+   飞行迎角$\alpha$飞机空速在对称平面上的投影与机体轴$O_{Xb}$之间的夹角。侧滑角$\beta $是空速与对称平面之间的夹角。
+
+   航迹偏角$\chi $航迹轴$O_{Xk}$在水平面$O_{Xg}-O_{Yg}$上的投影与纵轴$O_{Xg}$之间的夹角,航迹向右偏转时为正。航迹倾角$\gamma $航迹轴$O_{Xk}$与水平面$O_{Xg}-O_{Yg}$的夹角
+
+   速度滚转角$\mu $：无风假设下的定义，此时地速等于空速，只用一个量描述变换：飞机对称平面$O_{Xb}-O_{Zb}$与含速度矢量$\vec{V} $的铅垂平面之间的夹角。
+\end{definition}
+
+\subsection{坐标系旋转变换矩阵}
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch01/fig01_13_planar_rotation.png}
+   \caption{坐标转换(二维)}
+\end{figure}
+如上图是一个最简单的旋转变换：二维任意角度旋转变换。对于同一点而言，在旋转前后的两个坐标系下坐标必然发生变化，而我们研究发现可以通过矩阵乘法来描述这一变化，以下等式描述了从p坐标框架转换到q坐标框架下的变换矩阵
+\begin{equation}
+   \begin{bmatrix}
+      X_{q}\\
+      Y_{q}
+   \end{bmatrix}
+   = L_{qp}
+   \begin{bmatrix}
+      X_{p}\\
+      Y_{p}
+   \end{bmatrix},
+   \qquad
+   L_{qp} =
+   \begin{pmatrix}
+      \cos \alpha  & -\sin \alpha  \\
+      \sin \alpha & \cos \alpha
+   \end{pmatrix}
+\end{equation}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.65\textwidth]{figures/ch01/fig01_14_axis_rotations.png}
+   \caption{三维坐标系基本旋转}
+\end{figure}
+
+如上图所示，三维坐标旋转变换可以化为多个有顺序的绕坐标轴的二维旋转变换（当然了，你也可以不以坐标轴为轴旋转变换，只是会把人麻烦死而已）。在二维旋转的基础上，三维坐标系中的绕坐标轴二维旋转只需要1.旋转轴所在坐标轴的坐标保持不变2.另外两个坐标进行普通二维旋转。数学表达如下：
+\begin{equation}
+   \begin{aligned}
+      L_{qpx}(\alpha)=
+      \begin{pmatrix}
+         1&0&0\\
+         0&\cos \alpha  & \sin \alpha  \\
+         0&-\sin \alpha & \cos \alpha
+      \end{pmatrix}
+   \end{aligned}
+   \begin{aligned}
+      L_{qpy}(\alpha)=
+      \begin{pmatrix}
+         \cos \alpha&0&-\sin \alpha\\
+         0& 1 & 0  \\
+         \sin \alpha&0 & \cos \alpha
+      \end{pmatrix}
+   \end{aligned}
+   \begin{aligned}
+      L_{qpz}(\alpha)=
+      \begin{pmatrix}
+         \cos \alpha&\sin \alpha&0\\
+         -\sin \alpha& \cos \alpha & 0  \\
+         0&0 & 1
+      \end{pmatrix}
+   \end{aligned}
+\end{equation}
+\begin{theorem}{旋转矩阵性质}
+   1.绕轴旋转变换矩阵的逆矩阵表示绕同一根轴反方向旋转相同角度，同时也是旋转变换的反变换：
+   \begin{equation}
+      L_{qpe}^{-1}(\alpha)=L_{pqe}(-\alpha)(e=x,y,z)
+   \end{equation}
+
+   2.对于多次旋转求逆时，其逆矩阵相乘次序要遵循穿脱原理：
+   \begin{equation}
+      {(\Pi_{i=0}^{n}L_i)}^{-1}=\Pi_{i=0}^{n}L_{n-i}^{-1}
+   \end{equation}
+
+   3.两个坐标系之间的变换，可以通过第三个坐标系进行中介跳转：
+   \begin{equation}
+      L_{ac}=L_{ab} L_{bc}
+   \end{equation}
+\end{theorem}
+
+我们根据上述坐标系间关系可以得到各坐标系间变换的旋转顺序，下列出典型的坐标系变换矩阵作参考：\\
+地面系转机体系：$L_{bg}$偏航角(z) \ 俯仰角(y) \ 滚转角(x)
+\begin{equation}
+   L_{bg}=L_x(\phi)L_y(\theta)L_z(\psi)=
+   \begin{pmatrix}
+      \cos\theta \cos\psi & \cos\theta \sin\psi & -\sin\theta \\
+      \sin\theta \sin\phi \cos\psi - \cos\phi \sin\psi & \sin\theta \sin\phi \sin\psi + \cos\phi \cos\psi & \sin\phi \cos\theta \\
+      \sin\theta \cos\phi \cos\psi + \sin\phi \sin\psi & \sin\theta \cos\phi \sin\psi - \sin\phi \cos\psi & \cos\phi \cos\theta
+   \end{pmatrix}
+\end{equation}
+地面系转航迹系：$L_{kg}$航迹偏角(z) \ 航迹倾角(y)
+\begin{equation}
+   L_{kg}=L_{y}(\gamma)L_{z}(\chi)=
+   \begin{pmatrix}
+      \cos\gamma \cos\chi & \cos\gamma \sin\chi & -\sin\gamma \\
+      -\sin\chi & \cos\chi & 0 \\
+      \sin\gamma \cos\chi & \sin\gamma \sin\chi & \cos\gamma
+   \end{pmatrix}
+\end{equation}
+航迹系转气流系：$L_{ak}$只需转过速度滚转角(x)
+\begin{equation}
+   L_{ak}=L_x(\mu)=
+   \begin{pmatrix}
+      1&0&0\\
+      0&\cos \mu&\sin \mu\\
+      0&-\sin \mu&\cos \mu
+   \end{pmatrix}
+\end{equation}
+机体系转气流系：$L_{ab}$负迎角(y) \ 侧滑角(z)
+\begin{equation}
+   L_{ab}=L_z(\beta)L_y(-\alpha)=
+   \begin{pmatrix}
+      \cos \alpha \cos\beta  &\sin \beta &\sin \alpha \cos \beta \\
+      -\cos \alpha \sin \beta &\cos \beta &-\sin \alpha \sin \beta \\
+      -\sin \alpha &0&\cos \alpha 
+   \end{pmatrix}
+\end{equation}
+
+\subsection{坐标系和外力分量}
+我们定义这么多坐标系，目的就是让一些物理量的表达更为简便，此处就对外力分量作分析。\\
+推力：发动机的安装一般平行于对称面，大多数推力方向都沿着机体轴线：
+\begin{equation}
+   T_b=
+   \begin{bmatrix}
+      T&0&0
+   \end{bmatrix}^T
+\end{equation}
+气动力：气动力在气流坐标系中定义是最简单的，三个方向有各自对应的气动力：
+\begin{equation}
+   F_a=
+   \begin{bmatrix}
+      -D&C&-L
+   \end{bmatrix}^T
+\end{equation}
+重力：重力在地面系（地球平面假设）下的表示也是平凡的：
+\begin{equation}
+   G_g=
+   \begin{bmatrix}
+      0&0&G
+   \end{bmatrix}^T
+\end{equation}
+上述各外力的表达式中，角标表示的是其分量表示所在的坐标系缩写。
+
+\section{质心运动方程}
+\subsection{动坐标系表示下的质心运动方程}
+最后我们进入质心运动方程的建立，由动坐标系和惯性坐标系之间的转换我们可以推导出如下方程：
+\begin{equation}
+   \begin{aligned}
+      \vec{F}=&m\frac{d \vec{V}_c }{d t} \\
+      \frac{d \vec{V}_c}{d t} =&\frac{\delta \vec{V}}{\delta t} + \vec{\omega} \times \vec{V}
+   \end{aligned}
+\end{equation}
+注意，此处我们使用的质心速度是绝对速度（或者说就是地速），但是却放在动坐标系中进行描述（分量表示）！角速度$\vec{\omega}$也是指地面坐标系中观察到的动系旋转角速度，但是在动系中描述其分量。以下是推导的一些理论基础，只需简单带入就可以得到上述结果：
+\begin{equation*}
+   \begin{aligned}
+      \vec{V} =&V_{x}\vec{i}+V_{y}\vec{j}+V_{z}\vec{k}\\
+      \vec{\omega } =&\omega _{x}\vec{i}+\omega _{y}\vec{j}+\omega _{z}\vec{k}\\
+      \frac{d \vec{i}}{d t}=&\vec{\omega}\times \vec{i}
+   \end{aligned}
+\end{equation*}
+
+上述推导形式上较为陌生，是因为我们在理论力学中的习惯在同一坐标系下进行观测（相对量和绝对量的区别）和描述（坐标分量分解的区别），此处的条件却是将观测和描述放在两个不同的坐标系；所以我们看到的加速度构成项$\vec{\omega} \times \vec{V}$并不是科里奥利力，是由于观察者坐标系的自身旋转导致的增添项目，科里奥利力则是同时受到非惯性系观测和非惯性系描述两部分影响（编者未加证明的暴论：所以产生了系数2！）
+\begin{theorem}{各矢量方向}
+   地速方向是航迹坐标系的x轴指向；角速度取决于坐标系本身，在动系下的分量大小可以参考第二章中等式\ref{omega-dir}的推导过程；推力方向在机体坐标系中可以最简描述；气动力则是在气流坐标系下描述；重力自然应该在地面坐标系下描述。
+\end{theorem}
+
+最终的分量形式如下：
+\begin{equation}
+   \begin{aligned}
+      F_{x}=m\left(\frac{d V_{x}}{d t} +V_{z}\omega _{y}-V_{y}\omega _{z}\right) \\
+      F_{y}=m\left(\frac{d V_{y}}{d t} +V_{x}\omega _{z}-V_{z}\omega _{x}\right)\\
+      F_{z}=m\left(\frac{d V_{z}}{d t} +V_{y}\omega _{x}-V_{x}\omega _{y}\right)
+      \end{aligned}
+\end{equation}
+\subsection{机体坐标系下的质心运动方程}
+\begin{equation}
+   L_{bg}\vec{G}_g+L_{ba}\vec{F}_{air}+\vec{T}_b=m(\frac{\delta \vec{V}}{\delta t} + \vec{\omega} \times \vec{V})
+\end{equation}
+
+\subsection{航迹坐标系下的质心运动方程}
+\begin{equation}
+   L_{kg}\vec{G}_g+L_{ka}\vec{F_{air}}_a+L_{kb}\vec{T}_b=m(\frac{\delta \vec{V}}{\delta t} + \vec{\omega} \times \vec{V})
+\end{equation}
+\begin{equation}
+   \begin{aligned}
+   \begin{cases}
+      m\dfrac{dV}{dt}&=T\cos(\alpha+\varphi)\cos\beta-D-mg\sin\gamma\\
+      mV\cos\gamma\dfrac{d\chi}{dt}&=T[\sin(\alpha+\varphi)\sin\mu-\cos(\alpha+\varphi)\sin\beta \cos\mu]+C\cos\mu+L\sin\mu\\
+      -mV\dfrac{d\gamma}{dt}&=T[-\sin(\alpha+\varphi)\cos\mu-\cos(\alpha+\varphi)\sin\beta \sin\mu]+C\sin\mu-L\cos\mu+mg\cos\gamma
+   \end{cases}
+   \end{aligned}
+\end{equation}

@@ -1,0 +1,283 @@
+\chapter{横航向稳定性}
+在实际飞行状态中，质心已经脱离了对称面运动，此时需要分析偏航角、侧滑角和滚转角对于飞行的影响。首先我们应该列出侧向气动力、偏航和滚转力矩的表达式：
+\begin{equation}
+   \begin{aligned}
+   C&=C_{\beta}\beta+C_{p}p+C_{r}r+C_{\delta r}\delta r\\
+   L&=L_{\beta}\beta+L_{p}p+L_{r}r+L_{\delta a}\delta a+L_{\delta r}\delta r \\
+   N&=N_{\beta}\beta+N_{p}p+N_{r}r+N_{\delta a}\delta a+N_{\delta r}\delta r
+   \end{aligned}
+\end{equation}
+可以看到，飞机的横向和航向力矩-姿态之间存在耦合，难以解耦故统一分析；各参数（偏导数）的数值构成如何，是否可以有如同纵向静稳定性的数学判据及其物理意义，这是我们接下来讨论的重点
+
+\section{航向静稳定性}
+\begin{definition}
+   飞机在平衡状态下受到外界非对称瞬时扰动，产生小的侧滑$\delta\beta>0$，则飞机产生右偏航力矩，使飞机机头向右偏，以减小$\delta\beta$的趋势，称飞机在原平衡状态具有航向静稳定性。否则，则为航向静不稳定。
+
+   简单来说，就是能够消除侧滑的能力。
+\end{definition}
+\begin{note}
+   注意到发生扰动时，根据航向静稳定的定义，飞机的航向稳态是趋于来流方向而非原先的航向角（故又称风标静稳定性）。
+   
+   这是和纵向稳定性大有不同的地方：航向稳定性是让气动角趋于0，而纵向稳定性是让姿态角趋于0；由此差异，导致了纵向稳定性是恢复到原位置，但是航向稳定性则是趋于一个新位置！
+
+   同时值得再说一句的是，我们在研究纵向静稳定性时始终讨论的是无风情况下的，如果存在上下方向的来流的话，因为飞机的纵向力矩特性是和迎角挂钩的，最终收敛的姿态也会随来流角度发生变化。
+\end{note}
+
+分析横航向稳定性事实上就是分析飞机整体对于侧滑角的航向力矩响应，飞机具有航向稳定性的判据形式如下，可以拆为飞机各个部件的$C_{n\beta\ i}$贡献之和：
+\begin{equation}
+   C_{n\beta}=\sum_i C_{n\beta\ i}>0
+\end{equation}
+
+\enlargethispage{\baselineskip}
+\subsection{垂尾影响}
+\vspace{0.35\baselineskip}
+\noindent\begin{minipage}[c]{0.65\linewidth}
+   垂尾是主要的航向静稳定部件。
+
+   机身存在侧滑角时尾翼会产生气动力矩和非对称气动阻力，使得飞机恢复到零侧滑的的状态。
+
+   原理图如右图所示。相同垂尾的侧力相同，但是机身越长转向力矩越大，所以短机身飞机一般通过增加垂尾容量或者增设背鳍、腹鳍增加静稳定性（常见于预警机和攻击机）
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.32\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{figures/ch05/fig05_01_vertical_tail_sideslip.png}
+\end{minipage}\par
+\vspace{0.35\baselineskip}
+
+下图是著名的疣猪A10攻击机，由于机身短小，为增强航向静稳定性增加了尾翼数量和容积：
+\begingroup
+\setlength{\intextsep}{3pt}
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.32\textwidth]{figures/ch05/fig05_02_a10.jpeg}
+   \caption{A10攻击机实拍图}
+\end{figure}
+\endgroup
+
+\subsection{机翼后掠作用}
+\vspace{0.35\baselineskip}
+\noindent\begin{minipage}[c]{0.65\linewidth}
+   事实上，机翼的后掠作用也有助于增加飞机的航向静稳定性。
+
+   其原理在于在有侧滑角的情况下，两侧机翼的来流方向不同，会造成阻力差异，从而形成偏航力矩，在后掠角机翼的情况下，来流侧机翼产生的阻力更大，从而导致机身会向来流侧偏转，符合航向静稳定性定义
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.32\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{figures/ch05/fig05_03_swept_wing_sideslip.png}
+\end{minipage}\par
+\vspace{0.35\baselineskip}
+
+注意到，机翼后掠会使气流沿着展向加速，最终导致翼尖处先发生失速，从而导致飞机的副翼舵效减弱，所以上世纪八十年代，前苏联和美国率先实验了前掠翼飞机，但最终因为材料限制、稳定性控制和隐身限制，在目前最新一代战机中并没有前掠翼设计被采纳。
+
+\subsection{机身影响}
+\vspace{0.35\baselineskip}
+\noindent\begin{minipage}[c]{0.65\linewidth}
+   机身是航向不稳定部件，因为突出的驾驶舱大多处在质心之前，可以看作反效果的尾翼；但是现代战机均采用扁平形状的机身，增加航向静稳定性的同时还可以减小RCS，增强了自身的隐身能力。
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.32\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=2.7cm,keepaspectratio]{figures/ch05/fig05_04_fuselage_sideslip.png}
+\end{minipage}\par
+\vspace{0.35\baselineskip}
+
+另外，机身还存在一些耦合影响：例如翼身结构在大迎角情况时，产生的涡流会导致尾翼上的作用力减小，降低$C_{n\beta}$；并且飞行速度达到一定程度时，由于机身刚度达限，气动力会使飞机的机身产生显著弯曲，降低了尾翼的侧滑夹角，从而使尾翼产生的偏航力矩显著降低，稳定性受限。
+此处插图（手绘）
+
+米格21的最大速度正是受到了航向稳定性的限制，马赫数大于2.05时会产生静稳定性不足的现象（机身瘦长，抗弯能力相对弱），为了补上这块短板，设计师特意在尾部增加了一块可收放的尾鳍（起飞时收起避免触底，高速时放出）以加强其航向稳定性：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.5\textwidth]{figures/ch05/fig05_05_mig21.jpg}
+   \caption{图源知乎@河东三叔}
+\end{figure}
+
+\section{横向静稳定性}
+\begin{definition}
+   飞机在平衡状态下受到外界非对称瞬时扰动，产生小的左滚$\Delta \phi<0$，升力和重力的合力作用使飞机向左侧滑$\Delta \beta<0$， 飞机产生右滚力矩，具有减小$\Delta \phi$，使飞机保持机翼水平的趋势，称飞机在原平衡状态具有横向静稳定性。否则，为横向静不稳定。
+
+   我们借用simple plane进行模拟，初始状态为定直向北平飞，在进行左滚转之后，因为升力变化产生侧滑（观察水平仪和罗盘可以知道姿态信息）：
+   \par\smallskip\begingroup\centering
+      \begin{minipage}[t]{0.48\linewidth}
+         \centering
+         \includegraphics[width=0.86\linewidth]{figures/ch05/fig05_06_initial_sideslip.png}
+         \captionof{figure}{初始状态}
+      \end{minipage}\hfill%
+      \begin{minipage}[t]{0.48\linewidth}
+         \centering
+         \includegraphics[width=0.86\linewidth]{figures/ch05/fig05_07_roll_response.png}
+         \captionof{figure}{滚转响应}
+      \end{minipage}
+   \par\endgroup\smallskip
+可以看到滚转之后，确实是产生了较大的侧滑响应，而飞机本身具有的航向稳定性又在不断试图消除侧滑，航向角不断向左，最终导致飞机在此过程中其实是在空中转弯。
+\end{definition}
+
+\begin{note}
+   注意到此处我们只要求飞机机翼回到水平面内，但不要求这个过程中额外产生的侧滑角回归（事实上如果航向稳定会自然会被消除），也不要求航向要回到原有的航向上。
+\end{note}
+
+通过继续观察气动力和气动力矩的表达式，我们可以发现：对于横向稳定性起作用的力和力矩均是侧滑角的偏导数，也就是说滚转本身产生的气动性质无法修正滚转，必须是依靠附加产生的对应侧滑来保证横向静稳定性。
+
+和上述航向稳定性一样，我们仍然通过拆解飞机不同部件对于横向静稳定性的贡献$C_{l\beta \ i}$来讨论飞机的横向静稳定性，下式为横向静稳定性判据：
+\begin{equation}
+   C_{l\beta}=\sum_i C_{l\beta \ i}<0
+\end{equation}
+思路如定义：左滚（负）产生左侧滑（负），要产生一个右滚力矩L（正），故气动导数应该小于0.
+
+\subsection{垂尾作用}
+\noindent\begin{minipage}{\linewidth}
+\hspace*{2em}在横航向静稳定性中，垂尾是一个非常重要的角色，在横航向两种静稳定性中都充当了主要角色。
+
+\hspace*{2em}一般来说，飞机的布局都采用在上的垂直尾翼，此时如果有一个正侧滑角，那么由于垂尾的气动力作用点高于质心，就会产生一个指向后下方的力矩，向下的分量保证了航向静稳定，而向后的分量则是让飞机发生左滚，这就意味着其滚转导数$C_{l\beta,vert}<0$是静稳定的，原理如下两图：
+\par\smallskip\begingroup\centering
+   \includegraphics[width=0.72\textwidth]{figures/ch05/fig05_08_vertical_tail_roll.png}
+\par\endgroup
+\end{minipage}\par
+
+但是我们还可以见到一些包含有机身以下垂尾的飞机，按照上述分析，这样的垂尾（或者说腹鳍）可以增强航向静稳定性但是减弱横向静稳定性，以保证飞机在机动中的正常飞行。下图为我国舰载机歼15，注意到尾部有一部分垂尾延伸到机身之下：
+\begin{figure}[H]
+   \centering
+   \includegraphics[width=0.52\textwidth]{figures/ch05/fig05_09_j15.jpg}
+   \caption{四代半战机，借鉴了Su33战机的原型机T-10K-3}
+\end{figure}
+这也是我国目前正在服役的唯一一款固定翼舰载战斗机。2012年11月23日，歼-15降落在辽宁号航空母舰甲板上，由飞行员戴明盟首降成功！
+
+\subsection{机翼上反作用}
+\vspace{0.35\baselineskip}
+\noindent\begin{minipage}[c]{0.65\linewidth}
+   机翼的上反角会在机身有侧滑角时产生迎角差，如右图所示，侧向的来流作用在机翼上，来流侧的机翼为正迎角产生上升力，另一侧则是负迎角产生下压力，原理如右图所示。这样的一对反向力产生的力矩会使机身回正。
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.32\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{figures/ch05/fig05_10_dihedral_sideslip.png}
+\end{minipage}\par
+\vspace{0.35\baselineskip}
+\begin{note}
+   但如果滚转回正时仍在侧滑是否会导致翻转到另一方向？这是我们在后面动稳定性中继续讨论的问题！某种静稳定性不是越大越好，一方面稳定性高意味着机动能力降低，另一方面，如果耦合项目中的稳定性调整不当，可能造成其他问题，例如  横向稳定性过强、航向稳定性不足时时可能产生荷兰滚，这将会在动操纵性中详细说明。
+\end{note}
+
+\subsection{机翼的后掠作用}
+\vspace{0.35\baselineskip}
+\noindent\begin{minipage}[c]{0.65\linewidth}
+   飞机后掠翼可以让飞机发生侧滑时，来流的弦向速度产生差异，如右图所示，后掠角会使来流一侧的弦向速度显著增加（即途中黑色箭头的长度），这就意味着来流侧的升力更大，飞机向另一侧滚转。
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.32\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{figures/ch05/fig05_11_swept_wing_roll.png}
+\end{minipage}\par
+\vspace{0.35\baselineskip}
+
+同时后掠角在飞机制造出来以后就不会再变化，因为后掠角度还会影响到飞机焦点位置，导致纵向稳定性和其他飞行指标发生较大变化，可能需要其他部件同步进行大幅度变动以重新配平，这也是变掠角飞机的技术难点之一。
+
+\begin{note}
+   对于前掠翼飞机而言，我们上述分析的航向稳定性和横向稳定性中，可以由稳定性推导过程反推出前掠翼是横航向不稳定的，并且存在气动发散现象，较难控制，美国的X-29和前苏联的su47可以说是前掠翼的顶尖代表。
+   为解决横航向稳定性问题，Su47使用了双立尾进行调节，而X-29就是一个静不稳定的气动设计！是依靠机载计算机对于控制面进行每秒40次的辅助操作才能正常飞行。
+   \begin{center}
+      \begin{minipage}[t]{0.48\linewidth}
+         \centering
+         \includegraphics[width=0.92\linewidth,height=4.2cm,keepaspectratio]{figures/ch05/fig05_12_su47.jpeg}
+         \captionof{figure}{“大金雕”Su47}
+      \end{minipage}\hfill%
+      \begin{minipage}[t]{0.48\linewidth}
+         \centering
+         \includegraphics[width=0.92\linewidth,height=4.2cm,keepaspectratio]{figures/ch05/fig05_13_x29.jpg}
+         \captionof{figure}{美国验证机X29}
+      \end{minipage}
+   \end{center}
+
+\end{note}
+\subsection{翼身组合干扰}
+\vspace{0.35\baselineskip}
+\noindent\begin{minipage}[c]{0.65\linewidth}
+   翼身组合体对于横向稳定性的影响主要取决于机翼的安装位置，根本原因是横向气流沿着机身流动时，会因为机身的高低位置产生左右两翼的升力差导致滚转，上单翼构型是横向稳定的，原理如右图。
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.32\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{figures/ch05/fig05_14_wing_body_roll.png}
+\end{minipage}\par
+\vspace{0.35\baselineskip}
+
+翼身组合和机翼反角配合使用：上单翼配置下反角、下单翼配置上反角，避免因横向稳定性过度导致操纵困难。
+
+\begin{remark}
+   JH-7A（飞豹）就存在横向稳定性过强问题（大后掠和上单翼导致，即使增加了一定的下反角仍然存在不足），使得其相对于同样定位的su-27和狂风F3操纵性略显不足。这款战斗轰炸机主要任务在于海上的歼击护航，拦截大型水面舰艇。在引进Su-27（侧卫）之前，JH-7A因为其可以完美搭载国内的空战武器系统，承担了战斗轰炸机的主要任务。在引进并且彻底研究了su-27后（沈霍伊立大功），我们造出了比俄罗斯人su-30更好的J-16，这一机型的完成意味着我们不再需要向俄罗斯进口昂贵的与su-27适配的武器系统（此文源为《日落共青城》），将“侧卫”这一优秀的气动平台正式纳入了我们自己的武器系统和电子战体系之中。
+\end{remark}
+
+\section{横侧向静操纵性}
+静操纵性仍然是基于静稳定性的基础上，研究阶跃的输入控制会产生怎样的稳态响应，对于横航向而言，控制量主要是副翼舵角和方向舵舵角。
+\subsection{副翼操纵}
+副翼的主要作用在于控制飞机的滚转，定义正舵量为右副翼向下偏转（与此同时左副翼向上）。给予飞机一个正副翼舵量，右副翼迎角增大，左副翼迎角减小，两副翼产生的升力差使飞机向左滚转，故气动导数$C_{l,\delta a}<0$；而同时右副翼的阻力也同时增强，左副翼阻力减弱，形成右偏航力矩，飞机有右偏航趋势$C_{n,\delta a}>0$，称为副翼反偏航。
+
+\paragraph*{副翼反偏航}右偏航力矩会导致飞机姿态变化而地速不变，进而产生一个左侧滑角。如果这架飞机是横侧向静稳定的，那么就意味着附加的左侧滑会产生右滚转，会削弱副翼的操纵效果。这个问题是需要避免的，解决的思路都是通过设计副翼形态或运动形式，减弱副翼操纵时产生的阻力差从而削弱偏航力矩：
+
+\begin{figure}[htbp]
+   \centering
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=3.1cm,keepaspectratio]{figures/ch05/fig05_15_frise_aileron.png}
+      \caption{费里斯副翼：增加一凸起，增加上偏副翼的阻力}
+   \end{minipage}\hfill%
+   \begin{minipage}[t]{0.48\linewidth}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=3.1cm,keepaspectratio]{figures/ch05/fig05_16_differential_aileron.png}
+      \caption{差动副翼：将两侧副翼转角差异化，减小阻力差}
+   \end{minipage}
+\end{figure}
+
+\paragraph*{副翼反效}另外，如果机翼扭转刚度不足，由于副翼为了增加舵效（滚转力矩）通常设置在机翼外侧，作用在副翼上的额外升力会产生扭矩，扭转会使机翼当地迎角变化减小（舵效减弱），如果这种扭转足够强大那么就有可能导致副翼的操作效果相反！
+
+发生这种情况通常是因为刚度不足，当飞机速度上升扭矩增强，使副翼扭转变形舵效减弱，如果继续增加速度则进入反效阶段；另外当后掠飞机处于大迎角时，由于上偏侧部分脱离了失速区升力反而上升，下偏侧则进一步失速升力下降，这也会导致反效，这也是前掠翼被津津乐道的优点之一。
+
+\subsection{方向舵操纵}
+方向舵的操纵以向左为正，飞行员向右蹬舵则会产生一个向右的方向舵舵量（$\delta r<0$），飞机向右偏转（形成左侧滑），故气动导数$C_{n,\delta r}<0$。但是和副翼反偏航类似，上垂尾向右的舵量会导致额外的气动力向左，形成一个附加的左滚转$C_{l,\delta r} \delta r<0$，再根据上面关于横向稳定性的分析由于此时的左侧滑飞机还会有一个右滚转$C_{l,\beta}\beta>0$。我们要求右偏航过程中飞机应该保持在右滚转状态（相反时升力产生的偏转会导致偏航减弱，又是舵效减弱！），这就意味着我们应该保证$|C_{l,\delta r} \delta r|<|C_{l,\beta}\beta(\delta r)|$，这是飞行品质的规范要求，本质上是对于横向静稳定性的额外要求。
+
+\section{横向不对称飞行实例}
+\subsection{定直侧滑飞行}
+如果我们将侧滑和滚转保持在一定的角度，再施加一定的舵量，那么侧向上重力分力就可以和侧滑角、方向舵舵量产生的侧力平衡、横航向上侧滑角产生的力矩均用舵量的力矩抵消，飞机处于定直平飞状态，方程如下：
+\begin{equation}
+   \begin{aligned}
+   C_{c\beta}\beta+C_{c\delta r}\delta r+C_{L}\phi&=0\\
+   C_{l\beta}\beta+C_{l\delta a}\delta a+C_{l\delta r}\delta r&=0\\
+   C_{n\beta}\beta+C_{n\delta a}\delta a+C_{n\delta r}\delta r&=0 
+   \end{aligned}
+\end{equation}
+方程中共有$\delta r,\delta a,\beta,\phi$四个变量待解，但是只有三个方程，意味着解的状态是无穷多种的（并且是分布在一条超曲线上的）。在实际飞行中一般来说侧滑角是固定的（由侧向来流引起），则方程就会具有唯一解（可以用$\beta$和系数唯一标识）。由于$N_{\delta a}\delta a$相对于方程中的其他量较小，可以略去（此处仍保留$C_{\delta r}\delta r$），最终简化的解如下
+\begin{equation}
+   \begin{aligned}
+      &\delta_{a}=-\frac{C_{l\beta}}{C_{l\delta a}}(1-\frac{C_{l\delta r}C_{n\beta}}{C_{l\beta}C_{n\delta r}})\beta   \\
+      &\delta_{r}=-\frac{C_{n\beta}}{C_{n\delta r}}\beta  \\
+      &\phi=-\frac{C_{c\beta}}{C_{L}}(1-\frac{C_{c\delta r}C_{n\beta}}{C_{c\beta}C_{n\delta r}})\beta 
+   \end{aligned}
+\end{equation}
+此式表明如果是左侧来流，飞机应该处于左滚转状态，也就是机身应该向上风侧偏转，利用左滚转产生的重力分量抵消侧力，同时利用副翼可以抵消因为侧滑导致的向右滚转的趋势；方向舵应该向下风口偏转，以抵消偏航力矩；总结起来就是\textbf{“上风盘，下风舵”}，盘指滚转，舵指方向舵。
+
+\subsection{侧向来流下的进场}
+飞机在着陆进场时常会因为地面来流产生侧滑角，这时候就需要飞行员采取一定的操纵，使得飞机在进场阶段地速始终和跑道保持一致。在处理上通常有两种方法，并且常是两种方法混合使用。
+
+\paragraph*{侧滑进场}顾名思义，指的是机身轴线和跑道方向保持一致，这就会使得飞机有一个侧滑角，需要有一定的方向舵和副翼舵以及滚转角才能保持姿态和地速始终不变；操作口诀就是\textbf{“上风盘，下风舵”}，这会使上风向的轮胎先接地，乘客乘坐体验较差。需要注意的是侧滑进场的操作精度要求高，如果从高空就开始使用很难对准跑道，所以一般是先使用蟹形进场到达近地面，落地前改为使用侧滑进场。\\
+\begin{remark}
+   侧滑进场不止可以抵抗侧风影响进场，还可以更快地消耗飞机能量（阻力上升），如果进场前发现速度过快，也可以进入侧滑飞行状态消耗速度。飞行品质要求飞机需要能在$10m/s$以下的侧风中侧滑进场。
+\end{remark}
+
+\paragraph*{蟹形进场}螃蟹是横着走路的，所以蟹形进场指的是飞机机身轴线指向空速方向消除侧滑角，但是地速让仍然和跑道保持一致；此时飞机滚转角为0，但是需要根据侧风的变化调整方位角，也就是不断操纵方向舵（只需要操纵一个舵面）。蟹形进场主要的问题在于不能使用这一方法触地，否则会因轮胎指向跑道外而冲出跑道，故经常和侧滑进场配合使用。\\
+\begin{remark}
+   为了解决蟹形进场的轮胎问题，有一些飞机在此方向专门进行了特殊设计：B-52轰炸机的所有起落架轮子都可以转向，这样在大侧风落地时可以调整轮胎朝向和跑道一致，无需在落地前改正机头指向；波音的一些客机也有类似的设计。
+\end{remark}
+
+\subsection{不对称推力飞行}
+定义：多发飞机单发动机发生故障造成推力左右不平衡的飞行。这时最大的问题是不对称推力产生的大偏航力矩！飞行规范要求：出现非对称推力和相应的偏航力矩，飞机应该能在此情况下正常定直飞行。
+
+可以表示出偏航力矩，配合刚体方程可以解得：
+\begin{equation}
+   \begin{aligned}
+      &C_{c\beta}\beta+C_{c\delta r}\delta r+C_{L}\phi=0\\
+      &C_{l\beta}\beta+C_{l\delta a}\delta a+C_{l\delta r}\delta r=0\\
+      &C_{n\beta}\beta+C_{n\delta r}\delta r+\boxed{C_{nT}}=0
+   \end{aligned}
+\end{equation}
+在偏航向增加了因发动机导致的偏航力矩。此时侧滑角、滚转角和两个舵量都需要飞行员自行选择；我们可以从上面侧风飞行的控制中获得灵感：飞机有向着工作异常
+的发动机（下面以左侧失效为例）一侧转向的趋势，为了减少方向舵的压力，我们可以制造一个侧滑，借助侧滑产生的偏航力矩抵消发动机的转向力矩（左发失效有左转趋势，需要右转力矩，所以我们应该制造右侧滑）；又因为侧滑会产生滚转，所以我们还需要提前操纵副翼抵消这个滚转（右侧滑会产生左滚转，此时应该提前让飞机右滚转并保持副翼）。
+
+这里利用的就是飞机产生转向力矩的两种方法：1.方向舵2.侧滑3.滚转，来抵消发动机转向力矩，并且因为舵角时有限的所以应该使舵面控制尽可能小（以应对侧风等其他需要方向舵的情况），故如果左发失效我们就应该尽快制造右侧滑、右滚转，保持一定的右方向舵、负副翼舵。
+
+\begin{remark}
+如果飞机在低速情况下发生单发失效，因为速度低舵效小，一方面飞机的方向舵很难完全抵消发动机的转向推力，同时也难以在短时间制造大侧滑，这是非常危险的，所以在地面阶段发现单发失效大多选择中断起飞！
+\end{remark}

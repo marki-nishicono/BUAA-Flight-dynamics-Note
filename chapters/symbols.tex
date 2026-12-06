@@ -1,0 +1,36 @@
+\chapter*{统一性规定：\Large{全书符号}}
+由于原书和PPT较为混乱，本文提供了一个标准化的全书符号供读者参考\\
+\begin{table}[htbp]
+   \centering
+   \begin{tabular}{cccc}
+      \toprule 
+      \textbf{ } & \textbf{X轴} &\textbf{Y轴}&\textbf{Z轴}\\
+      \midrule
+      \textbf{速度}&u&v&w\\
+      \textbf{力矩}&L&M&N\\
+      \textbf{转动角速度}&$p$&$q$&$r$\\
+      \bottomrule
+   \end{tabular}
+   \caption[table0.1]{三轴相关量}
+\end{table}
+W：重力 \qquad C:侧力 \qquad T:发动机推力 \qquad H：高度\qquad K:升阻比\\
+$T_{i}$:台架推力\qquad$T_{a}$可用推力\qquad$C_{f}$耗油率\\
+$M_{a}$:马赫数\qquad$R_{e}$:雷诺数\qquad$C_{L\alpha }$:升力线斜率\\
+$C_{L\max}$:最大升力系数\qquad$C_{L.s}$:失速升力系数\qquad$C_{L.a}$:允许升力系数\qquad$C_{L.sh}$:抖振升力系数\\
+$C_{L.opt}$有利升力系数\qquad$A$:升致阻力因子\qquad$C_{Di}$:升致阻力系数\\
+$\alpha $:迎角\qquad$\alpha _{0}$:零升迎角\qquad$\alpha _{s}$:失速迎角\qquad$\alpha _{opt}$:有利迎角\\
+$\chi $:后掠角\qquad$\lambda _{e}$:有效展弦比\qquad$\lambda $：几何展弦比\qquad$S_{b}$:机身和发动机短舱占据的机翼面积\\
+$\psi $:偏航角\qquad$\theta $:俯仰角\qquad$\phi $:滚转角\qquad$\alpha $:飞行迎角\qquad$\beta $:侧滑角\qquad$\chi$:航迹偏角\qquad$\gamma $:航迹倾角\qquad$\mu $:速度滚转角\\
+n:发动机转速
+
+气动导数统一规范：
+\begin{equation*}
+   \large{C_{ab,i}}
+\end{equation*}
+气动导数是一个归一化常量，和飞机所处状态无关，是一种线性参数，共分为三个部分进行表示：\\
+1.a代表此气动导数表示的力或力矩，例如L、D、C表示的就是升力、阻力和侧力的气动导数，l、m、n表示的就是机体坐标系下x、y、z轴方向的力矩。\\
+2.b代表此气动导数由什么状态引起，可以是飞机的任意状态量：速度、迎角、侧滑角、航迹倾角角速度等等。\\
+3.i代表此气动导数由什么部件贡献，例如$C_{n\beta,vertical\ tail}$则表示因侧滑产生，由垂尾贡献的，对于z轴方向力矩（转向力矩）的气动导数\\
+\begingroup\setlength{\emergencystretch}{1em}
+气动导数和有量纲气动力（力矩）导数之间的换算关系为：力导数按$F_{ab,i}=\frac{1}{2}\rho V^2 S\, C_{ab,i}$换算（如$L_\alpha=\frac{1}{2}\rho V^2 S C_{L\alpha}$），力矩导数还需乘以参考长度（纵向乘平均气动弦长$\bar{c}$，横航向乘翼展$b$，如$M_\alpha=\frac{1}{2}\rho V^2 S\bar{c}\, C_{m\alpha}$；角速率导数若对无量纲角速率$\hat{q}=q\bar{c}/(2V_*)$或$\hat{p}=pb/(2V_*)$求导则另含时间尺度因子）。
+\par\endgroup

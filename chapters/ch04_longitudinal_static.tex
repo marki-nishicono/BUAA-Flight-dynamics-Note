@@ -1,0 +1,262 @@
+\chapter{飞机纵向静操纵性}
+\begin{definition}{操纵性和稳定性}
+   平衡或稳态：描述的是状态参数不随着时间变化，对于飞机而言，在飞行包线以内的点都是稳定的状态。\\
+   （静/动）稳定性：描述的是飞机受外界扰动之后可以自动恢复到原来的平衡状态\\
+   操纵性：描述的是飞机在操纵量的作用下，在不同飞行状态之间过渡的能力；包括稳态增量和瞬态过程（参照自控中的阶跃响应稳态值和调节时间）。
+   
+\end{definition}
+
+\section{静稳定力矩和稳定性}
+研究问题：飞机作对称定常直线（曲线）飞行时，作用在飞机上的纵向力矩以及如何实现平衡
+\begin{definition}{俯仰力矩}
+   指的是绕$O y_b$轴作抬头或低头转动的力矩，表示为状态变量和操纵变量的线性函数（已线性化，方便分析）
+   \begin{equation}
+      M=M_0+M_\alpha*\alpha+M_{\dot{\alpha}}*\dot{\alpha}+M_q q+M_{\delta e}\delta e
+   \end{equation}
+   其中各项分别表示零升力矩、稳定力矩（静力矩）、产生洗流时差力矩（动力矩1）、阻尼力矩（动力矩2）、操纵力矩（可控制量）
+\end{definition}
+下面我们将逐个分析飞机各个部分的力矩组成，最终合并到全机进行分析。
+\subsection{机翼部分}
+以单独的正弯度机翼而言，零升力来流应该从前上方来，机翼处于负迎角，会产生一个低头力矩。如下图所示：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.6\textwidth]{figures/ch04/fig04_01_zero_lift_moment.png}
+   \caption{来流在机翼末端产生正升力，故为低头力矩}
+\end{figure}
+对于负弯度机翼则是产生一个零升抬头力矩
+
+机翼上存在压心和焦点两个特殊气动点，前者是气动合力的作用点（随着迎角变化而移动）；后者是在低速飞行中迎角变化时，气动力对于该点的力矩始终不变（即气动力随迎角增量的等效作用点），始终等于零升力矩。
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch04/fig04_02_center_of_pressure.png}
+   \caption{零升力矩不变，升力作用点不变，升力随迎角线性增加}
+\end{figure}
+
+利用焦点的性质我们可以很容易写出机翼气动力对于全机质心的纵向力矩：
+\begin{equation}
+   M_{wings}=M_w=M_{ac,w}+(L_w(\alpha_w) \cos\alpha_w+D_w \sin\alpha_w)({x}_{c,g}-{x}_{ac,w})+(L_w(\alpha_w) \sin\alpha_w-D_w \cos\alpha_w)({z}_{c,g}-{z}_{ac,w})
+\end{equation}
+$M_{ac,w}$是对焦点取矩时机翼上的力矩，也就是零升力矩（如果使用压心进行分析则合气动力矩为零，压心位置随迎角变化）；此处的迎角指的是机翼迎角而非全机迎角（相差一个安装角）；注意到阻力远小于升力，焦点和全机质心的z方向偏移远小于x方向，作一省略可以可以得到：
+\begin{equation}
+   M_w=M_{ac,w}+L_w(\alpha_w)({x_{c,g}}-{x_{ac,w}})
+\end{equation}
+对两端同时除以$\rho V^2Sc/2$，作一无量纲化处理得到（其中c表示机翼平均弦长）：
+\begin{equation}
+   C_{m,w}=C_{m0,w}+C_{L,w}(\alpha_w)(\bar{x}_{c,g}-\bar{x}_{ac,w})
+\end{equation}
+
+\begin{note}
+   应当注意，随着马赫数上升焦点会发生迁移，这时飞机研究向高速发展过程中，以低速飞机性质设计高速飞机出现事故时才发现的，主要的原因是气流的压缩性发生了变化导致的。低速时焦点一般在四分之一弦长处，跨音速时则移向二分之一弦长处，最终在超音速区稳定在此处。
+\end{note}
+
+\subsection{翼身组合}
+机翼和机身的气动力（力矩）不可分开处理，二者有很强的耦合性！机翼的存在会使机身额外的抬头力矩、机身的存在则会让机翼的翼根处流动加速，提前了失速发生，降低了稳定性。
+
+经过以上分析，我们对于翼身组合的纵向力矩只需要在机翼的基础上进行修正，有以下修正公式：
+\begin{align}
+   C_{m,wb}&=C_{m0,wb}+C_{L,wb}(\alpha)(\bar{x}_{c,g}-\bar{x}_{ac,wb})\\
+   C_{m0,wb}&=C_{m0,w}+C_{m0,b}(C_{m0,b}<0)\\
+   \bar{x}_{ac,wb}&=\bar{x}_{ac,w}-\Delta\bar{x}_{ac,b}
+\end{align}
+翼身组合的焦点相较于原机翼会因为机身的气动特性明显前移，后续会证明这会导致稳定性的余量减少，不利于稳定。同时可以发现机身会导致零升力矩进一步项负值发展，也会降低飞机的纵向稳定性。
+
+\subsection{平尾部分}
+平尾一般采用对称翼型，自身的零升力矩为0，但会受到前方机翼的影响。
+
+\begin{proposition}{平尾上受到的影响}
+   机翼引起平尾流场下洗$\varepsilon$\\
+   机身占据了部分平尾的面积（非高置平尾）\\
+   平尾区域的流速会因为前方的机身结构慢于来流速度\\
+   平尾一般有一个负安装角，平飞时利用升力提供一个抬头力矩。
+\end{proposition}
+
+平尾的气流迎角就需要用飞机迎角加上自身的安装角和下洗影响,得到其对于飞机质心的力矩$M_{tail}$：
+\begin{align}
+   M_t
+      &=-l_{ht}[L_t \cos(\alpha_t)+D_t \sin(\alpha_t)]-z_{ht}[D_t\cos(\alpha_t)-L_t \sin(\alpha_t)]+M_{ac.t} \qquad (\alpha_t=\alpha_{wb}+\phi_t-\varepsilon) \\
+      &\approx -l_{ht} L_t \cos(\alpha_{wb}+\phi_t-\varepsilon)
+\end{align}
+
+这是经过简化后的平尾力矩方程，主要的影响参数是平尾焦点到质心的水平投影$l_{ht}$和安装角$\phi_t$，而$L_t,\alpha,\varepsilon$分别是升力、迎角和下洗影响，此三者是飞机飞行过程中的状态参数的函数。我们在此仍然省略了阻力的力矩，原因同上主翼面；同时因为平尾的升力才是影响力矩的主要因素，我们就忽略了其零升力矩的影响。
+\subsection{全机俯仰力矩}
+到此，我们可以得到全机的俯仰力矩的无量纲公式：
+\begin{align}
+   C_{m}
+      &=C_{m0,wb}+C_{L,wb}(\bar{x}_{c,g}-\bar{x}_{ac,wb})+C_{m,t}\\
+      &=C_{m0}+C_{L}(\alpha)(\bar{x}_{c,g}-\bar{x}_{ac})\\
+   C_{m,t}&=-k_q \frac{l_t S_t}{S \bar{c}} C_{L\alpha,t}(\alpha_{wb}+\phi_t-\varepsilon)=-k_q A_{t} C_{L\alpha,t}(\alpha_{wb}+\phi_t-\varepsilon)
+\end{align}
+$A_t$的数值表示尾翼面大小和尾翼俯仰操纵力臂的综合能力，最好是小于1，在0.75左右时比较良好
+\section{定速静稳定性}
+接下来分析给定速度和舵角的情况下，飞机处于定直飞行（未必是平飞），假设此时$\alpha>0$，发生了一扰动使得$\alpha$增加，如果俯仰力矩变化到正，则偏离量继续增加最终发散，为静不稳定，判据如下：
+\begin{equation}
+   \frac{\partial C_m}{\partial \alpha}>0
+\end{equation}
+反之就是静稳定的。
+
+考虑到飞机的迎角为0时升力亦应该为0，所以对于飞机的零升力矩我们也要进行分析：如果飞机的零升力矩为负，那么在起飞过程中，飞机由0迎角初始状态起飞会导致低头，产生负升力无法起飞，甚至栽头坠机，这是不可接受的。所以飞行器静稳定的第二个条件就是：
+\begin{equation}
+   C_{m0}>0
+\end{equation}
+\begin{note}
+   为满足这一条件，不同形态的飞机有不同方法：对于正弯度主翼面、翼身组合体，已经有较大负零升力矩的情况，一般通过给水平尾翼一个负安装角提供抬头力矩来配平；一些飞机还可以使用负弯度主翼面翼型，从而做到取消尾翼也能正常稳定平飞。
+\end{note}
+
+\begin{proposition}
+   我们带入上面得到全机俯仰力矩公式就可以得到一般飞机静稳定的必要条件是：
+   \begin{align}
+      (\bar{x}_{c,g}-\bar{x}_{ac})&<0\\
+      C_{m0}&>0
+   \end{align}
+   等式的物理含义就是：重心要放在飞机的升力中心之前且平飞必须抬头，飞机才是静稳定的，这一点在simple plane中可以实验验证得到。
+\end{proposition}
+
+\begin{definition}{飞机静稳定裕度（静裕量）}
+   \begin{equation}
+      K_n=\bar{x}_{ac}-\bar{x}_{c,g}=-\frac{\partial C_m}{\partial C_L}=-\frac{C_{m\alpha}}{C_{L\alpha}}
+   \end{equation}
+   这是一个范围指标，不是越大越好，而是根据所需要的目的选择，作战飞机需要高度机动静裕量较小，有时甚至是静不稳定的（超音速部分焦点后移，稳定性反而上升），重型轰炸机则需要稳定一些，客机则是最需要稳定性的，他们有不同的静裕量选择。   
+\end{definition}
+
+\section{速度静稳定性}
+指飞机在油门杆和升降舵操纵下作水平飞行，在约束$G=L=1/2 \rho V^2 S C_L$下 ，飞行速度受到瞬态扰动后发生变化，扰动消失后，飞机具有自动恢复原飞行速度的趋势，称为是速度静稳定的，否则就称为不稳定的。
+
+\subsection{在亚声速段飞行}
+此过程中气动焦点不变，飞机的纵向稳定性不变，飞机对于速度扰动会有相应的迎角、爬升角变化
+
+从升力方面考虑：当飞机速度增加时 $\rightarrow$ $C_L$下降，$\gamma$上升 $\rightarrow$ 爬升，动能转化为势能
+
+从阻力方面分析：当飞机速度增加时 $\rightarrow$ $\Delta V$增大，阻力增大
+\subsection{在跨声速段}
+
+\subsection{在小速度段飞行}
+在小速度飞行（即靠近飞行包线左边界的区域）的情况下，飞机的飞行特性主要由最小阻力速度来衡量。
+
+最小阻力速度指的是飞机在配平情况下，阻力和速度存在一一映射关系（在飞行性能一章已经进行阐释），这之中存在一个最小值（就是最小需用推力速度$M_{opt}$）。在小于最小阻力速度的速度飞行$\frac{dD}{dV}<0$，飞机都是处在不稳定状态的，气动分析如下：飞机受到扰动导致速度增加，但是阻力却是减小的同时推力不变，这就意味着速度进一步增加；或者由能量分析：阻力减小意味着升力同步减小，飞机进入低头俯冲，速度增加。
+
+\begin{note}
+   飞机的速度静稳定性通常被应用在衡量飞机的着陆性能上，例如上面分析的的小速度段的速度稳定性就会影响飞机在低速进场时的油门控制。同时因为速度静稳定性经常需要利用迎角的变化来保持，所以还需要分析失速特性才能更好地衡量着陆性能。
+\end{note}
+
+\section{定载静稳定性}
+\begin{definition}
+   飞机受到扰动之后，会引起迎角和飞行速度均变化，但是二者的变化应该满足过载$n_n=1$的约束，也就是研究飞机作定直平飞时受到瞬态扰动（速度和迎角均变化），是否有恢复的趋势。
+   \begin{equation}\begin{aligned}
+         C_m&=f(C_L,M_{a})\\
+         \left.\frac{dC_m}{dC_L}\right|_{n_n=1}&=\frac{\partial C_m}{\partial C_L}+\frac{\partial C_m}{\partial M_a}\left(\frac{d M_a}{d C_L}\right)_{n_n=1}
+   \end{aligned}\end{equation}
+   事实上，这是定速静稳定性和速度静稳定性两者的结合分析。第二个的等式的右边，第一项就是定速静稳定性，第二项是速度静稳定性
+\end{definition}
+
+\section{不同飞机的纵向静稳定性选择}
+我们知道，不同用途的飞机对于静稳定性的选择是各有不同的：战斗机需要机动性，则其稳定性过强意味着机动性弱，这是不利的；但是运输机则需要更高的稳定性保证飞行过程的平稳。下面是一些常见的纵向静稳定性选择：
+\subsection{静稳定}
+对于一些普通的，速度在跨声速段以下的飞机，一般都采用静稳定设计：设计简单，无需复杂飞控，运行稳定。
+\subsection{放宽静稳定}
+由于跨声速段过程中，飞机主翼面的焦点会不断后移，这就意味着在这个过程中稳定性是不断增加的，所以有一些飞机将低速焦点前移为后移作出余量。这样做的好处一方面是适当降低稳定性（甚至是变成不稳定）可以提高升阻比（配平迎角更靠近有利迎角），这意味着飞机的经济型更强！例如我国的国产大飞机C919就是放宽静稳定的（处在0.75马赫区间巡航）。
+
+\subsection{静不稳定}
+在各个速度区域中飞机的重心都在焦点之后，这意味着飞机不过不施加控制状态必然是发散的，这时就需要用升降舵和油门对飞机姿态进行控制，可以采用极点配置方法对飞机进行控制（会在动操纵性部分进行讲解）
+
+\section{定直平飞下的平衡特性（静操纵性）}
+首先我们需要定义多面的偏转角正负号：舵面的后缘向机腹偏转定义为正。
+\begin{definition}{静操纵性}
+   研究保持飞机定常直（曲）线飞行时的舵面偏角和操纵杆力特性，即舵面偏角（杆力）大小与飞机稳态响应之间的关系，不涉及舵面偏转后的瞬态响应。有两个衡量指标：舵偏角和杆力。
+\end{definition}
+\begin{remark}
+   平尾：保持静稳定性；升降舵：涉及操纵性。
+\end{remark}
+
+我们需要达到的状态是力与力矩的平衡，切向已经有发动机-阻力平衡；此处我们使用无量纲的气动导数进行运算：
+\begin{equation}\begin{aligned}
+   C_{L\alpha}\alpha_*+C_{L\delta e}\delta e_*&=C_{L^*}=C_W\\
+   C_{m0}+C_{m\alpha}\alpha_*+C_{m\delta e}\delta e_*&=0
+\end{aligned}\end{equation}
+
+我们用星号*标注表示方程变量，可以得到平衡时的迎角和升降舵偏角的解：
+\begin{equation}
+   \label{ping}
+   \begin{aligned}
+   \alpha_*&=\frac{C_{m0}C_{L\delta e}+C_{m\delta e}C_{L^*}}{\Delta}\\
+   \delta e_*&=-\frac{C_{m0}C_{L\alpha}+C_{m\alpha}C_{L^*}}{\Delta}\\
+   \Delta&=C_{L\alpha}C_{m\delta e}-C_{L\delta e}C_{m\alpha}
+\end{aligned}\end{equation}
+\begin{remark}
+   此处我们统一规定舵面下偏为正，有关于迎角和纵向力矩上已说明抬头为正（都是顺时针为正）。这就意味着$C_{m\delta e}<0,C_{L\delta e}>0$
+\end{remark}
+ 
+\subsection{静稳定飞机的平衡升力特性}
+飞机的升力由整体的$C_{L\alpha}\alpha$以及舵偏量的$C_{L\delta e}\delta_e$共同构成,如果我们将舵偏量借用\ref{ping}第二式表出，再代入\ref{ping}第一式，就可以得到：
+\begin{equation}
+\label{pingsol}
+\begin{aligned}
+   C_{L^{*}}&=-\frac{C_{m0}C_{L\delta e}}{C_{m\delta e}}+\frac{\Delta}{C_{m\delta e}}\alpha_{*} \\
+   \left(\frac{dC_{L}}{d\alpha}\right)_{*}&=C_{L\alpha}-\frac{C_{L\delta e}}{C_{m\delta e}}C_{m\alpha}
+\end{aligned}
+\end{equation}
+
+也就是说静稳定飞机的平衡升力线斜率小于飞机自身的升力线斜率（$C_{L\delta e}>0,{C_{m\delta e}}<0,C_{m\alpha}<0$）得到的这个结果是完全符合预期的，我们可以借助下面的图像理解：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.65\textwidth]{figures/ch04/fig04_03_trim_lift.png}
+   \caption{静稳定飞机气动力示意图}
+\end{figure}
+静稳定的飞机迎角增大$\Delta \alpha \uparrow$，抬头力矩减小$C_{m\alpha}\Delta \alpha \downarrow$有低头趋势，此时需要利用升降舵配平力矩：需要使升降舵上偏（$\delta_e \downarrow$），这就意味着升降舵的本地迎角减小$\alpha_{\mathrm{Elevators}} \downarrow$，尾舵产生的升力下降。故相对于无限制的迎角增加，平衡状态下的迎角增加产生的升力增量是更小的，和原先相差一个尾舵的配平元素。
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.65\textwidth]{figures/ch04/fig04_04_trim_lift_coefficient.png}
+   \caption{此类气动导数数据难以计算，数据来源大多是实验测定}
+\end{figure}
+
+\begin{remark}
+   如果是纵向静不稳定的飞机，因为系数$C_{m\alpha}>0$，得到的结果恰恰相反：静平衡升力线斜率大于原升力线斜率。并且按照上述分析过程也会发现：如果我们增大保持的迎角，最终需要保持在一个更大的升降舵舵偏量（$\delta_e \uparrow$，即下偏压杆），这似乎是反直觉的。
+\end{remark}
+
+\subsection{平衡升降舵舵偏量特性}
+
+我们再次回顾平衡舵偏角表达式\eqref{ping}：
+\begin{equation*}
+   \delta_{e*}=-\frac{C_{m0}C_{L\alpha}+C_{m\alpha}C_{L*}}{\Delta}
+\end{equation*}
+如果我们略去舵偏角产生的升力，就可以将舵偏角表达式简化为：
+\begin{equation}
+   \begin{aligned}
+      \delta_{e^*}&=-\frac{C_{m0}+\frac{\partial C_m}{\partial C_L}C_{L^*}}{C_{m\delta e}}\\
+      \frac{d\delta_{e^{*}}}{dC_{L^{*}}}&=\frac{1}{C_{m\delta e}}(\overline{x}_{ac}-\overline{x}_{c.g})
+   \end{aligned}
+\end{equation}
+此时$\frac{1}{C_{m\delta e}}(\overline{x}_{ac}-\overline{x}_{c.g})$正负性决定了升力系数变化时的舵角变化：以$(\overline{x}_{ac}-\overline{x}_{c.g})>0$为例（飞机静稳定，此时$\frac{d\delta_{e*}}{dC_{L*}}<0$），则速度上升时，升力系数减小（总升力不变），故平衡舵偏量应该增大。
+
+可以用图像描绘稳定/静不稳定飞机的平衡舵偏量随速度的变化：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.65\textwidth]{figures/ch04/fig04_05_trim_elevator_angle.png}
+   \caption{最终趋于同一条曲线}
+
+   \label{deltaeplot}
+\end{figure}
+
+可以看到，对于静稳定性相反的飞机，平衡升降舵舵偏量随速度变趋势恰好相反，但是最终都趋向于同一条直线：临界静稳定飞机对应的平衡升降舵舵偏量。我们也可以从已知公式推导出这个结果：
+\begin{equation*}
+\begin{aligned}
+   \left(\frac{dC_{L}}{d\alpha}\right)_{*}&=C_{L\alpha}-\frac{C_{L\delta e}}{C_{m\delta e}}C_{m\alpha}\\
+   C_{L^*}&=\frac{2W}{\rho SV^2}\\
+   \delta_{e^*}&=-\frac{C_{m0}+\frac{\partial C_m}{\partial C_L}*\frac{2W}{\rho SV^2}}{C_{m\delta e}}\rightarrow-\frac{C_{m0}}{C_{m\delta e}}>0(V \to \infty)
+\end{aligned}
+\end{equation*}
+这样就可以直观地看出，平衡舵偏量确实是随着速度增加趋于同一个值$-\frac{C_{m0}}{C_{m\delta e}}=-\frac{C_{m0}+0*\frac{2W}{\rho SV^2}}{C_{m\delta e}}$，也就是静稳定裕度为零的舵偏量。从物理意义上解释就是随着速度的增加，飞机为保持平衡需要减小迎角（不论是否稳定），气动力矩也就更接近于零升力矩，所以都趋向于同一个值$-\frac{C_{m0}}{C_{m\delta e}}$
+
+并且观察静稳定飞机$K_n>0$的变化曲线，会发现其在速度增加过程中舵量跨越了正负，这是因为低速大迎角时飞机因迎角产生的低头力矩占主导，舵偏角为负（上偏提供抬头力矩）；高速小迎角时飞机的零升抬头力矩占主导，舵偏角反而需要为正（下偏提供低头力矩）。
+
+\subsection{反操纵现象}
+反操纵现象指的是和静稳定的飞机相比，操纵方向相反，不符合驾驶员物理直觉的现象，数学表达判据如下：
+\begin{equation}
+   \frac{d\delta_{e*}}{dV}<0
+\end{equation}
+在这里我们继续进行讨论：引起飞机反操纵的因素有哪些？
+
+首先我们可以从图像\ref{deltaeplot}看出，反操纵与定速静稳定性有关，对于纵向定速静稳定的飞机，如果要加速只需要压杆增大舵量，进入俯冲加速后再次平衡，飞机就处在更高的速度了；但是对于静不稳定的飞机，则是需要拉杆减小舵量才能加速，和直觉相反。这种反操纵可能是飞机自身就是静不稳定飞机，或者因为自身时是放宽静稳定，在低速状态下处于不稳定区间。
+
+同时，反操纵也和速度静稳定相关，定速静稳定飞机处在速度静稳定性区间时才是正操纵，如果处在速度静不稳定区间$\frac{d D}{dV}<0$，受到一小扰动，则飞机的速度增加直至阻力极小值处（升力系数亦下降），此时由于升力系数下降导致了飞机需要使用额外的舵偏角来配平飞机的零升抬头力矩，舵偏角相较于初始点需要减小！也就是$ \frac{d\delta_e}{dV}<0$反操纵！这种反操纵是因为考虑空气动力系数随速度发生变化产生的，在飞机飞行品质规范中对这种不稳定性大小由要求。
+
+\section{定常拉升飞行时的飞机平衡特性}

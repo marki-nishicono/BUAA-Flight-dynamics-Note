@@ -1,0 +1,624 @@
+\chapter{飞机的飞行性能}
+在设计一架飞机时有两个对偶问题：给定所有条件计算飞行过程和结果、给定目标结果设计过程条件；前者是我们在本章中将要学习的性能计算问题，后者则是航迹最优方法。
+
+飞机性能计算通常用于制定适航条例和民机/军机标准，由于飞机飞行是一个极其复杂的过程，我们不可能对于所有状态进行分析。故我们只对于一些特殊过程中的特定指标进行计算，认为如果飞机满足这些参数，那么在正常飞行过程中就是安全可行的。
+
+我们分为定常和非定常运动进行分析，飞机的飞行过程中定常运动占了很大的比重，特别是平飞，所以我们先进行平飞性能的分析 
+\section{平飞性能}
+\subsection{定常平飞运动方程}
+\begin{assumption}
+   为方便研究，我们在这一部分的研究中大多都采用下面的简单假设：\\
+   1.飞机的质心始终在飞机对称面内飞行。\\
+   2.在我们的研究过程中，所有的控制量（发动机推力、舵偏角）都是可以确定的，且在这一部分中我们忽视飞机的舵效升阻力。
+\end{assumption}
+\begin{definition}{方程建立}
+   \begin{align}
+      \frac{dV}{dt}&=0\\
+      \frac{dH}{dt}&=0\\
+      \frac{d\gamma}{dt}&=\gamma=0
+   \end{align}
+   注意，此处的角是指航迹倾角而不是飞机的俯仰角！这意味着此处并不对飞机的迎角作出限制；有了运动学条件，自然可以将其化为刚体动力学力学方程：
+   \begin{equation}
+      \begin{aligned}\label{T_R}
+         L&=\frac{1}{2}C_L(\alpha,V,H) \rho V^2 S=G\\
+         \sum M_{y}(\alpha,V,\delta_e)&=0\\
+         T_{R}(V,H)&=D=\frac{1}{2}C_D(V,H)\rho V^2 S=\frac{1}{2}C_{D0}\rho V^2 S + \frac{1}{2}AC_{L}^2\rho V^2 S
+      \end{aligned}
+   \end{equation}
+\end{definition}
+\begin{note}
+   可能会有一些同学发现，为什么需用推力不需要考虑迎角和舵角状态？这是因为加入y方向力矩平衡方程，通过和升力方程联立，迎角$\alpha$已经可以被唯一表达成速度$V$的函数，从而升阻比中亦无需确定迎角，也就是需用推力仅和速度、高度相关！但是在原课本和PPT中刚体方程在这章之后引出，所以会让人对需用推力感到莫名其妙缺少变量。
+\end{note}
+
+\subsubsection{平飞需用推力和速度的关系}
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_01_thrust_vs_speed.png}
+   \caption{需用推力-零升阻力-升致阻力变化图像}
+\end{figure}
+ 
+平飞需用推力呈勺型，在亚音速段飞机有一个最小推力速度$M_{opt}$，在亚声速范围内，需用推力基本不变（勺底）；经历跨音速段时（以$M_{cr}$为始界，马赫数约为1.2~1.3），因激波大量产生，需用推力迅速上升，如果飞机在飞行计划中会涉及此区间，应该采用低波阻设计；在这之后激波阻力也逐渐稳定，需用推力增速放缓。
+
+\subsubsection{平飞需用推力和高度的关系}
+高度对于飞机性能的影响一般由气温和空气密度造成，此处主要因素在于大气密度，我们首先写出需用推力的一般表达式：
+\begin{align}
+   \label{TRe}
+   T_R&=C_{D0} \frac{1}{2}\rho V^2 S+ \frac{A W^2}{\frac{1}{2}\rho V^2 S}\\
+   {T_{R}}_{\min}&=2\sqrt{C_{D0} A W^2}\\
+   \frac{\partial {T_R}_{\min}}{\partial h}&=0\\
+   V_{opt}&=\sqrt{\frac{2}{\rho S}\sqrt{\frac{AW^2}{C_{D0}}}}\\
+\end{align}
+如果用此方法计算出的$M_{opt}$始终保持在亚音速段，则可以看出空气密度越小，有利马赫数越大，但是其发动机推力不变（油耗基本不变），这意味着飞机单位距离的油耗也会减少，故一般的民用运输机都在其升限高度附近巡航以达到较高的经济性。
+
+同时对于需用推力-速度关系图象进行分析：高度上升空气密度减小，其导数在大部分区间上都是要变小的，则整体图像会明显变缓。
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_02_thrust_vs_speed_altitude.png}
+   \caption{高度增加时曲线变化明显放缓}
+\end{figure}
+
+但是如果$M_{opt}$计算出在某一高度条件下已经超过$M_{cr}$，那么就需要进行一些重新分析：根据等式\ref*{T_R}我们可知，因为波阻$K_{\max}$下降，这会导致${T_R}_{\min}$的上升，在这之后的高度$K_{\max}$先快速下降后缓慢下降，故之后的${T_R}_{\min}$应该是先快速上升后缓慢上升。
+
+\subsection{平飞速度极限和飞行包线}
+某一高度下能定直平飞的最大速度$V_m(H)$和最小速度$V_d(H)$构成该高度下的飞行速度极限，在这一系列的极大值中的最大值才是飞机的最大平飞速度$V_{\max}$,也就是说我们需要做的是先对于某一高度分析极限值，再将这一系列极限值作为高度的函数导出得到飞行的限制范围。
+
+\subsubsection{某一高度的定直平飞最大速度}
+在某一高度下，飞行的最大速度取决于自身姿态和飞机推力上限。可以按照上述方程\ref{TRe}，计算出此高度下的需用推力$T_R(M)$ ；根据发动机特性得到该高度下最大可用推力 $T_{a}(M)$ ，上述过程我们一般使用图解法进行分析，二者图线相等的点就是方程的解：
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_03_maximum_speed_graph.png}
+   \caption{需用推力和可用推力图像}
+\end{figure}
+可以看到，在一些情况下需用推力和可用推力会产生两个交点，右交点是我们需要的解；另外如果有加力燃烧室则需要另起一条可用推力图线进行分析。
+
+\begin{note}\textbf{稳定解分析}\quad
+   飞机的状态处于右边的交点时，如果速度轻微上升，需用推力大于可用推力，阻力大于推力导致减速，速度恢复到交点处（减速同理）；而左边的交点则不具备此性质。取右边的交点还是因为我们正在求解最大速率。
+\end{note}
+
+随着高度的上升，空气密度下降导致燃烧效率降低，可用推力曲线下移变缓；需用推力随高度上升右移变缓，将它们合并作图可得：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_04_maximum_speed_altitude.png}
+   \caption{交点随着高度变化移动}
+\end{figure}
+
+但是二者的变缓速率有差值，故会在这一变化过程中产生极值。
+\begin{align}
+   T_{a,\max}=T_R&=\frac{1}{2}C_D \rho V_{\max}^2 S=\frac{G}{K(\alpha,V)}\\
+   V_{\max}&=\sqrt{\frac{2T_{a,\max}(V_{\max},H)}{C_D(V_{\max},H)\rho(H)S}}
+\end{align}
+
+表达式中有多个关于高度H的函数复合，可求极值；注意阻力系数$C_D(V_{\max},H)$是指该高度下最大平飞速度工作点对应的阻力系数。不同设计目的、不同特性的飞机这一变化过程会有所不同，最主要的区别在于其飞行的速度区间：
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_05_maximum_speed_aircraft.png}
+   \caption{最大平飞速度一般发生在11km的高空（平流层底端）}
+\end{figure}
+此图像中同一条曲线的最右端值便是一架飞机的$V_{\max}$，一定注意，最大平飞速度是在一个确定高度的情况下取到的，不要混淆。
+
+\subsubsection{某一高度的定直平飞最小速度}
+相对于最大平飞速度受限于最大可用推力，最小平飞速度既受限于飞机某一速度下的可用最大升力（通过增加迎角或放下襟翼等），又受限于发动机最大推力（升力增大时阻力也随之增大），我们仍然是通过图像研究某一高度下的最小平飞速度。
+
+此时要同时满足推力条件和升力条件,方程如下：
+\begin{align}
+   \frac{1}{2} \rho C_{L,a}(H) V_{\min,L}^2(H) S&=G\\
+   V_{\min,L}&=\sqrt{\frac{2G}{C_{L,a}(H) \rho S}}\\
+   \frac{1}{2} \rho C_D(V_{\min,T},H) V_{\min,T}^2(H) S&=T_{a,\max}(V_{\min,T},H)\\
+   V_{\min,T}&=\sqrt{\frac{2T_{a,\max}(V_{\min,T},H)}{C_D(V_{\min,T},H) \rho S}}\\
+   V_{\min}(H)&=\max \left( V_{\min,T},V_{\min,L}  \right)
+\end{align}
+
+对于$V_{\min,T}$是一个需要绘图解出的数值，方程和最大速度时相同的，故方法同上，但是取左交点。注意到推力限制的最小速度是不稳定状态，需要施加控制才能保持在这一点！
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_06_minimum_speed_thrust.png}
+   \caption{低空受到升力限制，高空受到推力限制}
+\end{figure}
+
+\begingroup\setlength{\emergencystretch}{1em}
+对于$V_{\min,L}$，注意到$C_L$的限制诸多包括抖振、颤振、平尾偏角、控制器设置等因素限制，我们选择在$C_{L,a}(M,H)$与$C_{L,R}(M,H)$图像上作图解出特定高度的最大允许升力系数$C_{L,a}(H)$：首先做出某特定高度下两曲线随$M$的变化趋势：
+\par\endgroup
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_07_minimum_speed_lift.png}
+   \caption{低空受到升力限制，高空受到推力限制}
+\end{figure}
+
+此时应该取满足所有安全条件的交点值作为$V_{\min,L}$，在此图中就是最低交点就是满足所有安全条件的交点。
+将每个高度计算出的的最小平飞速度连成曲线就可以得到下图：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_08_minimum_speed_altitude.png}
+   \caption{低空受到升力限制，高空受到推力限制}
+\end{figure}
+关于此图像，可以作如下解释分析：
+
+低空时空气密度大，发动机进气燃烧正常，阻力可以被很好地克服；但是升力需要克服重力，飞机空速低于一定限度时就需要继续增加迎角，会出现抖振、失速等情况！
+
+高空到达平流层之后温度（声速）几乎不变而空气密度继续下降，此时空气稀薄发动机燃烧效率低，飞机的迎角还未到达各种危险临界的情况，可用推力就不足以克服阻力了，所以高空处最小速度受到发动机性质限制
+
+\subsection{飞行包线}
+经过上面的大量分析，我们最终可以用一个图像来表示飞机的速度-高度限制范围，这就是飞行包线图像：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_09_flight_envelope.png}
+   \caption{飞行包线表示飞机的“可达域”}
+\end{figure}
+在飞行包线以内的区域，飞机可以做平飞以外的额外动作（如加速、爬升），在飞行包线这一边界上只可以做平飞。
+
+对于最大速度等于最小速度的高度，我们称之为静升限高度，认为在这里飞机只能做平飞，其余动作都会在一定时间后落回到更低高度。
+
+同时我们看到实际的飞行包线不止有我们在上面分析的$V_{\max}(H)$和$V_{\min}(H)$两条曲线，还考虑了一些额外诸如热障、结构强度等因素。实际的飞行包线并不完全是由计算得到，还需要试飞员在危险的边界条件进行试飞才能得到真正有价值的图像曲线。
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.48\textwidth]{figures/ch03/fig03_10_mirage_flight_envelope.png}
+   \caption{幻影2000及其增强型的实际飞行包线}
+\end{figure}
+
+\section{上升（下滑）性能}
+飞机的上升（下滑）过程中，一般伴随着大量的非定常、非对称运动，所以我们在研究时仍然只针对最简单的情况进行研究，得出此方面的性能指标。
+
+\begin{assumption}\textbf{定常直线上升的基本假设}\quad
+
+   1.定常直线上升是一个几乎不可能的过程，我们事实上是将一个准定常过程忽略其变化视作定常过程。
+
+   2.定常直线上升过程中，发动机推力不随姿态角变化$\frac{\partial T}{\partial \alpha}|_{process}=0$
+\end{assumption}
+
+在这些假设条件下，我们可以直接写出在机体坐标系下的飞机平衡方程：
+\begin{equation}
+   \begin{aligned}
+      \frac{dV}{dt}=0& \rightarrow T_a=D+W\sin\gamma=T_R+W\gamma\\
+      \frac{d\gamma}{dt}=0& \rightarrow L=W\cos\gamma=W\\
+      \gamma&=\frac{T_a-T_R}{W}\\
+      V_{vertical}=V_v=V\sin\gamma&=\frac{(T_a-T_R)V}{W}
+   \end{aligned}
+\end{equation}
+在此方程组中，我们导出了几个新的指标量：剩余推力$\Delta T=T_a-T_R$、上升角$\gamma$、上升率$V_v$。同时推导中我们可以看出之前假设的合理性：一般战斗机推重比约为1，高速飞行中阻力极大，上升角（剩余推力比重量）是一个小量完全符合事实。
+
+并且需要注意到！$T_a$是一个和油门量、高度有关的变量，所以上升率是一个和油门量、高度、速度、姿态角都有关的变量。
+
+上面的方程还可以借用物理意义理解为：发动机在克服了阻力之后，剩余的可用推力用于克服重力分量（航迹倾角越大分量越大），如果剩余推力等于零就只能做平飞运动（此处正是静升限情况）,故上升指标取决于发动机的剩余推力$\Delta T$（功率$\Delta T V$）。同时注意到剩余推力是一个随油门变化的量，是可以控制的，但是有一个上限值，所以我们可以求出最大上升角和最大上升速率。
+\subsection{最大上升角和上升速率计算}
+如何计算某一高度的上升角：在给定油门的情况下，可用推力确定；此时还需要确定飞行速度，则姿态（俯仰角）可由升力方程确定；进而可知剩余推力（阻力），就可以计算出上升角和上升速度。
+
+而某一高度最大上升角（上升率）的确定相对更麻烦：有法向力的平衡和纵向力矩平衡，从上面剩余推力的物理意义分析可知需要在油门极大处才能取到最大上升角；接下来我们需要选择一个合适的速率，剩余推力（剩余功率）才能达到最大！
+
+\begin{definition}{飞机的典型速度}
+\noindent\begin{minipage}[c]{0.66\linewidth}
+   1.有利速度：对应升阻比最大的速度（正是需用推力最小处）\\
+   2.陡升速度：剩余推力最大的速度\\
+   3.快升速度：剩余功率最大的速度\\
+   其中有利速度仅由气动设计决定（在极曲线上求解），快升和陡升速度则由发动机和气动设计共同决定（由上述的图解法求解即得）。\\
+   同时如果高度不断升高，可用推力曲线会不断向下，三个速度最终会收敛到同一个点。\\
+   收敛到同一点时意味着剩余推力为0，此时没有更多的推力用于上升，此处的高度我们称之为理论静升限（实际静升限还要求保存一定的上升速度）。
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.31\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{figures/ch03/fig03_11_excess_thrust.png}
+   \captionof{figure}{三种典型速度示意}
+\end{minipage}\par
+\end{definition}
+
+\subsection{定常直线上升性能}
+我们已经求得了最大上升速率关于高度的函数：$V_{v,max}(H)$，如果我们给定两个高度，则可以求出这个过程中经过的时间和水平距离。
+
+\paragraph*{最短上升时间计算}想要从$H_1$快速上升到$H_2$，飞机应该在每个高度都保持最大上升速率$V_{v,max}$，则消耗的时间可以写成：
+\begin{equation}
+   t_{c,\min}=\int_{H_1}^{H_2}\frac{dH}{V_{v,\max}}
+\end{equation}
+\begin{remark}
+   我们的标题虽然是定常上升，但是不同高度的快升速率一定是不同的，所以这样的计算其实是一个估算，一般只适用于低亚声速飞机；对于超音速飞机就必须考虑此过程中因为爬升产生的动能变化，导致无法达到此高度的快升速度的因素。
+\end{remark}
+
+\paragraph*{上升经过水平距离}计算从$H_1$爬升到$H_2$所经历的水平距离，只需要知道每个高度下的航迹角即可：
+\begin{equation}
+   \begin{aligned}
+      \frac{dH}{dR_c}=\tan\gamma(H)\\
+      R_c=\int_{H_1}^{H_2}\frac{dH}{\tan\gamma}
+   \end{aligned}
+\end{equation}
+此积分是针对任一爬升过程中的水平距离，如果我们想要爬升经过的水平距离最短（旱地拔葱式起飞！！），则需要选择陡升速率进行飞行。
+
+\subsection{非定常爬升过程}
+相比于定常爬升，非定常爬升需要加入动能变化项目，原爬升剩余推力方程应该改写为：
+\begin{equation}
+   \frac{\Delta TV}{W}=\frac{dH}{dt}+\frac{d}{dt}(\frac{V^{2}}{2g})
+\end{equation}
+物理意义非常明确（将两边同乘$W dt$就是一个普通的功率方程），无需多言。
+
+我们可以通过一定的变换得到此时上升率的表达式：
+\begin{equation}
+   \begin{aligned}
+      \frac{d}{dt}(\frac{V^{2}}{2g})&=\frac{d}{dH}(\frac{V^{2}}{2g})\frac{dH}{dt}\\
+      &=\frac{V}{g}\frac{dV}{dH}\frac{dH}{dt}\\
+      V_v&=\frac{dH}{dt}=\frac{1}{1+\frac{V}{g}\frac{dV}{dH}}\frac{\Delta TV}{W}
+   \end{aligned}
+\end{equation}
+可见，非定常爬升的爬升速率相对于定常爬升只是增加了一项修正系数：
+\begin{equation}
+   \chi_* =\frac{1}{1+\frac{V}{g}\frac{dV}{dH}}
+\end{equation}
+
+其他指标的计算和定常的公式相同，只需要带入对应变量进行计算即可。
+
+\subsection{定常下滑性能}
+对于飞机在发动机正常运行中的（低头）下滑运动，我们只需要将上述爬升运动中的航迹倾角$\gamma$赋予负值即可，真正还需要研究的下滑运动是在发动机慢车或停车（或者根本没有发动机）$T_a \approx 0$时飞机定直下滑的运动。
+
+\begin{remark}
+   研究这种运动状态是因为大型飞机在入场降落、小型滑翔机的滞空运动都处于这种状态；如果遇上大型客机空中发动机失效，需要计算处于这种状态能滑翔的最大距离。
+\end{remark}
+
+滑翔状态的动力学方程仅由升力和阻力构成：
+\begin{equation}\begin{aligned}
+   D&=-W\sin\gamma\\
+   L&=W\cos\gamma\\
+   \gamma&=-\arctan\left(\frac{1}{K}\right)<0
+\end{aligned}\end{equation}
+可见无动力滑翔的倾角和升阻比直接挂钩，可以定义$\frac{1}{K}$为滑翔比。同时我们在之前已经知道升阻比系数是关于迎角的函数，此时还有纵向的力矩平衡方程和控制量升降舵偏转，这意味着我们可以在舵偏角可控范围内选择迎角！
+
+有了质心下滑的角度信息，又可以选择迎角，我们就可以分析从某一高度开始的最长的无动力滑翔距离和最长滞空时间。记下滑角大小为$\gamma_d=-\gamma>0$，因为是定常下滑，所以必然存在以下关系：
+\begin{equation}
+   R_{d,\max}=H\cot\gamma_{d,\min}=HK_{\max}
+\end{equation}
+这说明飞机的无动力最大滑翔距离和飞机的重量是无关的！仅取决于飞机的气动性能（最大升阻比），改变重量仅能改变飞机在此过程中的滑翔时间：
+\begin{equation}
+\begin{aligned}
+   t_{d}=&\frac{H}{V_v}\\
+   V_v=&-V\sin\gamma=V\frac{D}{W}\\
+   t_{d,\max}=&\frac{HW}{(VD)_{\min}}
+\end{aligned}
+\end{equation}
+可以看见，定常飞行的最长滞空时间要求飞机的阻力功率最低，或者说这个过程完全是一个势能换时间的过程，也可以仿照上面爬升的非定常方程改写。
+
+\section{飞机起降过程和性能}
+飞机的起降过程具有非定常、低速低空、环境复杂等性质，约70\%的飞行事故都发生在起降阶段，所以飞机起降性能和驾驶员在起降过程中的操作决策是飞机安全性的重要因素；另外，起降过程还和航空产业的配套基础设施挂钩，安全、高效、短距的起降可以让机场的通勤率上升，提高营业能力。
+
+\begin{proposition}
+   飞机起降过程中运动和受力相比于航行状态都更加复杂：运动方面是一个不可近似的非定常运动，且变化率都非常快；受力因素复杂，需要考虑地面效应、地面的支反力和摩擦力、近地面的无序扰流；飞机自身的构型也会在这期间发生较大变化：起落架、襟翼、减速板的收放等。这些因素共同影响飞机在起降过程中的运动。我们将采用简单的运动模型描述飞机的起降。
+\end{proposition}
+\subsection{飞机起飞过程和性能指标}
+飞机的起飞指的是从起飞线开始滑跑，离地并达到安全高度的过程。在进入巡航状态之前，飞机通常需要经过以下几个过程：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.65\textwidth]{figures/ch03/fig03_12_takeoff_phases.png}
+   \caption{每个过程中，飞行员需要完成不同的指令动作}
+\end{figure}
+
+\begin{table}[htbp]
+   \centering
+   \begin{tabular}{ll}
+      \toprule
+       \textbf{过程} & \textbf{动作}\\
+       \midrule
+       准备阶段& 机组执行检查单内容（航空史的血泪结晶！）\\
+       地面滑跑& 推油门，放下襟翼，无突发情况拉杆抬轮离地\\
+       上升加速& 进一步增加油门，确认爬升率后，收起起落架\\
+       平飞加速& 将飞机改平，联系对应空管确定后续巡飞高度\\
+       稳定上升& 上升并保持在空管要求的指定高度，直至离开机场空域\\
+      \bottomrule
+   \end{tabular}
+   \caption{机组进入巡航状态前的各阶段动作}
+\end{table}
+
+其中地面滑跑和上升加速过程属于起飞的过程，我们衡量飞机的起飞性能，主要就是计算在这两个过程中耗费的时间$t_1+t_2$和地面投影距离$d_1+d_2$。
+\subsubsection{地面滑跑阶段}
+对于大多数前三点式起落架布局的飞机而言，地面滑跑阶段应该分为两轮和三轮两个阶段（以抬轮为分界），但是在研究过程中，我们统一将飞机视作质点，只研究其推力、重力、地面支反力和气动力对于飞机的影响。于是我们可以有如下公式：
+\begin{equation}
+   \begin{aligned}
+      \frac{W}{g}\frac{dV}{dt}&=T_a-D-F\\
+      N&=W-L\\
+      F&=f N\\
+   \end{aligned}
+\end{equation}
+在起飞过程中，需要达到指定速度才能完全离地，离地速度$V_{lo}$是根据机型和当次飞行任务载荷决定的，故可以有以下积分：
+\begin{equation}
+   \begin{aligned}
+      t_1&=\int_{0}^{V_{lo}}\frac{W}{g}\frac{dV}{T_a-D-F}={\frac1g\int_0^{V_{lo}}\frac{\mathrm{d}V}{\frac{T_{\mathrm{a}}}W-f-\frac{\rho V^2S}{2W}(C_D-fC_L)}}\\
+      d_1&=\int_{0}^{V_{lo}}\frac{W}{g}\frac{VdV}{T_a-D-F}={\frac1g\int_0^{V_{lo}}\frac{V\mathrm{d}V}{\frac{T_{\mathrm{a}}}W-f-\frac{\rho V^2S}{2W}(C_D-fC_L)}}
+   \end{aligned}
+\end{equation}
+这个积分过于复杂，一般来说飞行员可以借助机载计算机完成此计算（但是考场上的飞行力学考生就没有这么好的待遇了）。需要注意的是，此积分中所有的气动导数需要考虑地面效应的影响，飞机的极曲线也会相应改变。
+
+分析积分中飞机载荷W的影响我们不难发现，载荷上升，飞机的滑跑距离和时间都会延长，这一结论会在后续使用。
+
+\noindent\begin{minipage}[c]{0.67\linewidth}
+   对于两轮滑行，我们还考虑了飞机发动机推力、气动力随时间的变化，但是在实际工程中，这一过程还可以继续简化，可以见右图波音737-200机型全发起飞速度图，不难发现可以直接将此过程简化为一个匀加速模型，则我们只需要平均加速度这一项性能指标就可以推断出地面滑跑消耗的时间和距离。
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.30\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=3.0cm,keepaspectratio]{figures/ch03/fig03_13_boeing_takeoff.png}
+\end{minipage}\par
+
+平均加速度的计算过程就颇具工程意味了：推力依据经验值可以取得$0.9T_0$（0.9倍初始发动机推力），摩擦和空气阻力则是直接取滑跑首尾状态的平均值：
+\begin{equation}
+   \begin{aligned}
+      \frac{W}{g}a_{\mathrm{av}}&=\left(T_{\mathrm{a}}\right)_{\mathrm{av}}-\left(D+F\right)_{\mathrm{av}}\\
+      &=0.9 T_0-\frac{1}{2}((D+F)|_{V=V_{lo}}+(D+F)|_{V=0})\\
+      &=0.9T_0-\frac{1}{2}(fW+\frac{W}{K_{\mathrm{lo}}})\\
+      a_{\mathrm{av}}&=g\left[\frac{0.9T_0}{W}-\frac{1}{2}\left(f+\frac{1}{K_{\mathrm{lo}}}\right)\right]
+   \end{aligned}
+\end{equation}
+带入匀加速计算公式即可得到：
+\begin{equation}
+   \begin{aligned}
+      d_1&=\frac{V_{\mathrm{lo}}^2}{2a_{\mathrm{av}}}=\frac{V_{\mathrm{lo}}^2}{2g\left[\frac{0.9T_0}{W}-\frac{1}{2}\left(f+\frac{1}{K_{\mathrm{lo}}}\right)\right]}\\
+      t_1&=\frac{V_{\mathrm{lo}}}{a_{\mathrm{av}}}=\frac{V_{\mathrm{lo}}}{g\left[\frac{0.9T_0}{W}-\frac{1}{2}\left(f+\frac{1}{K_{\mathrm{lo}}}\right)\right]}
+   \end{aligned}
+\end{equation}
+
+在上述的分析中，我们始终将$V_{lo}$视作一个已知量，但其实这个量也需要在飞机起飞之前根据工况进行计算才能得到，我们一般就认为离地瞬间地面支撑力为0，并且飞机无纵向加速度：
+\begin{equation}
+   V_{lo}=\sqrt{\frac{2W}{\rho S C_{L,lo}}}
+\end{equation}
+此结果忽略了因迎角和安装角产生的发动机推力纵向分量；注意此处的升力系数受到襟翼放下角度和地面效应的影响！
+
+\begin{remark}
+   飞机起飞时对于迎角也有一定的限制，主要的限制因素除了飞机的抖振，还有飞机尾部不能触地的约束！歼8在设计中因为需要增加横向稳定性添加了尾鳍，但是起飞又需要较大的迎角，故设计师将尾鳍设计成可收放的以兼顾起飞安全和稳定性。
+\end{remark}
+
+至此，飞行的滑跑阶段我们就分析完毕了。
+
+\subsubsection{加速爬升阶段}
+加速爬升阶段过程中，飞机处于复杂的非定常状态：有加速度、襟翼增减和起落架收起的构型变化、地面效应逐渐减弱等，我们利用能量估计方法对此过程作一个简要分析：
+\begin{assumption}
+   由于爬升过程中油门稳定增加，并且一般民航客机爬升率较小，可以假设：\\
+   1.$\gamma\rightarrow 0$
+   2.$\Delta T=average(T-D)=\Delta T_{av}$
+\end{assumption}
+则可以有以下能量关系
+\begin{equation}
+   \frac{\mathrm{W}}{2\mathrm{g}}\mathrm{V}_{\mathrm{safe}}^{2}+\mathrm{H}_{\mathrm{safe}}\mathrm{W}=\frac{\mathrm{W}}{2\mathrm{g}}\mathrm{V}_{\mathrm{lo}}^{2}+\Delta\mathrm{T}_{\mathrm{av}}\mathrm{d}_{2}
+\end{equation}
+式中的$H_{safe}$由飞机型号和所在机场决定，$V_{safe}$一般不加说明地取$1.3V_{lo}$
+,于是有:
+\begin{equation}
+   \begin{aligned}
+      d_2&=\frac{W}{\Delta T_{\mathrm{av}}}\left(\frac{V_{\mathrm{safe}}^2-V_{\mathrm{lo}}^2}{2g}+H_{\mathrm{safe}}\right)\\
+      t_2&=\frac{2 d_2}{V_{safe}+V_{lo}}
+   \end{aligned}
+\end{equation}
+
+\subsection{滑跑阶段的故障处理决策}
+在实际情况中，多发飞机在起飞的地面滑跑阶段可能发生单发故障或者别的机械故障无法正常执行飞行任务，此时就需要判断是否需要中断起飞，主要判据是中断起飞所需距离。下面我们以飞机单发失效为例，具体定义如下：
+\begin{definition}{中断起飞所需距离}
+   指在起飞过程中一台发动机停车，驾驶员中断起飞收油门并放减速机构，飞机从滑跑起点到完全停车所经过的距离。
+
+   此距离共分为三段：1.从零开始加速直到单发停车；2.从单发停车开始到收油门和放下减速装置；3.从放下减速装置到飞机完全停止运动。工程上常用下式进行估算：
+   \begin{equation}
+      d_{at}=\frac{V_{ef}^{2}}{2g\left(\frac{(T_{a})_{\mathrm{av}}}{W}-f\right)}+3V_{ef}+\frac{V_{ef}^{2}}{g\left(f+\frac{1}{K_{ef}}\right)}
+   \end{equation}
+   第一段忽略升力带来的阻力变化，第二段是3s的匀速滑行，第三段是在气动力和摩擦力共同作用下的减速，需要注意的是$K_{ef}$是非正常的升阻比，需要加上减速板、襟翼等装置附加的影响。
+\end{definition}
+
+单知道停止距离是不足以决策是否需要中断起飞的，因为发生故障时飞机可能已经拥有一定的速度，强行刹车只会冲出跑道，此时选择起飞然后绕圈再次降落是更好的选择，这就需要计算继续起飞所需距离：
+\begin{definition}{继续起飞所需距离}
+   指在起飞滑跑过程中,一台发动机停车后继续起飞时，飞机从滑跑起点到上升至安全高度所经过的水平距离。
+
+   此过程分为三段：1.从零开始加速滑行到发生故障；2.故障发生开始到离地起飞；3.从离地到安全高度的加速上升。这三个过程中发生的主要变化就是发动机推力变化和气动性能变化（例如因机械故障导致的翼面损坏），估算公式如下：
+   \begin{equation}
+      d_{ct}=\frac{V_{ef}^{2}}{2g(\frac{(T_{a})_{av}}{W}-f)}+\frac{V_{lo}^{2}-V_{ef}^{2}}{2g(\frac{(T_{a}^{'})_{av}}{W}-f)}+\frac W{\left(\Delta T\right)_{av}^{'}}(\frac{V_H^2-V_{lo}^2}{2g}+15)
+   \end{equation}
+   地面滑跑的两阶段都忽略了升力对于摩擦力的影响，发生故障后的可用推力上增加了一个上角标以和正常状态进行区分，加速上升阶段的系数15表示的是安全高度15m。
+\end{definition}
+
+经过以上分析，我们可以将上述两种决策方案综合在一起考虑，观察下面的图像：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.65\textwidth]{figures/ch03/fig03_14_decision_speed.png}
+   \caption{中断起飞和继续起飞所需距离}
+\end{figure}
+如图像所示，飞机达到一定速度之前，中断起飞所需距离小于继续起飞所需距离，在经过一个临界点之后情况则相反。我们称多发飞机在起飞滑跑中达到某一速度时单发失效，此速度下飞机无论继续起飞还是中断起飞都需要同样的距离，该速度被定义为决策速度，决策速度对应的所需距离被称为平衡场长。
+
+依据此图像我们就可以分析在不同跑道长度下，飞机在不同速度下单发失效需要作出的决策，其核心就在于所需距离应该控制在跑道长度内：
+\paragraph*{跑道长度=平衡场长：}此时机长应该选择所需距离最短的决策：失效速度小于决策速度时中断起飞，反之继续起飞。
+
+\paragraph*{跑道长度>平衡场长：}此时即使失效速度已经超过决策速度，飞机依然有大量的冗余长度完成动作，很难冲出跑道，故一般选择中断起飞。
+
+\begin{remark}
+   现代客机在空速达到80节的时候，机长会向副机长确认“80！”，若确实达到80节则副机长回答“check”。在80节以下中断飞行时称为低速中断，只需要人工收回油门，刹车减速装置会自动打开；在80节以上直到决策速度的中断起飞称为高速中断，只有风切变、失火、单发停车这种严重情况才允许高速中断。
+\end{remark}
+
+\paragraph*{跑道长度<平衡场长：}此时飞机的失效速度较大时，不论哪一种决策的所需距离都会超出机场跑道长度，这意味着可能发生危险。根据上面起飞所需距离或者中断（继续）起飞所需距离的分析，所需距离均和质量成正比关系，也就是超载会使平衡场长上升导致其超出跑道长度。
+
+\begin{remark}
+   中西航空5481号班机（2003年1月8日）就是因为超重以及配重失误，导致飞机冲出跑道也未能起飞，最终撞上机库导致机上21人全部遇难；事后调查发现超重原因可能是航司是根据1936年的美国人平均体重估计载荷（并且这是美国联邦航空总署认可的办法），但是到事发时美国人的平均体重已经超出这个标准20磅（2022年美国男性平均体重约200磅，也就是标准和现实有10\%的误差），加之机上座位安排体重较大的乘客坐在后排，导致这架小飞机重心后移，纵向稳定性和操纵性减弱（后续会讲述），最终造成了这次灾难。
+\end{remark}
+
+\subsection{降落性能}
+聊完了飞机怎样从跑道上“挣脱重力”，接下来自然要看它如何稳稳地回到地面。如果说起飞的核心是把发动机推力尽量高效地转化为动能与势能，那么着陆（降落）恰恰相反——它本质上是一场\textbf{精密而克制的能量耗散过程}：飞机要从安全高度（通常取$15\,\mathrm{m}$或$25\,\mathrm{m}$）平顺下滑、姿态改平、主轮柔和接地，并在有限的跑道长度内将庞大的动能消耗殆尽直至完全停稳。
+
+在正式进入跑道着陆段之前，飞机通常要先在机场空域完成着陆前准备（俗称“起落航线”或“五边飞行”中的四转弯进近）：依次执行减速、放下起落架、逐级放下大角度着陆襟翼，并在高度$H > 200\,\mathrm{m}$以上对准跑道中心线建立稳定下滑道，直至通过跑道入口处的安全高度。
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.72\textwidth]{figures/ch03/fig03_18_landing_process.png}
+   \caption{飞机着陆全过程分段示意图（空中减速段与地面滑跑段）}
+   \label{fig:landing_process}
+\end{figure}
+
+如图\ref{fig:landing_process}所示，完整的着陆性能考察从安全高度$H$开始，划分为\textbf{空中下滑减速段}（含下滑、拉平、平飞减速与飘落四个紧密衔接的动作，水平距离$d_3$、耗时$t_3$）和\textbf{地面滑跑减速段}（主轮接地后先短暂利用大迎角气动减速，随即推杆使前轮着地转为三点滑跑并全力刹车，水平距离$d_4$、耗时$t_4$）。衡量飞机着陆性能的四个核心指标为：总着陆距离$d_{\mathrm{la}}=d_3+d_4$、总着陆时间$t_{\mathrm{la}}=t_3+t_4$、进场速度$V_H$与接地速度$V_{\mathrm{td}}$。显然，距离越短、时间越少、接地速度越低，飞机对跑道长度与起落架强度的要求就越友好，着陆性能也越出色。
+
+\subsubsection{进场速度与接地速度的确定}
+着陆中最容易让人产生直觉困惑的第一个问题是：为什么起飞时襟翼只放下$5^\circ\sim 8^\circ$，而着陆时襟翼却要大张旗鼓地放下$20^\circ\sim 25^\circ$（甚至更大）？答案其实藏在升力与阻力的权衡之中：起飞需要高升力来压低离地速度，但绝不能带来过大的阻力拖累地面加速；而着陆时飞机巴不得尽快减速，大偏角着陆襟翼既把最大可用升力系数$C_{L,\mathrm{td}}$大幅推高以降低接地速度，又顺带让阻力系数$C_{D,\mathrm{td}}$成倍增长、显著压低着陆构型的升阻比$K_{\mathrm{td}}$，可谓一举两得。
+
+飞机在主轮触地瞬间的速度称为\textbf{接地速度}$V_{\mathrm{td}}$（此时气动升力刚刚不再足以完全托举机重），工程计算式为：
+\begin{equation}
+   V_{\mathrm{td}} = k_1 \sqrt{\frac{2W}{\rho S C_{L,\mathrm{td}}}}
+   \label{eq:v_td}
+\end{equation}
+其中$k_1 \in [0.90,\,0.95]$为接地速度修正系数（反映接地瞬间升力已略小于重力，且受机翼下方近地气流压缩即“地面效应”影响）；$C_{L,\mathrm{td}}=\min\{C_{L,\mathrm{sh}},\,C_{L,\mathrm{pt}}\}$需同时计及着陆襟翼构型、地面效应、低速抖振以及擦尾迎角等安全限制。
+
+为了保证飞机在下滑至安全高度$H=25\,\mathrm{m}$处时仍保有足够的抗阵风和复飞裕度，\textbf{进场速度}$V_H$不能贴着失速边沿飞，一般按$C_{L,H}=(0.6\sim 0.7)C_{L,\mathrm{td}}$选取，折算到速度上便是大家在民航进近中常听到的经典比例：
+\begin{equation}
+   V_H = (1.2 \sim 1.3)\, V_{\mathrm{td}}
+   \label{eq:v_approach}
+\end{equation}
+
+\subsubsection{空中减速段（\texorpdfstring{$d_3, t_3$}{d₃, t₃}）}
+飞机从高度$H$以速度$V_H$进入下滑道，在离地$5\sim 8\,\mathrm{m}$时飞行员柔和拉杆开始“拉平”，使航迹逐渐贴近跑道并在$0.5\sim 1\,\mathrm{m}$高度平飘减速，最后在$0.15\sim 0.25\,\mathrm{m}$处顺势飘落接地。整个空中段由于发动机多处于慢车状态（$T_a \approx 0$）、航迹倾角很小（$\gamma \to 0, \cos\gamma \approx 1$），我们可以像分析起飞爬升段那样，直接从能量守恒的角度列出收支账本——飞机减少的动能与重力势能，全部交给了平均空气阻力$D_{\mathrm{av}}=\frac{1}{2}(D_{\mathrm{td}}+D_H)$做负功来消化：
+\begin{equation}
+   \frac{W}{2g}V_H^2 + WH = \frac{W}{2g}V_{\mathrm{td}}^2 + D_{\mathrm{av}}\, d_3
+\end{equation}
+注意到在近水平飘落段$L \approx W$，故$W/D_{\mathrm{av}} \approx K_{\mathrm{av}}=\frac{1}{2}(K_H+K_{\mathrm{td}})$，由此立即可解出空中段水平距离$d_3$与近似时间$t_3$：
+\begin{equation}
+   \begin{aligned}
+      d_3 &= \frac{W}{D_{\mathrm{av}}}\left(\frac{V_H^2 - V_{\mathrm{td}}^2}{2g} + H\right) \approx K_{\mathrm{av}}\left(\frac{V_H^2 - V_{\mathrm{td}}^2}{2g} + H\right) \\
+      t_3 &= \frac{d_3}{V_{\mathrm{av}}} = \frac{2d_3}{V_H + V_{\mathrm{td}}}
+   \end{aligned}
+   \label{eq:landing_air}
+\end{equation}
+从式\eqref{eq:landing_air}不难看出：空中段升阻比$K_{\mathrm{av}}$越小，能量耗散越痛快，拉平飘落距离$d_3$就越短——这也解释了为何现代客机在进近时如果“拉平过早”或速度偏大，在地面效应加持下升阻比瞬间升高，飞机就会像抹了油一样在跑道上方“飘”出老远，白白浪费宝贵的有效跑道长度。
+
+\subsubsection{地面滑跑减速段（\texorpdfstring{$d_4, t_4$}{d₄, t₄}）}
+主轮接地后，飞机进入最关键的地面滑跑减速段。此时作用在飞机上的水平减速度来源于气动阻力$D$与机轮刹车摩擦力$F=f(W-L)$的合力（若开启反推或抛出阻力伞，则再额外叠加减速推力）。
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.88\textwidth]{figures/ch03/fig03_19_landing_forces_and_decel.png}
+   \caption{着陆地面滑跑受力分析及不同增阻减速措施下的速度衰减对比}
+   \label{fig:landing_forces}
+\end{figure}
+
+如图\ref{fig:landing_forces}所示，如果按全程使用刹车的三点滑跑并采用匀减速模型近似，取接地瞬间（$V=V_{\mathrm{td}}$，$L \approx W, N \approx 0$）与停稳瞬间（$V=0$，$L=0, D=0, F=fW$）的合力均值，便可得到形式上与起飞滑跑高度对称的平均减速度：
+\begin{equation}
+   a_{\mathrm{av}} = -\frac{g}{W}(D+F)_{\mathrm{av}} = -\frac{g}{2}\left(f + \frac{1}{K_{\mathrm{td}}}\right)
+   \label{eq:landing_decel}
+\end{equation}
+其中$f$为综合反映机轮刹车性能与跑道干湿状况的滚动摩擦系数（干燥跑道全力刹车时可达$0.3\sim 0.4$，但湿滑结冰跑道可能骤降至$0.05$以下），$K_{\mathrm{td}}$为着陆构型下的升阻比。将其代入匀减速运动公式，立刻得到地面滑跑距离$d_4$与滑跑时间$t_4$：
+\begin{equation}
+   \begin{aligned}
+      d_4 &= -\frac{V_{\mathrm{td}}^2}{2a_{\mathrm{av}}} = \frac{V_{\mathrm{td}}^2}{g\left(f + \dfrac{1}{K_{\mathrm{td}}}\right)} \\
+      t_4 &= -\frac{V_{\mathrm{td}}}{a_{\mathrm{av}}} = \frac{2V_{\mathrm{td}}}{g\left(f + \dfrac{1}{K_{\mathrm{td}}}\right)}
+   \end{aligned}
+   \label{eq:landing_ground}
+\end{equation}
+
+\begin{note}\textbf{为什么“接地即放减速板”比你想象中更管用？}\quad
+细看式\eqref{eq:landing_air}与式\eqref{eq:landing_ground}，会发现一个微妙的矛盾：提高接地速度$V_{\mathrm{td}}$似乎能让空中段$d_3$变短，但地面段$d_4$与$V_{\mathrm{td}}^2$成正比，且高速度接地会给起落架带来剧烈冲击！因此工程设计上始终以\textbf{压低$V_{\mathrm{td}}$、压低$K_{\mathrm{td}}$、拉大$f$}为核心方向。坐在民航客机靠窗位置时，你一定会注意到轮胎刚触地的一刹那，机翼上表面的扰流板（地面减速板）会“啪”地一下全部竖起——它的妙处绝不只是多提供了一点迎风气动阻力$D$，更重要的是\textbf{瞬间破坏机翼上表面环量、卸掉残余升力$L$}，把几十吨机重立刻实打实地压到主起落架机轮上，让正压力$N=W-L$暴涨，刹车摩擦力$F=fN$才能真正咬住跑道！
+\end{note}
+
+\begin{remark}\textbf{从“三点拉平”到“砸甲板”：舰载机着舰与侧卫系列的机背大减速板}\quad
+陆基客机追求的是乘客几乎察觉不到的“奶油接地”，为此不惜花掉几百米跑道去完成拉平与飘落；但航空母舰的飞行甲板可用着陆区只有短短百余米，根本容不得半点飘落余地！因此像歼-15、F/A-18这类固定翼舰载机采取了一套反常规的“硬着陆”策略：\textbf{取消拉平动作}，保持恒定的大下滑角（约$3.5^\circ\sim 4^\circ$）与高迎角直接以较大下沉率“砸”向甲板，依靠尾钩挂住拦阻索提供数个$g$的巨大纵向减速度在两三秒内强制刹停；更绝的是，飞行员在主轮触地瞬间不仅不收油门，反而要\textbf{瞬间将油门推至最大/加力状态}——万一尾钩挂空（逃逸复飞），飞机能立刻凭澎湃推力冲出甲板重新起飞！
+
+说到着陆减速设计，还有一个让航空迷一眼难忘的家族特征：以苏-27为源头的\textbf{“侧卫”系列战机（包括苏-27、苏-33、歼-11、歼-15 舰载机以及歼-16 等几乎整个侧卫家族）}，都在座舱后方的机背脊梁上标志性地配备了一块大面积液压\textbf{机背减速板}（如图\ref{fig:flanker_airbrake}座舱后方机背中央清晰可见的减速板结构轮廓）。它不仅在空中近距格斗时能够瞬间张开急剧收速、抢占占位优势，更在着陆/着舰进近与接地滑跑阶段提供强劲的附加气动阻力$D$，显著压低着陆升阻比$K_{\mathrm{td}}$、缩短地面滑跑距离；相比之下，早期高速大三角翼战机（如米格-21、协和式客机）由于低速升力特性偏弱、接地速度偏高，在没有足够长跑道时则普遍依赖机尾抛出的\textbf{减速伞}，人为制造巨大的气动阻力增量，将滑跑距离硬生生砍掉三成以上。
+\end{remark}
+
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.76\textwidth]{figures/ch03/fig03_20_flanker_dorsal_airbrake.png}
+   \caption{“侧卫”家族战机（歼-11BS）机背俯视实拍：座舱后方机背脊梁中央清晰可见侧卫系列（含歼-15舰载机、歼-16等）标志性的大型减速板结构（摄影：知乎@雪乃视界/猫头鹰视界，已获授权）}
+   \label{fig:flanker_airbrake}
+\end{figure}
+
+\section{续航性能}
+飞机以燃料消耗作为能量补充，在空中持续飞行以完成预设任务。在这个过程中，我们需要计算起飞时补充的燃料能够支持飞机飞多久？飞多远？除去来回耗油是否有充分的冗余量以完成其他任务？
+
+在这些现实的工程问题的基础上，我们接下来研究飞机的续航性能，主要的性能指标是
+$$
+\begin{cases}
+   \text{航程：飞机携载荷在平静大气中沿预定航向耗尽其可用燃油所经过的水平距离}\\
+   \text{航时：飞机携载荷在平静大气中耗尽其可用燃油所能持续飞行的时间}
+\end{cases}
+$$
+
+本部分主要研究喷气式飞机，我们将把飞机的飞行过程简化为三个经典过程：起飞爬升、定高巡航、降落，分别研究三个过程对于飞机续航的影响；其中最重要的部分是定高巡航段，因为其占据了90\%航时和航程，消耗80\%的燃油。
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.65\textwidth]{figures/ch03/fig03_15_mission_profile.png}
+   \caption{飞机执行任务的阶段示意图}
+\end{figure}
+
+\subsection{燃油消耗速度}
+续航的性能由飞机可用载油量和耗油速度共同决定。
+
+\begin{remark}\textbf{可用燃油量}\quad
+   需要注意，飞机的总载油量不等于飞机的可用油量：地面试车、降落前的进场动作、油箱设计产生不可抽取的“死油”以及备用油，都是需要扣除的，这些部分约占了飞机总载油的20\%。
+\end{remark}
+在耗油速度的衡量标准上，可以用时间或者路程作为分母进行标定：
+\paragraph*{小时耗油量$\mathrm{kg/h}$}指飞机在某一油门、某一高度飞行一小时发动机所消耗的燃油质量。
+\begin{equation}\label{c_ft}
+   c_{f,t}(n,V,H)= c_{f} \sum_{j=1}^{N_{\mathrm{eng}}} T_{i,j}
+\end{equation}
+$c_{f}$是发动机耗油率，在第一章节已经分析过其和高度、速度的关系！表示单位时间内产生单位推力的耗油量，单位是$\mathrm{kg/(N\cdot h)}$。点击\ref{c_f}跳转复习
+\paragraph*{千米耗油量$\mathrm{kg/km}$}指飞机在某一油门、某一高度相对于地面飞行一千米发动机所消耗的燃油质量。
+\begin{equation}
+      c_{f,R}(n,V,H)=\frac{c_{f,t}}{V}
+\end{equation}
+注意，此处算式中的$V$是地速，且应该以$\mathrm{km/h}$作为单位。
+
+注意到，飞机在巡航段处于典型的平衡状态，应该满足平衡方程$T_a=D=\frac{W}{K}$并且考虑地面试车和实际飞行的损耗$T_a=\eta T$，可进一步写出：
+\begin{equation}
+\begin{aligned}
+   \label{cftr}
+   c_{f,t}&=\frac{c_f W}{\eta K}\\
+   c_{f,R}&=\frac{c_f W}{\eta VK}
+\end{aligned}
+\end{equation}
+
+\subsection{巡航段的航程与航时计算}
+我们不妨先从无风情况入手，则根据定义可以有通用计算式：
+\begin{equation}
+   \begin{aligned}\label{ttt}
+      dQ&=-c_{f,t} dt=\frac{dW}{g}\\
+      t&=\int dt =- \int \frac{dW}{gc_{f,t}}\\
+      R&=\int Vdt = -\int \frac{VdW}{gc_{f,t}}=-\int \frac{dW}{gc_{f,R}}
+   \end{aligned}
+\end{equation}
+此时我们不难发现：$c_{f,t}$是一个和飞机气动特性完全无关的指标，这就意味着根据航时的计算式，只要载油量和发动机状态相同，飞机的航时就是一定的；而发动机推力一定时，可列出飞机质心方程，气动性能不同对应的速度也不相同，所以航程是和气动特性挂钩的！
+
+进一步代入巡航状态下（使用平衡方程）的小时耗油量和千米耗油量具体表达式可得：
+\begin{equation}
+   \begin{aligned}\label{tcr}
+      t_{cr}&=- \int \frac{\eta \boxed{K}}{g c_f}\frac{dW}{W}\\
+      R_{cr}&=- \int \frac{\eta KV}{g c_f}\frac{dW}{W}
+   \end{aligned}
+\end{equation}
+
+\begin{remark}
+   注意到我们将航时计算的K圈出，包含升阻比K是否意味着航时又是和气动性能相关？ 产生这种“矛盾”其实是因为\ref{ttt}是一个通用计算式，只要发动机状态确定，飞机处于绕圈、桶滚，甚至于不是同一架飞机都是可以的；但是\ref{tcr}已经引入了平衡方程，飞机必须处于平衡状态（迎角和速度产生牵连约束），是针对于一架具体的已经定型的飞机的特定状态（巡航平飞）进行计算。
+\end{remark}
+
+同时我们应该发现，飞机真实巡航航程和航时积分计算非常复杂：随着重量变化飞机需要重新配平，速度和升阻比都会相应改变（逐渐推杆收油门，也就是低头降速）。所以我们通常使用图解或数值方法，针对具体场景进行计算（如轰炸机在一定高度以一定速度巡航）。
+
+如果飞机保持等高等速巡航，并忽略上述变化导致的复杂响应，将飞行状态冻结在初始状态，并忽略$c_f$随速度的变化，就可以计算出对于久航（远航）最有利的速度和高度。
+
+\subsection{久航和远航状态计算}
+从上可知，同一价飞机的巡航航程（时间）可以由单位耗油速率直接决定，在某一高度下可以通过改变巡航速度来改变巡航航程（时间），在这之中必然存在某个速度，使得该高度下航程（航时）最长，称之为该高度下的远航（久航）速度。
+
+对此，我们直接从\ref{tcr}出发，并且忽略燃油消耗带来的重量变化，可以看出：如果需要航程最长，则需要令$\frac{KV}{W}=\frac{V}{T_R}$达到最大值；而需要航时最长则是$\frac{K}{W}=\frac{1}{T_R}$达到最大值（有利速度！），我们可以利用图解得到这两个速度：
+\begin{figure}[htbp]
+   \centering
+   \includegraphics[width=0.5\textwidth]{figures/ch03/fig03_16_endurance_range.png}
+   \caption{两条线表示不同重量下的需用推力$T_R$曲线}
+\end{figure}
+需用推力曲线上的极小值点$T_{R,min}$，就是久航速度；需用曲线上的点和原点连线斜率$\frac{T_R}{V}$最小时，对应的就是远航速度，数学意义还是非常明确的（怎么感觉是高中数形结合题）；通常看来，远航速度>久航速度。从物理意义上看，久航速度对应的是升阻比最大，远航速度则是速度和升阻比乘积最大，民机通常以航程作为气动效率的指标。
+
+\begin{remark}
+   飞机具有不同设计目的，则对于航程和航时有各自的选择：例如运输机通常需要长途跋涉运送物资，则偏重于设计航程最大$(KV)_{\max}$；预警机要求要在某一空域长时间滞留，则偏重于设计航时最长$K_{\max}$。
+\end{remark}
+
+有了某一高度下的久航（远航）速度，我们就可以计算一系列高度下的久航（远航）速度，并从其中挑选出极值以及其对应的高度（过程同最大平飞速度的计算），称为久航（远航）高度。综上，我们就可以得到飞机的最佳定常巡航状态（高度和速度均确定）。
+
+\noindent\begin{minipage}[c]{0.68\linewidth}
+   鉴于我们在本小节讨论的均是定常巡航，但是我们已经知道飞机在飞行过程中的重量变化不可忽略，这就意味着飞机实际的最优巡航应该是不断变化的，为便于操作，实际飞行计划中通常采用阶梯巡航逼近最优巡航（右图为高度变化）。
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.29\linewidth}
+   \centering
+   \includegraphics[width=\linewidth,height=2.6cm,keepaspectratio]{figures/ch03/fig03_17_step_cruise.png}
+\end{minipage}\par
+
+同时，因为$c_f$其实也会随速度发生改变，在设计飞机气动外形和选用发动机时，可以将巡航速度和久航（远航）速度设计的比较靠近，这样可以最大化飞机的可用续航性能，属于系统工程设计。
+
+\subsection{风向对于续航影响}
+风向主要影响地速，进而影响航程，飞机在顺风情况下航程会增长（地速是空速和风速之和，空速不变，则风速和地速是同步变化的），反之则减小。但是对于往返飞行而言，风速则几乎不影响飞机的活动半径：
+\begin{equation}
+R_1=R_2\rightarrow
+\begin{cases}
+   2 R_1 c_{f,R}=Q_0\\
+   R_2(c_{f,R}+\Delta c_{f,R,w})+R_2(c_{f,R}-\Delta c_{f,R,w})=Q_0
+\end{cases}
+\end{equation}
+同时要注意，飞机的航时仍然是由发动机完全决定，在不考虑来流影响燃烧的情况下，航时与风向风速无关。
